@@ -482,62 +482,54 @@
         let selectedVideoURL = null;
         let activeCommentId = null;
 
-        function handleVideoFileSelect(input) {
-            const file = input.files && input.files[0];
-            if (file) {
-                selectedVideoURL = URL.createObjectURL(file);
-                document.getElementById('selected-video-label').textContent = `✓ Selected: ${file.name}`;
-            }
-        }
-
         let postsData = [
             {
-                id: 1,
-                user: "@TundeComedy",
-                avatar: "TC",
-                caption: "When your phone battery hits 1% right before the transfer alert enters 😂💸 #NaijaComedy #PayReel",
-                music: "Afro Street Vibes - Tunde Official",
+                id: 101,
+                user: "@KofiBeats",
+                avatar: "KB",
+                caption: "Afrobeats studio session in Lagos! Watch 8 seconds to earn +₦50 🔥🎶 #PayReel #Afrobeats",
+                music: "Original Sound - KofiBeats",
                 gradient: reelGradients[0],
-                emoji: "😂",
+                emoji: "🎧",
                 videoUrl: null,
-                likes: 4820,
+                likes: 3420,
                 liked: false,
                 tipsEarned: 850,
                 isMine: false,
                 comments: [
-                    { user: "@ZaraVibes", text: "Too relatable! Sent you a ₦50 tip 😂" }
+                    { user: "@ZaraDev", text: "This beat is pure fire! 🔥" }
                 ]
             },
             {
-                id: 2,
-                user: "@KemiDance",
-                avatar: "KD",
-                caption: "New Amapiano dance challenge! Drop a tip if you nailed the footwork 🔥💃 #Amapiano #DanceChallenge",
-                music: "Lagos Night Groove - DJ Spin",
+                id: 102,
+                user: "@ZaraDev",
+                avatar: "ZD",
+                caption: "How I built my own creator app straight from my phone 📱💸 #TechCreator #Startup",
+                music: "Cyber Synth - Night Drive",
                 gradient: reelGradients[1],
-                emoji: "💃",
-                videoUrl: null,
-                likes: 9340,
-                liked: true,
-                tipsEarned: 2400,
-                isMine: false,
-                comments: [
-                    { user: "@PreciousCreator", text: "Energy on 100%! 🔥" }
-                ]
-            },
-            {
-                id: 3,
-                user: "@PreciousCreator",
-                avatar: "ME",
-                caption: "Welcome to my official PayReel channel! Watch reels, send creator gifts & cash out rewards 🚀💰 #CreatorEconomy",
-                music: "Original Audio - PreciousCreator",
-                gradient: reelGradients[3],
                 emoji: "🚀",
                 videoUrl: null,
-                likes: 615,
-                liked: true,
+                likes: 1890,
+                liked: false,
                 tipsEarned: 450,
-                isMine: true,
+                isMine: false,
+                comments: [
+                    { user: "@TundeComedy", text: "Inspiring work! Keep going 🙌" }
+                ]
+            },
+            {
+                id: 103,
+                user: "@AmaraVibes",
+                avatar: "AV",
+                caption: "Weekend dance challenge! Send a gift tip if you love the energy ✨💃 #DanceChallenge",
+                music: "Amapiano Groove 2026",
+                gradient: reelGradients[2],
+                emoji: "💃",
+                videoUrl: null,
+                likes: 5120,
+                liked: false,
+                tipsEarned: 1200,
+                isMine: false,
                 comments: []
             }
         ];
@@ -550,6 +542,29 @@
         let payoutRequests = [
             { id: 501, user: "@TundeComedy", method: "OPay - 8012345678", amount: 2500, status: "Pending" }
         ];
+
+        function handleVideoFileSelect(input) {
+            const file = input.files && input.files[0];
+            if (file) {
+                selectedVideoURL = URL.createObjectURL(file);
+                document.getElementById('selected-video-label').textContent = `✓ Selected: ${file.name}`;
+            }
+        }
+
+        function toggleReelAudio(btn) {
+            if (!btn) return;
+            const slide = btn.closest('.reel-card');
+            const video = slide ? slide.querySelector('video') : null;
+            if (!video) return;
+            video.muted = !video.muted;
+            video.volume = 1.0;
+            if (video.paused) video.play();
+            btn.textContent = video.muted ? '🔇 Tap for Sound' : '🔊 Sound On';
+            btn.className = video.muted
+                ? 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-xs font-extrabold shadow-lg animate-pulse cursor-pointer'
+                : 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-xs font-extrabold shadow-lg cursor-pointer';
+            showToast(video.muted ? '🔇 Video Muted' : '🔊 Sound Unmuted!');
+        }
 
         /**
          * ==========================================
@@ -612,10 +627,13 @@
                 slide.ondblclick = () => doubleTapReel(post.id, slide);
 
                 const centerMediaHTML = post.videoUrl
-                    ? `<video src="${post.videoUrl}" class="absolute inset-0 w-full h-full object-cover z-0" autoplay loop muted playsinline onclick="this.muted = !this.muted; showToast(this.muted ? '🔇 Muted' : '🔊 Sound On')"></video>
-                       <div class="relative z-10 mt-auto mb-3 pointer-events-none">
-                           <span class="px-3 py-1 rounded-full bg-black/55 text-[11px] font-bold text-emerald-300 border border-emerald-400/30">
-                               🎁 Creator Tips: ₦${post.tipsEarned} • Tap video for sound
+                    ? `<video src="${post.videoUrl}" class="reel-video absolute inset-0 w-full h-full object-cover z-0" autoplay loop muted playsinline onclick="toggleReelAudio(this.parentElement.querySelector('.sound-toggle-btn'))"></video>
+                       <div class="relative z-10 mt-auto mb-3 flex flex-wrap items-center gap-2">
+                           <button type="button" onclick="toggleReelAudio(this)" class="sound-toggle-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-xs font-extrabold shadow-lg animate-pulse cursor-pointer">
+                               🔇 Tap for Sound
+                           </button>
+                           <span class="px-3 py-1.5 rounded-full bg-black/60 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">
+                               🎁 Tips: ₦${post.tipsEarned}
                            </span>
                        </div>`
                     : `<div class="my-auto flex flex-col items-center text-center pointer-events-none z-10">
@@ -852,6 +870,20 @@
             renderReels();
             switchView('reels');
             spawnFloatingCoin("+₦150 Creator Bonus!");
+
+            // Attempt immediate unmute since the user just tapped Publish
+            setTimeout(() => {
+                const firstVideo = document.querySelector('#reels-feed-container video');
+                const firstSoundBtn = document.querySelector('#reels-feed-container .sound-toggle-btn');
+                if (firstVideo && firstSoundBtn) {
+                    firstVideo.muted = false;
+                    firstVideo.volume = 1.0;
+                    firstVideo.play().then(() => {
+                        firstSoundBtn.textContent = '🔊 Sound On';
+                        firstSoundBtn.className = 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-xs font-extrabold shadow-lg cursor-pointer';
+                    }).catch(() => {});
+                }
+            }, 150);
         }
 
         // Withdraw Modal
