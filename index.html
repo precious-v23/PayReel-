@@ -3,22 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PayReel — Watch, Create & Earn</title>
+    <title>PayReel • Watch, Create & Earn Rewards</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+    
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #050508;
-            color: #ffffff;
+            background-color: #050507;
+            color: #fafafa;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Clean hidden scrollbars */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -27,22 +26,22 @@
             scrollbar-width: none;
         }
 
-        /* TikTok-style Full-Screen Vertical Snap Feed */
+        /* TikTok-style Fullscreen Snap Reels */
         .reels-feed {
             scroll-snap-type: y mandatory;
             overflow-y: scroll;
-            height: calc(100vh - 118px);
+            height: calc(100vh - 64px);
         }
 
         .reel-card {
             scroll-snap-align: start;
             scroll-snap-stop: always;
-            height: calc(100vh - 118px);
+            height: calc(100vh - 64px);
         }
 
-        @keyframes floatPulse {
-            0%, 100% { transform: translateY(0) scale(1); }
-            50% { transform: translateY(-10px) scale(1.05); }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.04); }
         }
 
         @keyframes spinVinyl {
@@ -50,31 +49,33 @@
             to { transform: rotate(360deg); }
         }
 
-        @keyframes popHeart {
+        @keyframes coinPop {
+            0% { transform: translateY(10px) scale(0.7); opacity: 0; }
+            30% { transform: translateY(-15px) scale(1.15); opacity: 1; }
+            80% { transform: translateY(-35px) scale(1); opacity: 1; }
+            100% { transform: translateY(-50px) scale(0.9); opacity: 0; }
+        }
+
+        @keyframes heartBurst {
             0% { transform: scale(0.2); opacity: 0; }
             45% { transform: scale(1.35); opacity: 1; }
             100% { transform: scale(1.1); opacity: 0; }
         }
 
-        @keyframes coinRise {
-            0% { transform: translateY(0) scale(0.8); opacity: 1; }
-            100% { transform: translateY(-48px) scale(1.15); opacity: 0; }
-        }
-
         .animate-float {
-            animation: floatPulse 4.5s ease-in-out infinite;
+            animation: floatSlow 4.5s ease-in-out infinite;
         }
 
         .animate-vinyl {
             animation: spinVinyl 6s linear infinite;
         }
 
-        .pop-heart {
-            animation: popHeart 0.8s ease-out forwards;
+        .coin-float {
+            animation: coinPop 1.2s ease-out forwards;
         }
 
-        .coin-toast {
-            animation: coinRise 1.1s ease-out forwards;
+        .heart-burst {
+            animation: heartBurst 0.8s ease-out forwards;
         }
     </style>
 </head>
@@ -83,188 +84,191 @@
     <!-- Mobile App Shell -->
     <div class="w-full max-w-md min-h-screen bg-zinc-950 border-x border-zinc-800/80 flex flex-col justify-between relative shadow-2xl">
 
-        <!-- TOP BAR: Brand Name, Live Earnings Pill & Owner Shield -->
-        <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-2.5 flex items-center justify-between">
-            <div class="flex items-center gap-2 cursor-pointer" onclick="switchView('reels')">
-                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-400 via-cyan-500 to-pink-500 flex items-center justify-center font-black text-zinc-950 text-sm shadow-md">
-                    ▶₦
+        <!-- ==========================================
+             TOP OVERLAY BAR (Brand + Live Wallet + Owner Shield)
+             ========================================== -->
+        <header id="top-bar" class="fixed top-0 w-full max-w-md z-30 px-4 py-3 flex items-center justify-between bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2 pointer-events-auto cursor-pointer" onclick="switchView('reels')">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-400 via-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                    <span class="font-black text-zinc-950 text-sm">▶₦</span>
                 </div>
                 <div>
-                    <h1 id="app-brand-title" class="font-black text-base tracking-tight text-white leading-none">PayReel</h1>
-                    <span class="text-[10px] text-emerald-400 font-semibold">Watch & Create to Earn</span>
+                    <span id="brand-title-display" class="font-black text-base tracking-tight text-white drop-shadow">PayReel</span>
+                    <span class="block text-[9px] font-bold uppercase tracking-widest text-emerald-400">Watch & Create to Earn</span>
                 </div>
             </div>
 
-            <!-- Live Wallet Balance Pill -->
-            <div class="flex items-center gap-2">
-                <button onclick="switchView('wallet')" class="px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 flex items-center gap-1.5 transition cursor-pointer">
+            <!-- Right Controls: Live Balance Pill + Owner Shield -->
+            <div class="flex items-center gap-2 pointer-events-auto">
+                <!-- Live Earnings Pill -->
+                <button onclick="switchView('wallet')" class="px-3 py-1.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-emerald-500/40 backdrop-blur-md flex items-center gap-1.5 shadow-lg transition cursor-pointer">
                     <span class="text-xs">💰</span>
-                    <span id="header-balance" class="font-extrabold text-xs text-emerald-300">₦1,250</span>
+                    <span id="header-balance" class="font-extrabold text-xs text-emerald-400">₦1,250</span>
                 </button>
 
-                <!-- Owner Admin Panel Trigger -->
-                <button onclick="openOwnerGate()" class="p-2 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-amber-400 transition cursor-pointer" title="Owner Control Panel">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <!-- Owner Admin Shield -->
+                <button onclick="openOwnerGate()" class="w-8 h-8 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-lg transition cursor-pointer" title="Owner Admin Dashboard">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                 </button>
             </div>
         </header>
 
-        <!-- GLOBAL ANNOUNCEMENT BANNER (Controlled by Owner) -->
-        <div id="owner-banner" class="hidden bg-gradient-to-r from-emerald-500/20 via-amber-500/20 to-pink-500/20 border-b border-amber-500/30 px-4 py-1.5 text-xs text-amber-200 flex items-center justify-between">
-            <span id="owner-banner-text" class="truncate font-medium">📢 Double Creator Rewards active today!</span>
-            <button onclick="document.getElementById('owner-banner').classList.add('hidden')" class="font-bold text-amber-300 ml-2 cursor-pointer">&times;</button>
+        <!-- OWNER ANNOUNCEMENT TICKER -->
+        <div id="owner-banner" class="hidden fixed top-14 w-full max-w-md z-30 bg-amber-500/95 text-zinc-950 px-4 py-1.5 text-xs font-bold flex items-center justify-between shadow-md">
+            <span id="owner-banner-text" class="truncate">📢 Double Creator Rewards Weekend is LIVE!</span>
+            <button onclick="document.getElementById('owner-banner').classList.add('hidden')" class="ml-2 font-black cursor-pointer">&times;</button>
         </div>
 
-        <!-- MAIN CONTENT AREA -->
-        <main class="flex-grow pb-16">
+        <!-- FLOATING COIN REWARD ANIMATION ANCHOR -->
+        <div id="coin-pop-container" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-40"></div>
 
-            <!-- ==========================================
-                 VIEW 1: VERTICAL TIKTOK-STYLE REELS FEED
-                 ========================================== -->
-            <section id="view-reels" class="relative">
-                <!-- Watch-to-Earn Progress Ring / Bar -->
-                <div class="absolute top-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-                    <div class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                        <span class="text-[11px] font-bold text-white">Watch Reward: <span id="watch-timer-text" class="text-emerald-400">+₦50 in 5s</span></span>
+        <!-- ==========================================
+             VIEW 1: TIKTOK-STYLE SHORT VIDEO FEED
+             ========================================== -->
+        <main id="view-reels" class="flex-grow">
+            <!-- Watch-to-Earn Progress Strip -->
+            <div class="fixed top-14 left-1/2 -translate-x-1/2 w-full max-w-md z-20 px-4 pointer-events-none">
+                <div class="bg-black/45 backdrop-blur-md border border-white/10 rounded-full px-3 py-1 flex items-center justify-between text-[10px]">
+                    <span class="text-zinc-300 font-semibold">Watch Reward Timer:</span>
+                    <div class="w-28 h-1.5 bg-zinc-800 rounded-full overflow-hidden mx-2">
+                        <div id="watch-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 w-0 transition-all duration-300"></div>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md text-[11px] font-semibold text-zinc-200">
-                        For You 🔥
-                    </span>
+                    <span id="watch-reward-status" class="text-emerald-400 font-bold">+₦50 / reel</span>
+                </div>
+            </div>
+
+            <div id="reels-feed-container" class="reels-feed no-scrollbar bg-black">
+                <!-- Full-screen short reels injected dynamically -->
+            </div>
+        </main>
+
+        <!-- ==========================================
+             VIEW 2: EARN & CREATOR WALLET DASHBOARD
+             ========================================== -->
+        <section id="view-wallet" class="hidden flex-grow pt-16 pb-20 px-4 space-y-5 overflow-y-auto no-scrollbar">
+            
+            <!-- Total Balance Card -->
+            <div class="rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-700 to-zinc-900 p-6 border border-emerald-400/30 shadow-xl relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-200">Available Creator Balance</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-black/30 text-[10px] font-bold text-emerald-300">Verified Account ✔</span>
+                </div>
+                <div id="wallet-main-balance" class="text-4xl font-black text-white mt-2 tracking-tight">₦1,250.00</div>
+                <p class="text-xs text-emerald-100/80 mt-1">Earn from video views, creator tips, daily streaks & referrals.</p>
+
+                <div class="grid grid-cols-2 gap-2.5 mt-5">
+                    <button onclick="openWithdrawModal()" class="py-2.5 rounded-xl bg-white text-zinc-950 font-extrabold text-xs shadow-md hover:bg-zinc-100 transition cursor-pointer">
+                        💸 Withdraw Cash
+                    </button>
+                    <button onclick="openCreateReelModal()" class="py-2.5 rounded-xl bg-black/35 hover:bg-black/50 text-white border border-white/20 font-bold text-xs transition cursor-pointer">
+                        🎬 Post & Earn +₦150
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daily Check-In & Tasks -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-sm text-white">Daily Earning Missions</h3>
+                    <span class="text-[11px] text-emerald-400 font-semibold">Resets Daily</span>
                 </div>
 
-                <!-- Floating Coin Reward Animation Anchor -->
-                <div id="coin-reward-anchor" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-40"></div>
-
-                <!-- Vertical Snap Reels Container -->
-                <div id="reels-feed-container" class="reels-feed no-scrollbar bg-black">
-                    <!-- Reels injected dynamically by JS -->
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 VIEW 2: CREATOR WALLET & CASHOUT CENTER
-                 ========================================== -->
-            <section id="view-wallet" class="hidden px-4 pt-4 space-y-4">
-                <!-- Main Cash Card -->
-                <div class="rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-700 to-zinc-900 border border-emerald-400/30 p-5 shadow-xl relative overflow-hidden">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-100/80">Available Creator Balance</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-black/30 text-[11px] font-bold text-emerald-200">Verified Creator ✔</span>
-                    </div>
-                    <div id="wallet-main-balance" class="text-3xl font-black text-white mt-2">₦1,250.00</div>
-                    <p class="text-xs text-emerald-100/80 mt-1">Earn by watching reels, posting videos & receiving fan gifts.</p>
-
-                    <div class="grid grid-cols-2 gap-2.5 mt-4">
-                        <button onclick="claimDailyBonus()" id="daily-bonus-btn" class="py-2.5 px-3 rounded-xl bg-white text-zinc-950 font-extrabold text-xs shadow hover:bg-emerald-50 transition cursor-pointer">
-                            🎁 Claim Daily +₦100
-                        </button>
-                        <button onclick="openWithdrawModal()" class="py-2.5 px-3 rounded-xl bg-black/40 hover:bg-black/60 border border-white/25 text-white font-bold text-xs transition cursor-pointer">
-                            🏦 Withdraw Cash
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Ways to Earn Tasks -->
-                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-4 space-y-3">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Creator Earning Tasks</h3>
-
-                    <div class="flex items-center justify-between bg-zinc-800/60 p-3 rounded-2xl">
-                        <div class="flex items-center gap-3">
-                            <span class="text-xl">🎬</span>
-                            <div>
-                                <div class="text-xs font-bold text-white">Publish a Short Reel</div>
-                                <div class="text-[11px] text-zinc-400">Instant creator upload bonus</div>
-                            </div>
-                        </div>
-                        <button onclick="openCreateReelModal()" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 font-bold text-xs cursor-pointer">
-                            +₦150
-                        </button>
-                    </div>
-
-                    <div class="flex items-center justify-between bg-zinc-800/60 p-3 rounded-2xl">
-                        <div class="flex items-center gap-3">
-                            <span class="text-xl">👀</span>
-                            <div>
-                                <div class="text-xs font-bold text-white">Watch Reels (Every 8s)</div>
-                                <div class="text-[11px] text-zinc-400">Auto-credits while scrolling feed</div>
-                            </div>
-                        </div>
-                        <span class="px-3 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 font-bold text-xs">
-                            +₦50 / reel
-                        </span>
-                    </div>
-
-                    <div class="flex items-center justify-between bg-zinc-800/60 p-3 rounded-2xl">
-                        <div class="flex items-center gap-3">
-                            <span class="text-xl">🤝</span>
-                            <div>
-                                <div class="text-xs font-bold text-white">Invite a Friend</div>
-                                <div class="text-[11px] text-zinc-400">Share your creator referral link</div>
-                            </div>
-                        </div>
-                        <button onclick="copyReferralLink()" class="px-3 py-1.5 rounded-xl bg-pink-500/20 text-pink-300 font-bold text-xs cursor-pointer">
-                            +₦200
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Payout & Earnings History -->
-                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-4 space-y-2.5">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Recent Transactions & Payouts</h3>
-                    <div id="wallet-history-list" class="space-y-2 max-h-56 overflow-y-auto no-scrollbar">
-                        <!-- Transactions rendered by JS -->
-                    </div>
-                </div>
-            </section>
-
-            <!-- ==========================================
-                 VIEW 3: CREATOR STUDIO PROFILE
-                 ========================================== -->
-            <section id="view-profile" class="hidden px-4 pt-5 space-y-5">
-                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-center">
-                    <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-emerald-400 via-cyan-500 to-pink-500 p-1 mb-3 shadow-lg">
-                        <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center text-2xl font-black text-white">
-                            ME
-                        </div>
-                    </div>
-                    <h2 class="text-lg font-extrabold text-white">@PreciousCreator</h2>
-                    <p class="text-xs text-zinc-400 mt-1">Short-form video creator • Earning on PayReel 🎥💸</p>
-
-                    <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-zinc-800">
+                <!-- Mission 1: Daily Check-In -->
+                <div class="flex items-center justify-between bg-zinc-800/60 p-3 rounded-2xl border border-zinc-700/50">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">📅</span>
                         <div>
-                            <div id="profile-reel-count" class="text-base font-black text-white">1</div>
-                            <div class="text-[10px] text-zinc-400 uppercase">Reels</div>
-                        </div>
-                        <div>
-                            <div class="text-base font-black text-white">18.2K</div>
-                            <div class="text-[10px] text-zinc-400 uppercase">Followers</div>
-                        </div>
-                        <div>
-                            <div id="profile-earned-stat" class="text-base font-black text-emerald-400">₦1,250</div>
-                            <div class="text-[10px] text-zinc-400 uppercase">Earned</div>
+                            <div class="font-bold text-xs text-white">Daily Creator Check-In</div>
+                            <div class="text-[11px] text-zinc-400">Claim your free daily login bonus</div>
                         </div>
                     </div>
-
-                    <button onclick="openCreateReelModal()" class="mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 font-extrabold text-xs uppercase tracking-wider shadow-lg cursor-pointer">
-                        + Post New Reel (+₦150 Reward)
+                    <button id="daily-checkin-btn" onclick="claimDailyBonus()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs transition cursor-pointer">
+                        +₦100
                     </button>
                 </div>
 
-                <div>
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400 mb-3">Your Uploaded Reels</h3>
-                    <div id="profile-reels-grid" class="grid grid-cols-2 gap-3">
-                        <!-- Creator reels rendered here -->
+                <!-- Mission 2: Post a Reel -->
+                <div class="flex items-center justify-between bg-zinc-800/60 p-3 rounded-2xl border border-zinc-700/50">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🎥</span>
+                        <div>
+                            <div class="font-bold text-xs text-white">Publish a Short Reel</div>
+                            <div class="text-[11px] text-zinc-400">Instant creator upload reward</div>
+                        </div>
+                    </div>
+                    <button onclick="openCreateReelModal()" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30 font-bold text-xs transition cursor-pointer">
+                        +₦150
+                    </button>
+                </div>
+
+                <!-- Mission 3: Invite Friends -->
+                <div class="flex items-center justify-between bg-zinc-800/60 p-3 rounded-2xl border border-zinc-700/50">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🤝</span>
+                        <div>
+                            <div class="font-bold text-xs text-white">Invite a Creator Friend</div>
+                            <div class="text-[11px] text-zinc-400">Share your invite code: <span class="text-amber-400 font-bold">PAY23</span></div>
+                        </div>
+                    </div>
+                    <button onclick="claimReferralBonus()" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-bold text-xs transition cursor-pointer">
+                        Share +₦250
+                    </button>
+                </div>
+            </div>
+
+            <!-- Earnings & Payout History -->
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-4 space-y-3">
+                <h3 class="font-bold text-sm text-white">Recent Activity & Payouts</h3>
+                <div id="transactions-list" class="space-y-2.5">
+                    <!-- Dynamic history injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             VIEW 3: CREATOR PROFILE
+             ========================================== -->
+        <section id="view-profile" class="hidden flex-grow pt-16 pb-20 px-4 space-y-5 overflow-y-auto no-scrollbar">
+            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-center">
+                <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-emerald-400 via-cyan-500 to-purple-600 p-1 mb-3 shadow-lg">
+                    <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center text-2xl font-black text-white">
+                        ME
                     </div>
                 </div>
-            </section>
+                <h2 class="text-lg font-extrabold text-white">@PreciousCreator</h2>
+                <p class="text-xs text-zinc-400 mt-1">Creator Partner • Monetization Active 💸</p>
 
-        </main>
+                <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-zinc-800">
+                    <div>
+                        <div id="profile-reels-count" class="text-base font-extrabold text-white">1</div>
+                        <div class="text-[10px] text-zinc-400 uppercase">Reels</div>
+                    </div>
+                    <div>
+                        <div class="text-base font-extrabold text-white">18.9K</div>
+                        <div class="text-[10px] text-zinc-400 uppercase">Followers</div>
+                    </div>
+                    <div>
+                        <div id="profile-earned-total" class="text-base font-extrabold text-emerald-400">₦1,250</div>
+                        <div class="text-[10px] text-zinc-400 uppercase">Earned</div>
+                    </div>
+                </div>
+            </div>
 
-        <!-- BOTTOM NAVIGATION BAR -->
-        <nav class="fixed bottom-0 w-full max-w-md bg-zinc-950/95 backdrop-blur-md border-t border-zinc-800 px-6 py-2 flex items-center justify-between z-30">
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Your Monetized Reels</h3>
+                <div id="profile-reels-grid" class="grid grid-cols-2 gap-3">
+                    <!-- Creator reels grid -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BOTTOM NAVIGATION BAR (TikTok Style)
+             ========================================== -->
+        <nav class="fixed bottom-0 w-full max-w-md h-16 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-800/90 px-5 flex items-center justify-between z-30">
             <button onclick="switchView('reels')" id="nav-reels" class="flex flex-col items-center gap-1 text-white cursor-pointer">
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
@@ -272,19 +276,19 @@
                 <span class="text-[10px] font-bold">For You</span>
             </button>
 
-            <button onclick="switchView('wallet')" id="nav-wallet" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-emerald-400 cursor-pointer">
+            <button onclick="switchView('wallet')" id="nav-wallet" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
                 <span class="text-xl leading-none">💰</span>
                 <span class="text-[10px] font-bold">Earn / Cash</span>
             </button>
 
-            <!-- Center Create (+) Button -->
+            <!-- Center Create Reel (+) Button -->
             <button onclick="openCreateReelModal()" class="w-12 h-9 rounded-xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-pink-500 p-[2px] shadow-lg active:scale-95 transition cursor-pointer">
                 <div class="w-full h-full bg-zinc-950 rounded-[10px] flex items-center justify-center text-white font-black text-xl">
                     +
                 </div>
             </button>
 
-            <button onclick="openComments(postsData[0].id)" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
+            <button onclick="showToast('Creator Tips & Messages are up to date!')" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
@@ -300,69 +304,76 @@
         </nav>
 
         <!-- ==========================================
-             MODAL 1: CREATE REEL (+₦150 CREATOR REWARD)
+             MODAL 1: CREATE SHORT REEL (WITH REAL VIDEO UPLOAD)
              ========================================== -->
         <div id="create-reel-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
             <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                     <div>
-                        <h3 class="font-extrabold text-base text-white">Post New Reel</h3>
-                        <span class="text-[11px] text-emerald-400 font-semibold">Earn +₦150 instant creator bonus!</span>
+                        <h3 class="font-extrabold text-base text-white">Create & Monetize Reel</h3>
+                        <p class="text-[11px] text-emerald-400">Instant +₦150 Creator Upload Bonus</p>
                     </div>
-                    <button onclick="closeCreateReelModal()" class="text-zinc-400 hover:text-white text-xl cursor-pointer">&times;</button>
+                    <button onclick="closeCreateReelModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
                 </div>
 
                 <textarea id="reel-caption-input" rows="3" placeholder="Describe your video, add #trending hashtags..." class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl p-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400"></textarea>
 
+                <!-- Real Video File Picker from Phone Gallery / Camera -->
                 <div>
-                    <label class="text-xs text-zinc-400 font-medium block mb-2">Select Reel Backdrop & Vibe:</label>
+                    <label class="text-xs text-zinc-400 font-medium block mb-1.5">Upload Real Video from Phone (Gallery / Camera):</label>
+                    <label for="reel-video-file" class="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-2xl bg-zinc-800/90 hover:bg-zinc-800 border-2 border-dashed border-emerald-500/50 text-xs font-bold text-emerald-300 cursor-pointer transition">
+                        <span>📹</span>
+                        <span id="selected-video-label">Tap to Select Video from Gallery or Camera</span>
+                    </label>
+                    <input id="reel-video-file" type="file" accept="video/*" class="hidden" onchange="handleVideoFileSelect(this)">
+                </div>
+
+                <div>
+                    <label class="text-xs text-zinc-400 font-medium block mb-2">Or Select Animated Card Backdrop:</label>
                     <div class="grid grid-cols-4 gap-2">
-                        <button type="button" onclick="selectReelTheme(0)" class="reel-theme-opt h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-900 ring-2 ring-white cursor-pointer"></button>
-                        <button type="button" onclick="selectReelTheme(1)" class="reel-theme-opt h-11 rounded-xl bg-gradient-to-br from-pink-600 to-purple-900 cursor-pointer"></button>
-                        <button type="button" onclick="selectReelTheme(2)" class="reel-theme-opt h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-900 cursor-pointer"></button>
-                        <button type="button" onclick="selectReelTheme(3)" class="reel-theme-opt h-11 rounded-xl bg-gradient-to-br from-amber-500 to-rose-800 cursor-pointer"></button>
+                        <button type="button" onclick="selectReelTheme(0)" class="reel-theme-btn h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-900 ring-2 ring-white cursor-pointer"></button>
+                        <button type="button" onclick="selectReelTheme(1)" class="reel-theme-btn h-10 rounded-xl bg-gradient-to-br from-pink-600 to-purple-900 cursor-pointer"></button>
+                        <button type="button" onclick="selectReelTheme(2)" class="reel-theme-btn h-10 rounded-xl bg-gradient-to-br from-amber-500 to-rose-800 cursor-pointer"></button>
+                        <button type="button" onclick="selectReelTheme(3)" class="reel-theme-btn h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-900 cursor-pointer"></button>
                     </div>
                 </div>
 
-                <button onclick="publishNewReel()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 font-black text-sm shadow-lg cursor-pointer">
+                <button onclick="publishNewReel()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 font-extrabold text-sm text-zinc-950 shadow-lg hover:opacity-95 transition cursor-pointer">
                     Publish Reel & Claim +₦150
                 </button>
             </div>
         </div>
 
         <!-- ==========================================
-             MODAL 2: WITHDRAWAL / CASHOUT REQUEST
+             MODAL 2: WITHDRAW CASH REQUEST
              ========================================== -->
-        <div id="withdraw-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-            <div class="w-full max-w-md bg-zinc-900 border border-emerald-500/30 rounded-3xl p-5 space-y-4 shadow-2xl">
+        <div id="withdraw-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                     <h3 class="font-extrabold text-base text-white">Withdraw Creator Earnings</h3>
-                    <button onclick="closeWithdrawModal()" class="text-zinc-400 hover:text-white text-xl cursor-pointer">&times;</button>
+                    <button onclick="closeWithdrawModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
                 </div>
 
                 <div class="space-y-3">
                     <div>
                         <label class="text-xs text-zinc-400 block mb-1">Payout Method</label>
-                        <select id="withdraw-method" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
-                            <option value="OPay / PalmPay Wallet">OPay / PalmPay Instant Transfer</option>
-                            <option value="Nigerian Bank Transfer">Nigerian Bank Transfer (GTB, Access, Zenith, UBA)</option>
-                            <option value="Mobile Airtime Top-Up">Mobile Airtime (MTN / Airtel / Glo)</option>
-                            <option value="USDT Crypto Wallet">USDT (TRC20) Wallet</option>
+                        <select id="withdraw-method" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+                            <option value="Bank Transfer (OPay / PalmPay / GTBank)">Bank Transfer (OPay / PalmPay / Bank)</option>
+                            <option value="Mobile Airtime / Data Top-Up">Instant Airtime / Data Top-Up</option>
+                            <option value="PayPal / USDT Wallet">PayPal / Crypto Wallet</option>
                         </select>
                     </div>
-
                     <div>
-                        <label class="text-xs text-zinc-400 block mb-1">Account Number / Phone / Wallet Address</label>
-                        <input id="withdraw-account" type="text" placeholder="e.g. 8012345678 - OPay" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                        <label class="text-xs text-zinc-400 block mb-1">Account Number / Tag</label>
+                        <input id="withdraw-account" type="text" placeholder="e.g. 8012345678 - OPay" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
                     </div>
-
                     <div>
-                        <label class="text-xs text-zinc-400 block mb-1">Amount to Withdraw (Min ₦500)</label>
-                        <input id="withdraw-amount" type="number" min="500" placeholder="500" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                        <label class="text-xs text-zinc-400 block mb-1">Amount (Min ₦500)</label>
+                        <input id="withdraw-amount" type="number" placeholder="500" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
                     </div>
                 </div>
 
-                <button onclick="submitWithdrawal()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm shadow-lg cursor-pointer">
+                <button onclick="submitWithdrawal()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs shadow-lg cursor-pointer">
                     Submit Payout Request
                 </button>
             </div>
@@ -372,90 +383,81 @@
              MODAL 3: COMMENTS DRAWER
              ========================================== -->
         <div id="comments-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-end justify-center">
-            <div class="w-full max-w-md bg-zinc-900 border-t border-zinc-800 rounded-t-3xl p-5 flex flex-col max-h-[72vh]">
+            <div class="w-full max-w-md bg-zinc-900 border-t border-zinc-800 rounded-t-3xl p-5 flex flex-col max-h-[70vh]">
                 <div class="flex items-center justify-between pb-3 border-b border-zinc-800">
                     <span id="comments-header-title" class="font-bold text-sm text-white">Comments</span>
-                    <button onclick="closeComments()" class="text-zinc-400 hover:text-white text-xl cursor-pointer">&times;</button>
+                    <button onclick="closeCommentsModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
                 </div>
-                <div id="comments-list-box" class="flex-grow overflow-y-auto py-4 space-y-3 no-scrollbar"></div>
+                <div id="comments-list-container" class="flex-grow overflow-y-auto py-4 space-y-3 no-scrollbar"></div>
                 <div class="pt-3 border-t border-zinc-800 flex items-center gap-2">
-                    <input id="comment-text-input" type="text" placeholder="Drop a comment..." class="flex-grow bg-zinc-800 border border-zinc-700 rounded-full px-4 py-2 text-sm text-white focus:outline-none focus:border-emerald-400" onkeydown="if(event.key==='Enter') postComment()">
-                    <button onclick="postComment()" class="px-4 py-2 rounded-full bg-emerald-500 text-zinc-950 font-bold text-xs cursor-pointer">Send</button>
+                    <input id="comment-input" type="text" placeholder="Add a comment..." class="flex-grow bg-zinc-800 border border-zinc-700 rounded-full px-4 py-2 text-xs text-white focus:outline-none focus:border-emerald-400" onkeydown="if(event.key==='Enter') postComment()">
+                    <button onclick="postComment()" class="px-4 py-2 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Post</button>
                 </div>
             </div>
         </div>
 
         <!-- ==========================================
-             MODAL 4: OWNER PIN LOGIN GATE
+             MODAL 4: OWNER / ADMIN LOGIN & CONTROL PANEL
              ========================================== -->
         <div id="owner-login-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-            <div class="w-full max-w-sm bg-zinc-900 border border-amber-500/30 rounded-3xl p-6 space-y-4 text-center shadow-2xl">
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-2xl">🛡️</div>
+            <div class="w-full max-w-sm bg-zinc-900 border border-amber-500/30 rounded-3xl p-6 space-y-4 shadow-2xl text-center">
+                <div class="text-3xl">🛡️</div>
                 <div>
-                    <h3 class="font-extrabold text-lg text-white">Owner Admin Access</h3>
-                    <p class="text-xs text-zinc-400 mt-1">Enter your secret PIN to manage payouts & app settings. (Default PIN: <span class="text-amber-400 font-bold">1234</span>)</p>
+                    <h3 class="font-extrabold text-lg text-white">Owner Control Gate</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Enter your secret Owner PIN (Default: <span class="text-amber-400 font-bold">1234</span>)</p>
                 </div>
-                <input id="owner-pin-field" type="password" maxlength="12" placeholder="Enter PIN..." class="w-full text-center tracking-widest text-lg font-bold bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-amber-400" onkeydown="if(event.key==='Enter') checkOwnerPin()">
+                <input id="owner-pin-input" type="password" maxlength="12" placeholder="Enter PIN..." class="w-full text-center tracking-widest text-lg font-bold bg-zinc-800 border border-zinc-700 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-amber-400" onkeydown="if(event.key==='Enter') checkOwnerPin()">
                 <div class="flex gap-2">
                     <button onclick="closeOwnerGate()" class="flex-1 py-2.5 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-semibold cursor-pointer">Cancel</button>
-                    <button onclick="checkOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs cursor-pointer">Unlock</button>
+                    <button onclick="checkOwnerPin()" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Unlock</button>
                 </div>
             </div>
         </div>
 
-        <!-- ==========================================
-             MODAL 5: OWNER CONTROL & PAYOUT DASHBOARD
-             ========================================== -->
-        <div id="owner-dashboard-modal" class="hidden fixed inset-0 z-50 bg-zinc-950 flex justify-center overflow-y-auto">
-            <div class="w-full max-w-md bg-zinc-900 min-h-screen border-x border-zinc-800 p-5 space-y-5">
-                <div class="flex items-center justify-between border-b border-zinc-800 pb-3.5">
-                    <div class="flex items-center gap-2">
-                        <span class="text-xl">🛡️</span>
-                        <div>
-                            <h2 class="font-black text-base text-amber-400">Owner Payout & App Panel</h2>
-                            <p class="text-[11px] text-zinc-400">Approve Withdrawals & Customize Brand</p>
-                        </div>
+        <div id="owner-dashboard-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/95 backdrop-blur-md flex justify-center overflow-y-auto">
+            <div class="w-full max-w-md bg-zinc-900 min-h-screen border-x border-zinc-800 p-5 space-y-5 flex flex-col">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                    <div>
+                        <h2 class="font-extrabold text-base text-amber-400">🛡️ Owner Admin Panel</h2>
+                        <p class="text-[11px] text-zinc-400">Manage Payouts, Brand Name & Reels</p>
                     </div>
-                    <button onclick="closeOwnerDashboard()" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-xs font-bold text-white cursor-pointer">Exit</button>
+                    <button onclick="closeOwnerDashboard()" class="px-3 py-1.5 rounded-xl bg-zinc-800 text-xs font-bold text-white cursor-pointer">Close</button>
                 </div>
 
                 <!-- Rename App Brand -->
                 <div class="bg-zinc-800/60 border border-zinc-700/60 rounded-2xl p-4 space-y-2">
-                    <label class="text-xs font-bold text-cyan-300 block">✏️ Custom App Brand Name</label>
+                    <label class="text-xs font-bold text-emerald-300 block">✏️ Customize Your App Brand Name</label>
                     <div class="flex gap-2">
-                        <input id="custom-brand-input" type="text" placeholder="e.g. NaijaReels or CashVibe" class="flex-grow bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white">
-                        <button onclick="updateBrandName()" class="px-3.5 py-2 rounded-xl bg-cyan-500 text-zinc-950 font-bold text-xs cursor-pointer">Save</button>
+                        <input id="owner-brand-input" type="text" placeholder="e.g. PayReel Nigeria" class="flex-grow bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white">
+                        <button onclick="updateAppBrand()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Save</button>
                     </div>
                 </div>
 
-                <!-- Broadcast Top Banner -->
+                <!-- Broadcast Promo Banner -->
                 <div class="bg-zinc-800/60 border border-zinc-700/60 rounded-2xl p-4 space-y-2">
-                    <label class="text-xs font-bold text-amber-300 block">📢 Broadcast Live Reward Alert</label>
+                    <label class="text-xs font-bold text-amber-300 block">📢 Send Global Reward Alert</label>
                     <div class="flex gap-2">
-                        <input id="owner-alert-input" type="text" placeholder="Announce bonus rewards..." class="flex-grow bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white">
-                        <button onclick="sendOwnerBanner()" class="px-3.5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-bold text-xs cursor-pointer">Send</button>
+                        <input id="owner-alert-input" type="text" placeholder="e.g. 2x Watch Rewards Live Now!" class="flex-grow bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white">
+                        <button onclick="sendOwnerBanner()" class="px-3.5 py-2 rounded-xl bg-amber-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Send</button>
                     </div>
                 </div>
 
-                <!-- Pending Creator Payout Approvals -->
+                <!-- Pending Payout Approvals -->
                 <div class="space-y-2">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-zinc-400">Creator Withdrawal Requests</h3>
-                    <div id="owner-payouts-list" class="space-y-2 max-h-52 overflow-y-auto no-scrollbar"></div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Creator Payout Requests</h3>
+                    <div id="owner-payouts-list" class="space-y-2"></div>
                 </div>
 
-                <!-- Change Owner PIN -->
-                <div class="bg-zinc-800/60 border border-zinc-700/60 rounded-2xl p-4 space-y-2">
-                    <label class="text-xs font-bold text-zinc-300 block">🔑 Change Owner Secret PIN</label>
-                    <div class="flex gap-2">
-                        <input id="new-owner-pin-input" type="password" maxlength="12" placeholder="New PIN..." class="flex-grow bg-zinc-950 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white">
-                        <button onclick="saveNewOwnerPin()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs cursor-pointer">Update</button>
-                    </div>
+                <!-- Moderate Reels -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Moderate Active Reels</h3>
+                    <div id="owner-reels-list" class="space-y-2 max-h-48 overflow-y-auto no-scrollbar"></div>
                 </div>
             </div>
         </div>
 
         <!-- Toast Banner -->
-        <div id="toast-msg" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full border border-zinc-700 shadow-2xl">
+        <div id="toast-msg" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full border border-zinc-700 shadow-2xl">
             Done!
         </div>
 
@@ -469,169 +471,135 @@
          */
         const reelGradients = [
             "from-emerald-600 via-teal-800 to-zinc-950",
-            "from-pink-600 via-purple-800 to-indigo-950",
-            "from-cyan-500 via-blue-800 to-slate-950",
-            "from-amber-500 via-orange-700 to-rose-950"
+            "from-pink-600 via-purple-800 to-zinc-950",
+            "from-amber-500 via-orange-700 to-zinc-950",
+            "from-cyan-500 via-blue-800 to-zinc-950"
         ];
 
         let userBalance = parseInt(localStorage.getItem('payreel_balance') || '1250', 10);
         let dailyClaimed = false;
         let selectedTheme = 0;
+        let selectedVideoURL = null;
         let activeCommentId = null;
 
-        let transactions = JSON.parse(localStorage.getItem('payreel_tx') || 'null') || [
-            { id: 1, title: "Welcome Creator Signup Bonus", amount: "+₦1,000", status: "Completed", type: "earn" },
-            { id: 2, title: "Watch-to-Earn Session Reward", amount: "+₦250", status: "Completed", type: "earn" }
-        ];
-
-        let payoutRequests = JSON.parse(localStorage.getItem('payreel_payouts') || 'null') || [
-            { id: 501, user: "@PreciousCreator", method: "OPay Wallet", account: "8012345678", amount: 500, status: "Pending" }
-        ];
+        function handleVideoFileSelect(input) {
+            const file = input.files && input.files[0];
+            if (file) {
+                selectedVideoURL = URL.createObjectURL(file);
+                document.getElementById('selected-video-label').textContent = `✓ Selected: ${file.name}`;
+            }
+        }
 
         let postsData = [
             {
                 id: 1,
-                user: "@KofiBeats",
-                avatar: "KB",
-                caption: "Making Afrobeats in 30 seconds! Watch till the end to earn +₦50 🔥🎶 #PayReel #Afrobeats #CreatorEconomy",
-                music: "Original Sound - KofiBeats Lagos",
-                gradient: reelGradients[1],
-                emoji: "🎧",
+                user: "@TundeComedy",
+                avatar: "TC",
+                caption: "When your phone battery hits 1% right before the transfer alert enters 😂💸 #NaijaComedy #PayReel",
+                music: "Afro Street Vibes - Tunde Official",
+                gradient: reelGradients[0],
+                emoji: "😂",
+                videoUrl: null,
                 likes: 4820,
                 liked: false,
-                tipsEarned: 350,
+                tipsEarned: 850,
                 isMine: false,
                 comments: [
-                    { user: "Zara.dev", text: "Just tipped you ₦50! Fire beat 🔥" },
-                    { user: "TobiPlays", text: "Looping this all day!" }
+                    { user: "@ZaraVibes", text: "Too relatable! Sent you a ₦50 tip 😂" }
                 ]
             },
             {
                 id: 2,
-                user: "@PreciousCreator",
-                avatar: "ME",
-                caption: "Welcome to my official PayReel channel! Drop a comment & send a gift if you love tech & entertainment 🚀💸 #TechNaija #PayReel",
-                music: "Hustle & Flow - Creator Mix",
-                gradient: reelGradients[0],
-                emoji: "🚀",
-                likes: 1940,
+                user: "@KemiDance",
+                avatar: "KD",
+                caption: "New Amapiano dance challenge! Drop a tip if you nailed the footwork 🔥💃 #Amapiano #DanceChallenge",
+                music: "Lagos Night Groove - DJ Spin",
+                gradient: reelGradients[1],
+                emoji: "💃",
+                videoUrl: null,
+                likes: 9340,
                 liked: true,
-                tipsEarned: 600,
-                isMine: true,
+                tipsEarned: 2400,
+                isMine: false,
                 comments: [
-                    { user: "AmaraArt", text: "Congrats on launching your channel! 🎉" }
+                    { user: "@PreciousCreator", text: "Energy on 100%! 🔥" }
                 ]
             },
             {
                 id: 3,
-                user: "@AmaraArt",
-                avatar: "AA",
-                caption: "Neon cyberpunk street art timelapse ✨🎨 Double tap to support creators! #DigitalArt #Cyberpunk",
-                music: "Midnight Neon - Synthwave",
-                gradient: reelGradients[2],
-                emoji: "🌆",
-                likes: 6310,
-                liked: false,
-                tipsEarned: 900,
-                isMine: false,
-                comments: [
-                    { user: "KofiBeats", text: "Incredible colors!" }
-                ]
+                user: "@PreciousCreator",
+                avatar: "ME",
+                caption: "Welcome to my official PayReel channel! Watch reels, send creator gifts & cash out rewards 🚀💰 #CreatorEconomy",
+                music: "Original Audio - PreciousCreator",
+                gradient: reelGradients[3],
+                emoji: "🚀",
+                videoUrl: null,
+                likes: 615,
+                liked: true,
+                tipsEarned: 450,
+                isMine: true,
+                comments: []
             }
+        ];
+
+        let transactions = [
+            { title: "Welcome Creator Bonus", amount: "+₦1,000", type: "in", time: "Today" },
+            { title: "Watch-to-Earn Milestone", amount: "+₦250", type: "in", time: "Today" }
+        ];
+
+        let payoutRequests = [
+            { id: 501, user: "@TundeComedy", method: "OPay - 8012345678", amount: 2500, status: "Pending" }
         ];
 
         /**
          * ==========================================
-         * WATCH-TO-EARN AUTO TIMER
+         * WATCH-TO-EARN AUTOMATIC REWARD ENGINE
          * ==========================================
          */
-        let watchSeconds = 8;
+        let watchSeconds = 0;
         setInterval(() => {
             const reelsView = document.getElementById('view-reels');
             if (reelsView.classList.contains('hidden')) return;
 
-            watchSeconds--;
-            const timerLabel = document.getElementById('watch-timer-text');
-            if (watchSeconds <= 0) {
-                watchSeconds = 8;
+            watchSeconds++;
+            const pct = Math.min(100, (watchSeconds / 8) * 100);
+            document.getElementById('watch-progress-bar').style.width = pct + '%';
+
+            if (watchSeconds >= 8) {
+                watchSeconds = 0;
+                document.getElementById('watch-progress-bar').style.width = '0%';
                 creditEarnings(50, "Watch-to-Earn Reel Reward");
                 spawnFloatingCoin("+₦50 Earned!");
             }
-            if (timerLabel) {
-                timerLabel.textContent = `+₦50 in ${watchSeconds}s`;
-            }
         }, 1000);
 
-        function spawnFloatingCoin(label) {
-            const anchor = document.getElementById('coin-reward-anchor');
-            if (!anchor) return;
-            const badge = document.createElement('div');
-            badge.className = "coin-toast px-3.5 py-1.5 rounded-full bg-emerald-500 text-zinc-950 font-black text-xs shadow-xl";
-            badge.textContent = `💰 ${label}`;
-            anchor.appendChild(badge);
-            setTimeout(() => badge.remove(), 1100);
-        }
-
-        function creditEarnings(amount, reason) {
+        function creditEarnings(amount, label) {
             userBalance += amount;
             localStorage.setItem('payreel_balance', userBalance.toString());
-            transactions.unshift({
-                id: Date.now(),
-                title: reason,
-                amount: `+₦${amount.toLocaleString()}`,
-                status: "Completed",
-                type: "earn"
-            });
-            localStorage.setItem('payreel_tx', JSON.stringify(transactions));
-            updateWalletUI();
+            transactions.unshift({ title: label, amount: `+₦${amount}`, type: "in", time: "Just now" });
+            updateWalletDisplays();
         }
 
-        function updateWalletUI() {
-            document.getElementById('header-balance').textContent = `₦${userBalance.toLocaleString()}`;
-            document.getElementById('wallet-main-balance').textContent = `₦${userBalance.toLocaleString()}.00`;
-            document.getElementById('profile-earned-stat').textContent = `₦${userBalance.toLocaleString()}`;
+        function updateWalletDisplays() {
+            const formatted = `₦${userBalance.toLocaleString()}`;
+            document.getElementById('header-balance').textContent = formatted;
+            document.getElementById('wallet-main-balance').textContent = `${formatted}.00`;
+            document.getElementById('profile-earned-total').textContent = formatted;
+            renderTransactions();
+        }
 
-            const historyBox = document.getElementById('wallet-history-list');
-            historyBox.innerHTML = '';
-            transactions.forEach(tx => {
-                const row = document.createElement('div');
-                row.className = "flex items-center justify-between bg-zinc-800/50 px-3.5 py-2.5 rounded-2xl text-xs";
-                row.innerHTML = `
-                    <div>
-                        <div class="font-bold text-white">${escapeHTML(tx.title)}</div>
-                        <div class="text-[10px] text-zinc-400">${tx.status}</div>
-                    </div>
-                    <span class="font-extrabold ${tx.type === 'earn' ? 'text-emerald-400' : 'text-amber-400'}">${tx.amount}</span>
-                `;
-                historyBox.appendChild(row);
-            });
+        function spawnFloatingCoin(text) {
+            const anchor = document.getElementById('coin-pop-container');
+            const badge = document.createElement('div');
+            badge.className = "coin-float px-4 py-1.5 rounded-full bg-emerald-500 text-zinc-950 font-black text-xs shadow-xl";
+            badge.textContent = `💰 ${text}`;
+            anchor.innerHTML = '';
+            anchor.appendChild(badge);
         }
 
         /**
          * ==========================================
-         * VIEW NAVIGATION
-         * ==========================================
-         */
-        function switchView(view) {
-            document.getElementById('view-reels').classList.toggle('hidden', view !== 'reels');
-            document.getElementById('view-wallet').classList.toggle('hidden', view !== 'wallet');
-            document.getElementById('view-profile').classList.toggle('hidden', view !== 'profile');
-
-            ['reels', 'wallet', 'profile'].forEach(id => {
-                const btn = document.getElementById(`nav-${id}`);
-                if (btn) {
-                    btn.classList.toggle('text-white', id === view);
-                    btn.classList.toggle('text-zinc-500', id !== view);
-                }
-            });
-
-            if (view === 'wallet') updateWalletUI();
-            if (view === 'profile') renderProfile();
-        }
-
-        /**
-         * ==========================================
-         * RENDER REELS & PROFILE
+         * RENDER REELS, WALLET & PROFILE
          * ==========================================
          */
         function renderReels() {
@@ -640,24 +608,34 @@
 
             postsData.forEach(post => {
                 const slide = document.createElement('div');
-                slide.className = `reel-card relative w-full bg-gradient-to-b ${post.gradient} flex flex-col justify-between p-5 pt-14 select-none`;
+                slide.className = `reel-card relative w-full bg-gradient-to-b ${post.gradient} flex flex-col justify-between p-5 pt-14 select-none overflow-hidden`;
                 slide.ondblclick = () => doubleTapReel(post.id, slide);
 
+                const centerMediaHTML = post.videoUrl
+                    ? `<video src="${post.videoUrl}" class="absolute inset-0 w-full h-full object-cover z-0" autoplay loop muted playsinline onclick="this.muted = !this.muted; showToast(this.muted ? '🔇 Muted' : '🔊 Sound On')"></video>
+                       <div class="relative z-10 mt-auto mb-3 pointer-events-none">
+                           <span class="px-3 py-1 rounded-full bg-black/55 text-[11px] font-bold text-emerald-300 border border-emerald-400/30">
+                               🎁 Creator Tips: ₦${post.tipsEarned} • Tap video for sound
+                           </span>
+                       </div>`
+                    : `<div class="my-auto flex flex-col items-center text-center pointer-events-none z-10">
+                           <div class="text-8xl mb-4 animate-float drop-shadow-2xl">${post.emoji}</div>
+                           <span class="px-3 py-1 rounded-full bg-black/40 text-[11px] font-bold text-emerald-300 border border-emerald-400/30">
+                               🎁 Creator Tips: ₦${post.tipsEarned}
+                           </span>
+                       </div>`;
+
                 slide.innerHTML = `
-                    <!-- Center Visual Stage -->
-                    <div class="my-auto flex flex-col items-center text-center pointer-events-none">
-                        <div class="text-8xl mb-4 animate-float drop-shadow-2xl">${post.emoji}</div>
-                        <span class="px-3 py-1 rounded-full bg-black/40 text-[11px] font-bold text-emerald-300 border border-emerald-400/30">
-                            🎁 Creator Tips: ₦${post.tipsEarned}
-                        </span>
-                    </div>
+                    <!-- Center Visual Stage (Real Video or Animated Card) -->
+                    ${centerMediaHTML}
 
                     <!-- Heart Animation Anchor -->
                     <div class="heart-anchor pointer-events-none absolute inset-0 flex items-center justify-center z-20"></div>
 
-                    <!-- Bottom Creator Info & Right Action Column -->
+                    <!-- Bottom Overlay: Creator Info + Right Action Bar -->
                     <div class="flex items-end justify-between gap-3 z-10">
-                        <div class="space-y-2 max-w-[75%]">
+                        <!-- Left Creator Details -->
+                        <div class="space-y-2 max-w-[74%]">
                             <div class="flex items-center gap-2">
                                 <div class="w-9 h-9 rounded-full bg-black/60 border border-white/40 flex items-center justify-center font-extrabold text-xs text-white">
                                     ${post.avatar}
@@ -668,14 +646,15 @@
                                 </button>
                             </div>
                             <p class="text-xs text-white/95 leading-snug drop-shadow">${escapeHTML(post.caption)}</p>
-                            <div class="flex items-center gap-1.5 text-[11px] text-white/85 bg-black/40 px-3 py-1 rounded-full w-fit">
+                            <div class="flex items-center gap-2 text-[11px] text-white/85 bg-black/40 px-3 py-1 rounded-full w-fit">
                                 <span>🎵</span>
-                                <span class="truncate max-w-[180px]">${post.music}</span>
+                                <span class="truncate max-w-[175px]">${post.music}</span>
                             </div>
                         </div>
 
-                        <!-- Right TikTok-Style Action Sidebar -->
+                        <!-- Right TikTok-Style Action Sidebar + Gift Tip Button -->
                         <div class="flex flex-col items-center gap-3.5">
+                            <!-- Like -->
                             <button onclick="toggleReelLike(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
                                 <div class="w-11 h-11 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-xl">
                                     ${post.liked ? '❤️' : '🤍'}
@@ -683,22 +662,24 @@
                                 <span class="text-[11px] font-bold text-white">${formatCount(post.likes)}</span>
                             </button>
 
-                            <!-- Send Creator Gift / Tip Button -->
-                            <button onclick="sendCreatorGift(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
-                                <div class="w-11 h-11 rounded-full bg-amber-500/30 border border-amber-400/60 backdrop-blur-md flex items-center justify-center text-xl">
+                            <!-- Send Creator Tip (Monetization Feature) -->
+                            <button onclick="sendCreatorTip(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
+                                <div class="w-11 h-11 rounded-full bg-amber-500/25 border border-amber-400 backdrop-blur-md flex items-center justify-center text-xl shadow-lg">
                                     🎁
                                 </div>
                                 <span class="text-[10px] font-extrabold text-amber-300">Tip ₦50</span>
                             </button>
 
-                            <button onclick="openComments(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
+                            <!-- Comment -->
+                            <button onclick="openCommentsModal(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
                                 <div class="w-11 h-11 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-xl">
                                     💬
                                 </div>
                                 <span class="text-[11px] font-bold text-white">${post.comments.length}</span>
                             </button>
 
-                            <div class="w-10 h-10 rounded-full bg-zinc-900 border-2 border-zinc-600 flex items-center justify-center text-xs animate-vinyl">
+                            <!-- Spinning Music Disc -->
+                            <div class="w-10 h-10 rounded-full bg-zinc-900 border-2 border-zinc-600 flex items-center justify-center text-xs animate-vinyl shadow-lg">
                                 💿
                             </div>
                         </div>
@@ -708,31 +689,62 @@
             });
         }
 
+        function renderTransactions() {
+            const list = document.getElementById('transactions-list');
+            list.innerHTML = '';
+            transactions.forEach(tx => {
+                const row = document.createElement('div');
+                row.className = "flex items-center justify-between text-xs py-2 border-b border-zinc-800/80 last:border-0";
+                row.innerHTML = `
+                    <div>
+                        <div class="font-bold text-zinc-200">${escapeHTML(tx.title)}</div>
+                        <div class="text-[10px] text-zinc-500">${tx.time}</div>
+                    </div>
+                    <span class="font-extrabold ${tx.type === 'in' ? 'text-emerald-400' : 'text-rose-400'}">${tx.amount}</span>
+                `;
+                list.appendChild(row);
+            });
+        }
+
         function renderProfile() {
             const myReels = postsData.filter(p => p.isMine);
-            document.getElementById('profile-reel-count').textContent = myReels.length;
-            document.getElementById('profile-earned-stat').textContent = `₦${userBalance.toLocaleString()}`;
-
+            document.getElementById('profile-reels-count').textContent = myReels.length;
             const grid = document.getElementById('profile-reels-grid');
             grid.innerHTML = '';
+
             myReels.forEach(reel => {
-                const card = document.createElement('div');
-                card.onclick = () => switchView('reels');
-                card.className = `h-36 rounded-2xl bg-gradient-to-br ${reel.gradient} p-3 flex flex-col justify-between border border-white/10 cursor-pointer`;
-                card.innerHTML = `
-                    <span class="text-2xl">${reel.emoji}</span>
-                    <p class="text-[11px] text-white font-semibold line-clamp-2">${escapeHTML(reel.caption)}</p>
-                    <span class="text-[10px] text-emerald-300 font-bold">🎁 ₦${reel.tipsEarned} earned</span>
+                const item = document.createElement('div');
+                item.onclick = () => switchView('reels');
+                item.className = `h-36 rounded-2xl bg-gradient-to-br ${reel.gradient} p-3 flex flex-col justify-between cursor-pointer border border-white/10`;
+                item.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl">${reel.videoUrl ? '🎬' : reel.emoji}</span>
+                        <span class="text-[10px] font-bold bg-black/40 px-2 py-0.5 rounded-full text-emerald-300">₦${reel.tipsEarned}</span>
+                    </div>
+                    <p class="text-[11px] text-white font-medium line-clamp-2">${escapeHTML(reel.caption)}</p>
                 `;
-                grid.appendChild(card);
+                grid.appendChild(item);
             });
         }
 
         /**
          * ==========================================
-         * INTERACTIONS: LIKES, GIFTS, POSTING & CASHOUT
+         * INTERACTIONS: CREATING REELS, TIPPING & PAYOUTS
          * ==========================================
          */
+        function switchView(view) {
+            ['reels', 'wallet', 'profile'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+                const nav = document.getElementById(`nav-${v}`);
+                if (nav) {
+                    nav.classList.toggle('text-white', v === view);
+                    nav.classList.toggle('text-zinc-500', v !== view);
+                }
+            });
+            if (view === 'wallet') updateWalletDisplays();
+            if (view === 'profile') renderProfile();
+        }
+
         function toggleReelLike(id) {
             const post = postsData.find(p => p.id === id);
             if (!post) return;
@@ -741,56 +753,53 @@
             renderReels();
         }
 
-        function doubleTapReel(id, el) {
+        function doubleTapReel(id, slideEl) {
             const post = postsData.find(p => p.id === id);
             if (post && !post.liked) {
                 post.liked = true;
                 post.likes += 1;
                 renderReels();
             }
-            const anchor = el.querySelector('.heart-anchor');
+            const anchor = slideEl.querySelector('.heart-anchor');
             if (anchor) {
-                anchor.innerHTML = `<span class="text-7xl pop-heart drop-shadow-2xl">❤️</span>`;
+                anchor.innerHTML = `<span class="text-7xl heart-burst drop-shadow-2xl">❤️</span>`;
                 setTimeout(() => { anchor.innerHTML = ''; }, 800);
             }
         }
 
-        function sendCreatorGift(id) {
-            const post = postsData.find(p => p.id === id);
-            if (!post) return;
+        function sendCreatorTip(id) {
             if (userBalance < 50) {
-                showToast('Watch more reels to earn balance for gifts!');
+                showToast('Watch a reel for 8s to earn more coins first!');
                 return;
             }
+            const post = postsData.find(p => p.id === id);
+            if (!post) return;
             userBalance -= 50;
             post.tipsEarned += 50;
             localStorage.setItem('payreel_balance', userBalance.toString());
-            transactions.unshift({
-                id: Date.now(),
-                title: `Sent Creator Gift to ${post.user}`,
-                amount: "-₦50",
-                status: "Completed",
-                type: "spend"
-            });
-            updateWalletUI();
+            transactions.unshift({ title: `Sent Gift Tip to ${post.user}`, amount: "-₦50", type: "out", time: "Just now" });
+            updateWalletDisplays();
             renderReels();
-            showToast(`Sent ₦50 Creator Gift to ${post.user}! 🎁`);
+            showToast(`🎁 Sent ₦50 Creator Gift to ${post.user}!`);
         }
 
         function claimDailyBonus() {
             if (dailyClaimed) {
-                showToast('Daily bonus already claimed today!');
+                showToast('Already claimed today! Come back tomorrow.');
                 return;
             }
             dailyClaimed = true;
+            const btn = document.getElementById('daily-checkin-btn');
+            btn.textContent = 'Claimed ✓';
+            btn.className = "px-3.5 py-1.5 rounded-xl bg-zinc-700 text-zinc-400 font-bold text-xs";
             creditEarnings(100, "Daily Creator Check-In Bonus");
-            document.getElementById('daily-bonus-btn').textContent = "✓ Claimed Today";
-            showToast('Claimed +₦100 Daily Bonus! 🎉');
+            spawnFloatingCoin("+₦100 Daily Bonus!");
         }
 
-        function copyReferralLink() {
-            creditEarnings(200, "Friend Referral Invite Bonus");
-            showToast('Referral link copied! +₦200 credited 🤝');
+        function claimReferralBonus() {
+            creditEarnings(250, "Referral Invite Link Shared (PAY23)");
+            spawnFloatingCoin("+₦250 Invite Bonus!");
+            showToast('Invite code PAY23 copied! +₦250 credited.');
         }
 
         // Create Reel Modal
@@ -804,7 +813,7 @@
 
         function selectReelTheme(idx) {
             selectedTheme = idx;
-            document.querySelectorAll('.reel-theme-opt').forEach((btn, i) => {
+            document.querySelectorAll('.reel-theme-btn').forEach((btn, i) => {
                 btn.classList.toggle('ring-2', i === idx);
                 btn.classList.toggle('ring-white', i === idx);
             });
@@ -813,8 +822,8 @@
         function publishNewReel() {
             const input = document.getElementById('reel-caption-input');
             const caption = input.value.trim();
-            if (!caption) {
-                showToast('Write a caption for your reel first!');
+            if (!caption && !selectedVideoURL) {
+                showToast('Select a video or write a caption first!');
                 return;
             }
             const emojis = ["🔥", "🎬", "💸", "✨", "🎶"];
@@ -822,10 +831,11 @@
                 id: Date.now(),
                 user: "@PreciousCreator",
                 avatar: "ME",
-                caption: caption,
+                caption: caption || "Check out my new PayReel video! 🔥🎬 #PayReel",
                 music: "Original Audio - PreciousCreator",
                 gradient: reelGradients[selectedTheme],
                 emoji: emojis[Math.floor(Math.random() * emojis.length)],
+                videoUrl: selectedVideoURL,
                 likes: 1,
                 liked: true,
                 tipsEarned: 150,
@@ -834,6 +844,9 @@
             });
 
             input.value = '';
+            selectedVideoURL = null;
+            document.getElementById('reel-video-file').value = '';
+            document.getElementById('selected-video-label').textContent = 'Tap to Select Video from Gallery or Camera';
             closeCreateReelModal();
             creditEarnings(150, "Published New Short Reel");
             renderReels();
@@ -851,100 +864,80 @@
         }
 
         function submitWithdrawal() {
-            const method = document.getElementById('withdraw-method').value;
             const account = document.getElementById('withdraw-account').value.trim();
             const amount = parseInt(document.getElementById('withdraw-amount').value, 10);
+            const method = document.getElementById('withdraw-method').value;
 
-            if (!account) {
-                showToast('Please enter your account or phone number.');
-                return;
-            }
-            if (isNaN(amount) || amount < 500) {
-                showToast('Minimum withdrawal amount is ₦500.');
+            if (!account || isNaN(amount) || amount < 500) {
+                showToast('Enter valid account & minimum ₦500!');
                 return;
             }
             if (amount > userBalance) {
-                showToast('Insufficient wallet balance!');
+                showToast('Insufficient balance!');
                 return;
             }
 
             userBalance -= amount;
             localStorage.setItem('payreel_balance', userBalance.toString());
+            transactions.unshift({ title: `Withdrawal (${method.split(' ')[0]})`, amount: `-₦${amount}`, type: "out", time: "Pending" });
+            payoutRequests.unshift({ id: Date.now(), user: "@PreciousCreator", method: `${method} - ${account}`, amount, status: "Pending" });
 
-            transactions.unshift({
-                id: Date.now(),
-                title: `Withdrawal (${method})`,
-                amount: `-₦${amount.toLocaleString()}`,
-                status: "Pending Owner Approval",
-                type: "spend"
-            });
-            localStorage.setItem('payreel_tx', JSON.stringify(transactions));
-
-            payoutRequests.unshift({
-                id: Date.now(),
-                user: "@PreciousCreator",
-                method: method,
-                account: account,
-                amount: amount,
-                status: "Pending"
-            });
-            localStorage.setItem('payreel_payouts', JSON.stringify(payoutRequests));
-
+            document.getElementById('withdraw-account').value = '';
+            document.getElementById('withdraw-amount').value = '';
             closeWithdrawModal();
-            updateWalletUI();
-            showToast('Withdrawal submitted! Approve it in Owner Panel 🛡️');
+            updateWalletDisplays();
+            showToast('Withdrawal request submitted! 💸');
         }
 
-        // Comments Drawer
-        function openComments(id) {
+        // Comments Modal
+        function openCommentsModal(id) {
             activeCommentId = id;
             const post = postsData.find(p => p.id === id);
             if (!post) return;
             document.getElementById('comments-header-title').textContent = `${post.comments.length} Comments`;
-            const box = document.getElementById('comments-list-box');
-            box.innerHTML = '';
-
-            post.comments.forEach(c => {
-                const item = document.createElement('div');
-                item.className = "bg-zinc-800/80 rounded-2xl px-3.5 py-2.5 text-xs";
-                item.innerHTML = `<span class="font-bold text-emerald-400 block">${escapeHTML(c.user)}</span><p class="text-zinc-200 mt-0.5">${escapeHTML(c.text)}</p>`;
-                box.appendChild(item);
-            });
-
+            const container = document.getElementById('comments-list-container');
+            container.innerHTML = post.comments.length === 0
+                ? `<p class="text-center text-xs text-zinc-500 py-8">No comments yet. Be the first!</p>`
+                : post.comments.map(c => `
+                    <div class="bg-zinc-800/80 rounded-2xl p-3 text-xs">
+                        <span class="font-bold text-emerald-400 block mb-0.5">${escapeHTML(c.user)}</span>
+                        <p class="text-zinc-200">${escapeHTML(c.text)}</p>
+                    </div>
+                `).join('');
             document.getElementById('comments-modal').classList.remove('hidden');
         }
 
-        function closeComments() {
+        function closeCommentsModal() {
             document.getElementById('comments-modal').classList.add('hidden');
         }
 
         function postComment() {
-            const input = document.getElementById('comment-text-input');
+            const input = document.getElementById('comment-input');
             const text = input.value.trim();
             if (!text || !activeCommentId) return;
             const post = postsData.find(p => p.id === activeCommentId);
             if (post) {
                 post.comments.push({ user: "@PreciousCreator", text });
                 input.value = '';
-                openComments(activeCommentId);
+                openCommentsModal(activeCommentId);
                 renderReels();
             }
         }
 
         /**
          * ==========================================
-         * OWNER CONTROL & PAYOUT DASHBOARD
+         * OWNER / ADMIN DASHBOARD LOGIC
          * ==========================================
          */
         let ownerPin = localStorage.getItem('payreel_owner_pin') || '1234';
-        let ownerUnlocked = false;
+        let ownerAuthed = false;
 
         function openOwnerGate() {
-            if (ownerUnlocked) {
+            if (ownerAuthed) {
                 openOwnerDashboard();
                 return;
             }
-            document.getElementById('owner-pin-field').value = '';
+            document.getElementById('owner-pin-input').value = '';
             document.getElementById('owner-login-modal').classList.remove('hidden');
         }
 
@@ -953,19 +946,17 @@
         }
 
         function checkOwnerPin() {
-            const val = document.getElementById('owner-pin-field').value.trim();
-            if (val === ownerPin) {
-                ownerUnlocked = true;
+            if (document.getElementById('owner-pin-input').value.trim() === ownerPin) {
+                ownerAuthed = true;
                 closeOwnerGate();
                 openOwnerDashboard();
-                showToast('Owner Panel Unlocked! 🛡️');
             } else {
                 showToast('Wrong PIN! Default is 1234');
             }
         }
 
         function openOwnerDashboard() {
-            renderOwnerPayouts();
+            renderOwnerPanel();
             document.getElementById('owner-dashboard-modal').classList.remove('hidden');
         }
 
@@ -973,73 +964,71 @@
             document.getElementById('owner-dashboard-modal').classList.add('hidden');
         }
 
-        function renderOwnerPayouts() {
-            const list = document.getElementById('owner-payouts-list');
-            list.innerHTML = '';
-
-            payoutRequests.forEach(req => {
-                const card = document.createElement('div');
-                card.className = "bg-zinc-800/80 border border-zinc-700 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs";
-                card.innerHTML = `
+        function renderOwnerPanel() {
+            const payoutsEl = document.getElementById('owner-payouts-list');
+            payoutsEl.innerHTML = payoutRequests.map(req => `
+                <div class="bg-zinc-800/80 border border-zinc-700 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
                     <div>
-                        <div class="font-bold text-white">${escapeHTML(req.user)} • ₦${req.amount.toLocaleString()}</div>
-                        <div class="text-[11px] text-zinc-400">${escapeHTML(req.method)} (${escapeHTML(req.account)})</div>
+                        <div class="font-bold text-white">${escapeHTML(req.user)} • ₦${req.amount}</div>
+                        <div class="text-[10px] text-zinc-400">${escapeHTML(req.method)}</div>
                     </div>
-                    ${req.status === 'Pending'
-                        ? `<button onclick="approvePayout(${req.id})" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-[11px] cursor-pointer">Approve</button>`
-                        : `<span class="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 font-bold text-[11px]">Paid ✔</span>`
-                    }
-                `;
-                list.appendChild(card);
-            });
+                    <button onclick="approvePayout(${req.id})" class="px-3 py-1.5 rounded-xl font-extrabold text-[11px] cursor-pointer ${req.status === 'Paid' ? 'bg-zinc-700 text-emerald-400' : 'bg-emerald-500 text-zinc-950'}">
+                        ${req.status === 'Paid' ? 'Paid ✓' : 'Approve'}
+                    </button>
+                </div>
+            `).join('');
+
+            const reelsEl = document.getElementById('owner-reels-list');
+            reelsEl.innerHTML = postsData.map(p => `
+                <div class="bg-zinc-800/80 border border-zinc-700 rounded-2xl p-2.5 flex items-center justify-between gap-2 text-xs">
+                    <span class="truncate text-zinc-200 font-medium">${escapeHTML(p.user)}: ${escapeHTML(p.caption)}</span>
+                    <button onclick="deleteReelAsOwner(${p.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold text-[11px] cursor-pointer">Delete</button>
+                </div>
+            `).join('');
         }
 
-        function approvePayout(reqId) {
-            const req = payoutRequests.find(r => r.id === reqId);
-            if (!req) return;
-            req.status = "Paid";
-            localStorage.setItem('payreel_payouts', JSON.stringify(payoutRequests));
-            renderOwnerPayouts();
-            showToast(`Approved ₦${req.amount} payout! ✅`);
+        function approvePayout(id) {
+            const req = payoutRequests.find(r => r.id === id);
+            if (req) {
+                req.status = 'Paid';
+                renderOwnerPanel();
+                showToast('Payout marked as Paid! ✓');
+            }
         }
 
-        function updateBrandName() {
-            const val = document.getElementById('custom-brand-input').value.trim();
-            if (!val) return;
-            document.getElementById('app-brand-title').textContent = val;
-            document.title = `${val} — Watch, Create & Earn`;
-            document.getElementById('custom-brand-input').value = '';
-            showToast(`App renamed to ${val}!`);
+        function deleteReelAsOwner(id) {
+            postsData = postsData.filter(p => p.id !== id);
+            renderOwnerPanel();
+            renderReels();
+            showToast('Reel removed by Owner.');
+        }
+
+        function updateAppBrand() {
+            const name = document.getElementById('owner-brand-input').value.trim();
+            if (!name) return;
+            document.getElementById('brand-title-display').textContent = name;
+            document.getElementById('owner-brand-input').value = '';
+            showToast(`App renamed to ${name}!`);
         }
 
         function sendOwnerBanner() {
-            const val = document.getElementById('owner-alert-input').value.trim();
-            if (!val) return;
-            document.getElementById('owner-banner-text').textContent = `📢 ${val}`;
+            const msg = document.getElementById('owner-alert-input').value.trim();
+            if (!msg) return;
+            document.getElementById('owner-banner-text').textContent = `📢 ${msg}`;
             document.getElementById('owner-banner').classList.remove('hidden');
             document.getElementById('owner-alert-input').value = '';
-            showToast('Reward announcement published!');
+            showToast('Global alert sent!');
         }
 
-        function saveNewOwnerPin() {
-            const val = document.getElementById('new-owner-pin-input').value.trim();
-            if (val.length < 4) {
-                showToast('PIN must be at least 4 characters');
-                return;
-            }
-            ownerPin = val;
-            localStorage.setItem('payreel_owner_pin', val);
-            document.getElementById('new-owner-pin-input').value = '';
-            showToast('Owner PIN updated! 🔑');
-        }
-
-        // Utilities
+        // Helpers
         function formatCount(n) {
             return n >= 1000 ? (n / 1000).toFixed(1) + 'K' : n;
         }
 
         function escapeHTML(str) {
-            return str.replace(/[&<>"']/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[t]));
+            return str.replace(/[&<>"']/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[tag]));
         }
 
         function showToast(msg) {
@@ -1049,10 +1038,9 @@
             setTimeout(() => el.classList.add('hidden'), 2400);
         }
 
-        // Boot App
         window.onload = function () {
             renderReels();
-            updateWalletUI();
+            updateWalletDisplays();
         };
     </script>
 </body>
