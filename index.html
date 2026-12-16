@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>PayReel • Watch, Create & Earn Rewards</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -10,12 +10,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: #050507;
             color: #fafafa;
             overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
+            margin: 0;
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -31,12 +36,14 @@
             scroll-snap-type: y mandatory;
             overflow-y: scroll;
             height: calc(100vh - 64px);
+            height: calc(100dvh - 64px);
         }
 
         .reel-card {
             scroll-snap-align: start;
             scroll-snap-stop: always;
             height: calc(100vh - 64px);
+            height: calc(100dvh - 64px);
         }
 
         @keyframes floatSlow {
@@ -85,11 +92,11 @@
     <div class="w-full max-w-md min-h-screen bg-zinc-950 border-x border-zinc-800/80 flex flex-col justify-between relative shadow-2xl">
 
         <!-- ==========================================
-             TOP OVERLAY BAR (Brand + Live Wallet + Owner Shield)
+             TOP OVERLAY BAR (Brand + Search + Live Wallet + Owner Shield)
              ========================================== -->
-        <header id="top-bar" class="fixed top-0 w-full max-w-md z-30 px-4 py-3 flex items-center justify-between bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none">
+        <header id="top-bar" class="fixed top-0 w-full max-w-md z-30 px-4 py-3 flex items-center justify-between bg-gradient-to-b from-black/90 via-black/55 to-transparent pointer-events-none">
             <!-- Brand Logo -->
-            <div class="flex items-center gap-2 pointer-events-auto cursor-pointer" onclick="switchView('reels')">
+            <div class="flex items-center gap-2 pointer-events-auto cursor-pointer" onclick="resetFeedFilter(); switchView('reels')">
                 <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-400 via-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/30">
                     <span class="font-black text-zinc-950 text-sm">▶₦</span>
                 </div>
@@ -99,8 +106,15 @@
                 </div>
             </div>
 
-            <!-- Right Controls: Live Balance Pill + Owner Shield -->
+            <!-- Right Controls: Search + Live Balance Pill + Owner Shield -->
             <div class="flex items-center gap-2 pointer-events-auto">
+                <!-- Discover / Search Button -->
+                <button onclick="openDiscoverModal()" class="w-8 h-8 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/80 flex items-center justify-center text-zinc-200 shadow-lg transition cursor-pointer" title="Discover & Search Reels">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+                    </svg>
+                </button>
+
                 <!-- Live Earnings Pill -->
                 <button onclick="switchView('wallet')" class="px-3 py-1.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-emerald-500/40 backdrop-blur-md flex items-center gap-1.5 shadow-lg transition cursor-pointer">
                     <span class="text-xs">💰</span>
@@ -129,14 +143,20 @@
              VIEW 1: TIKTOK-STYLE SHORT VIDEO FEED
              ========================================== -->
         <main id="view-reels" class="flex-grow">
-            <!-- Watch-to-Earn Progress Strip -->
-            <div class="fixed top-14 left-1/2 -translate-x-1/2 w-full max-w-md z-20 px-4 pointer-events-none">
+            <!-- Watch-to-Earn Progress Strip + Active Filter Badge -->
+            <div class="fixed top-14 left-1/2 -translate-x-1/2 w-full max-w-md z-20 px-4 space-y-1.5 pointer-events-none">
                 <div class="bg-black/45 backdrop-blur-md border border-white/10 rounded-full px-3 py-1 flex items-center justify-between text-[10px]">
                     <span class="text-zinc-300 font-semibold">Watch Reward Timer:</span>
                     <div class="w-28 h-1.5 bg-zinc-800 rounded-full overflow-hidden mx-2">
                         <div id="watch-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 w-0 transition-all duration-300"></div>
                     </div>
                     <span id="watch-reward-status" class="text-emerald-400 font-bold">+₦50 / reel</span>
+                </div>
+
+                <!-- Active Search/Hashtag Filter Indicator -->
+                <div id="active-filter-bar" class="hidden pointer-events-auto flex items-center justify-between bg-emerald-500/90 text-zinc-950 rounded-full px-3.5 py-1 text-[11px] font-extrabold shadow-lg">
+                    <span id="active-filter-label">Showing: #PayReel</span>
+                    <button onclick="resetFeedFilter()" class="underline ml-2 cursor-pointer">Show All</button>
                 </div>
             </div>
 
@@ -159,12 +179,15 @@
                 <div id="wallet-main-balance" class="text-4xl font-black text-white mt-2 tracking-tight">₦1,250.00</div>
                 <p class="text-xs text-emerald-100/80 mt-1">Earn from video views, creator tips, daily streaks & referrals.</p>
 
-                <div class="grid grid-cols-2 gap-2.5 mt-5">
+                <div class="grid grid-cols-3 gap-2 mt-5">
                     <button onclick="openWithdrawModal()" class="py-2.5 rounded-xl bg-white text-zinc-950 font-extrabold text-xs shadow-md hover:bg-zinc-100 transition cursor-pointer">
-                        💸 Withdraw Cash
+                        💸 Withdraw
+                    </button>
+                    <button onclick="openTopupModal()" class="py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-extrabold text-xs shadow-md hover:bg-amber-300 transition cursor-pointer">
+                        💳 Buy Coins
                     </button>
                     <button onclick="openCreateReelModal()" class="py-2.5 rounded-xl bg-black/35 hover:bg-black/50 text-white border border-white/20 font-bold text-xs transition cursor-pointer">
-                        🎬 Post & Earn +₦150
+                        🎬 +₦150 Reel
                     </button>
                 </div>
             </div>
@@ -229,46 +252,133 @@
         </section>
 
         <!-- ==========================================
-             VIEW 3: CREATOR PROFILE
+             VIEW 3: MESSAGES, STORIES & ACTIVITY INBOX
              ========================================== -->
-        <section id="view-profile" class="hidden flex-grow pt-16 pb-20 px-4 space-y-5 overflow-y-auto no-scrollbar">
-            <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-6 text-center">
-                <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-emerald-400 via-cyan-500 to-purple-600 p-1 mb-3 shadow-lg">
-                    <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center text-2xl font-black text-white">
-                        ME
-                    </div>
+        <section id="view-inbox" class="hidden flex-grow pt-16 pb-20 px-4 space-y-4 overflow-y-auto no-scrollbar">
+            <!-- Top Stories Strip (Photos & Videos) -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">24h Creator Stories (Photo & Video)</span>
+                    <button onclick="openAddStoryModal()" class="text-[11px] font-bold text-cyan-300 hover:underline cursor-pointer">+ Add Story</button>
                 </div>
-                <h2 class="text-lg font-extrabold text-white">@PreciousCreator</h2>
-                <p class="text-xs text-zinc-400 mt-1">Creator Partner • Monetization Active 💸</p>
+                <div id="stories-carousel-bar" class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Story circles injected here -->
+                </div>
+            </div>
 
-                <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-zinc-800">
-                    <div>
-                        <div id="profile-reels-count" class="text-base font-extrabold text-white">1</div>
-                        <div class="text-[10px] text-zinc-400 uppercase">Reels</div>
+            <!-- Page Mode Tabs: Direct Messages vs Alerts -->
+            <div class="grid grid-cols-2 gap-1.5 bg-zinc-900 p-1 rounded-2xl border border-zinc-800 text-xs font-extrabold">
+                <button id="inbox-tab-messages" onclick="switchInboxSubtab('messages')" class="py-2 rounded-xl bg-emerald-500 text-zinc-950 transition cursor-pointer">
+                    💬 Direct Messages
+                </button>
+                <button id="inbox-tab-alerts" onclick="switchInboxSubtab('alerts')" class="py-2 rounded-xl text-zinc-400 hover:text-white transition cursor-pointer">
+                    🔔 Activity & Tips
+                </button>
+            </div>
+
+            <!-- Sub-view A: Direct Messages & Chat -->
+            <div id="inbox-messages-panel" class="space-y-3">
+                <div id="dm-threads-list" class="space-y-2">
+                    <!-- Conversation list injected here -->
+                <!-- Upload Gallery Photo/Video OR Record Live Camera -->
+                <div class="grid grid-cols-2 gap-2">
+                    <label for="reel-video-file" class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-dashed border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/15 cursor-pointer transition text-center">
+                        <span class="text-xl mb-1">🖼️🎬</span>
+                        <span class="text-[11px] font-extrabold text-emerald-300">Photo / Video</span>
+                        <span class="text-[9px] text-zinc-400">JPG, PNG, MP4, MOV</span>
+                    </label>
+                    <button type="button" onclick="toggleLiveCameraBox()" class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-dashed border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/15 cursor-pointer transition text-center">
+                        <span class="text-xl mb-1">🎥</span>
+                        <span class="text-[11px] font-extrabold text-cyan-300">Record Camera</span>
+                        <span class="text-[9px] text-zinc-400">Live Video + Audio</span>
+                    </button>
+                </div>
+                <input id="reel-video-file" type="file" accept="image/*,video/*" class="hidden" onchange="handleVideoFileSelect(this)">
+                <p id="selected-video-label" class="text-[11px] text-center font-bold text-emerald-300">No photo or video selected yet</p>
+
+                <!-- MEDIA EDITOR STUDIO (Appears when a Photo or Video is selected/recorded) -->
+                <div id="media-editor-studio" class="hidden space-y-3 bg-zinc-950 border border-emerald-500/35 rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-emerald-400">✨ Media Editor Studio</span>
+                        <button type="button" onclick="clearSelectedMedia()" class="text-[11px] text-rose-400 font-bold hover:underline cursor-pointer">Remove</button>
                     </div>
-                    <div>
-                        <div class="text-base font-extrabold text-white">18.9K</div>
-                        <div class="text-[10px] text-zinc-400 uppercase">Followers</div>
+
+                    <!-- Live Preview Canvas Stage -->
+                    <div class="relative w-full h-64 rounded-2xl bg-black overflow-hidden flex items-center justify-center border border-zinc-800">
+                        <img id="editor-image-preview" class="hidden w-full h-full object-cover transition-all duration-200" alt="Edited preview">
+                        <video id="editor-video-preview" class="hidden w-full h-full object-cover transition-all duration-200" autoplay loop muted playsinline></video>
+
+                        <!-- Draggable / Live Text & Sticker Overlay -->
+                        <div id="editor-overlay-layer" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                            <span id="editor-sticker-badge" class="text-4xl drop-shadow-lg mb-1"></span>
+                            <span id="editor-text-badge" class="hidden px-3 py-1 rounded-xl bg-black/65 text-white font-black text-sm tracking-wide shadow-lg border border-white/15"></span>
+                        </div>
+
+                        <!-- Sound Toggle for Video Preview -->
+                        <button type="button" id="editor-sound-btn" onclick="toggleEditorPreviewAudio()" class="hidden absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-bold border border-white/20 cursor-pointer">
+                            🔇 Unmute
+                        </button>
                     </div>
+
+                    <!-- Filter Presets -->
                     <div>
-                        <div id="profile-earned-total" class="text-base font-extrabold text-emerald-400">₦1,250</div>
-                        <div class="text-[10px] text-zinc-400 uppercase">Earned</div>
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1.5">Color Filter</label>
+                        <div class="grid grid-cols-5 gap-1.5 text-[10px] font-bold">
+                            <button type="button" onclick="setMediaFilter('none', this)" class="editor-filter-btn py-1.5 rounded-lg bg-emerald-500 text-zinc-950 cursor-pointer">Normal</button>
+                            <button type="button" onclick="setMediaFilter('contrast(1.2) saturate(1.4)', this)" class="editor-filter-btn py-1.5 rounded-lg bg-zinc-800 text-zinc-300 cursor-pointer">Vivid</button>
+                            <button type="button" onclick="setMediaFilter('sepia(0.45) contrast(1.1) brightness(1.05)', this)" class="editor-filter-btn py-1.5 rounded-lg bg-zinc-800 text-zinc-300 cursor-pointer">Warm</button>
+                            <button type="button" onclick="setMediaFilter('hue-rotate(25deg) contrast(1.15)', this)" class="editor-filter-btn py-1.5 rounded-lg bg-zinc-800 text-zinc-300 cursor-pointer">Cyber</button>
+                            <button type="button" onclick="setMediaFilter('grayscale(1) contrast(1.2)', this)" class="editor-filter-btn py-1.5 rounded-lg bg-zinc-800 text-zinc-300 cursor-pointer">B&W</button>
+                        </div>
+                    </div>
+
+                    <!-- Brightness & Fit Controls -->
+                    <div class="grid grid-cols-2 gap-2 items-center">
+                        <div>
+                            <label class="text-[10px] font-bold text-zinc-400 block mb-1">Brightness: <span id="editor-brightness-val">100%</span></label>
+                            <input id="editor-brightness-slider" type="range" min="60" max="150" value="100" oninput="updateMediaBrightness(this.value)" class="w-full accent-emerald-400 cursor-pointer">
+                        </div>
+                        <div class="flex flex-col">
+                            <label class="text-[10px] font-bold text-zinc-400 block mb-1">Frame Fit</label>
+                            <button type="button" id="editor-fit-btn" onclick="toggleMediaFit()" class="py-1.5 px-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-bold cursor-pointer">
+                                Fit: Full Fill
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Text & Sticker Overlay -->
+                    <div class="space-y-2">
+                        <input id="editor-overlay-text-input" type="text" maxlength="40" placeholder="Add text sticker on photo/video..." oninput="updateEditorOverlayText(this.value)" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-bold text-zinc-400">Stickers:</span>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="setEditorSticker('')" class="px-2 py-1 rounded-lg bg-zinc-800 text-[10px] text-zinc-300 cursor-pointer">None</button>
+                                <button type="button" onclick="setEditorSticker('🔥')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">🔥</button>
+                                <button type="button" onclick="setEditorSticker('💸')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">💸</button>
+                                <button type="button" onclick="setEditorSticker('😂')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">😂</button>
+                                <button type="button" onclick="setEditorSticker('👑')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">👑</button>
+                                <button type="button" onclick="setEditorSticker('❤️')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">❤️</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
             <div>
-                <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Your Monetized Reels</h3>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Your Monetized Reels</h3>
+                    <button onclick="openCreateReelModal()" class="text-xs font-bold text-emerald-400 hover:underline cursor-pointer">+ New Reel</button>
+                </div>
                 <div id="profile-reels-grid" class="grid grid-cols-2 gap-3">
-                    <!-- Creator reels grid -->
+                    <!-- User's published monetized reels render here -->
                 </div>
             </div>
         </section>
 
         <!-- ==========================================
-             BOTTOM NAVIGATION BAR (TikTok Style)
+             BOTTOM NAVIGATION BAR
              ========================================== -->
-        <nav class="fixed bottom-0 w-full max-w-md h-16 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-800/90 px-5 flex items-center justify-between z-30">
+        <nav class="fixed bottom-0 w-full max-w-md h-16 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-800/90 px-8 flex items-center justify-between z-30">
             <button onclick="switchView('reels')" id="nav-reels" class="flex flex-col items-center gap-1 text-white cursor-pointer">
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
@@ -277,7 +387,7 @@
             </button>
 
             <button onclick="switchView('wallet')" id="nav-wallet" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
-                <span class="text-xl leading-none">💰</span>
+                <span class="text-lg leading-none">💰</span>
                 <span class="text-[10px] font-bold">Earn / Cash</span>
             </button>
 
@@ -288,11 +398,12 @@
                 </div>
             </button>
 
-            <button onclick="showToast('Creator Tips & Messages are up to date!')" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
+            <button onclick="switchView('inbox')" id="nav-inbox" class="relative flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
+                <span id="inbox-unread-dot" class="absolute -top-0.5 right-1 w-2 h-2 rounded-full bg-emerald-400"></span>
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                 </svg>
-                <span class="text-[10px] font-bold">Inbox</span>
+                <span class="text-[10px] font-bold">Messages</span>
             </button>
 
             <button onclick="switchView('profile')" id="nav-profile" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
@@ -304,77 +415,148 @@
         </nav>
 
         <!-- ==========================================
-             MODAL 1: CREATE SHORT REEL (WITH REAL VIDEO UPLOAD)
+             MODAL 1: CREATE MONETIZED SHORT REEL (GALLERY OR CAMERA)
              ========================================== -->
         <div id="create-reel-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-            <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
+            <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                     <div>
-                        <h3 class="font-extrabold text-base text-white">Create & Monetize Reel</h3>
-                        <p class="text-[11px] text-emerald-400">Instant +₦150 Creator Upload Bonus</p>
+                        <h3 class="font-extrabold text-base text-white">Post a Short Reel</h3>
+                        <span class="text-[11px] text-emerald-400 font-bold">Earn +₦150 instant creator reward + fan gifts!</span>
                     </div>
                     <button onclick="closeCreateReelModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
                 </div>
 
-                <textarea id="reel-caption-input" rows="3" placeholder="Describe your video, add #trending hashtags..." class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl p-3.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400"></textarea>
-
-                <!-- Real Video File Picker from Phone Gallery / Camera -->
-                <div>
-                    <label class="text-xs text-zinc-400 font-medium block mb-1.5">Upload Real Video from Phone (Gallery / Camera):</label>
-                    <label for="reel-video-file" class="flex items-center justify-center gap-2 w-full py-3.5 px-4 rounded-2xl bg-zinc-800/90 hover:bg-zinc-800 border-2 border-dashed border-emerald-500/50 text-xs font-bold text-emerald-300 cursor-pointer transition">
-                        <span>📹</span>
-                        <span id="selected-video-label">Tap to Select Video from Gallery or Camera</span>
+                <!-- Upload Gallery Video OR Record Live Camera -->
+                <div class="grid grid-cols-2 gap-2">
+                    <label for="reel-video-file" class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-dashed border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/15 cursor-pointer transition text-center">
+                        <span class="text-xl mb-1">📁</span>
+                        <span class="text-[11px] font-extrabold text-emerald-300">Upload Gallery</span>
+                        <span class="text-[9px] text-zinc-400">MP4, MOV, WebM</span>
                     </label>
-                    <input id="reel-video-file" type="file" accept="video/*" class="hidden" onchange="handleVideoFileSelect(this)">
+                    <button type="button" onclick="toggleLiveCameraBox()" class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-dashed border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/15 cursor-pointer transition text-center">
+                        <span class="text-xl mb-1">🎥</span>
+                        <span class="text-[11px] font-extrabold text-cyan-300">Record Camera</span>
+                        <span class="text-[9px] text-zinc-400">Live Video + Audio</span>
+                    </button>
                 </div>
+                <input id="reel-video-file" type="file" accept="video/*" class="hidden" onchange="handleVideoFileSelect(this)">
+                <p id="selected-video-label" class="text-[11px] text-center font-bold text-emerald-300">No video selected yet (or post a styled text reel below)</p>
 
-                <div>
-                    <label class="text-xs text-zinc-400 font-medium block mb-2">Or Select Animated Card Backdrop:</label>
-                    <div class="grid grid-cols-4 gap-2">
-                        <button type="button" onclick="selectReelTheme(0)" class="reel-theme-btn h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-900 ring-2 ring-white cursor-pointer"></button>
-                        <button type="button" onclick="selectReelTheme(1)" class="reel-theme-btn h-10 rounded-xl bg-gradient-to-br from-pink-600 to-purple-900 cursor-pointer"></button>
-                        <button type="button" onclick="selectReelTheme(2)" class="reel-theme-btn h-10 rounded-xl bg-gradient-to-br from-amber-500 to-rose-800 cursor-pointer"></button>
-                        <button type="button" onclick="selectReelTheme(3)" class="reel-theme-btn h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-900 cursor-pointer"></button>
+                <!-- Live Camera Recorder Stage -->
+                <div id="live-camera-box" class="hidden space-y-2 bg-black p-3 rounded-2xl border border-zinc-800">
+                    <video id="camera-preview-el" class="w-full h-48 rounded-xl object-cover bg-zinc-950" autoplay muted playsinline></video>
+                    <div class="flex gap-2">
+                        <button type="button" id="start-rec-btn" onclick="startCameraRecording()" class="flex-1 py-2 rounded-xl bg-rose-500 text-white font-extrabold text-xs cursor-pointer">● Start Recording</button>
+                        <button type="button" id="stop-rec-btn" onclick="stopCameraRecording()" class="hidden flex-1 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">■ Save Clip</button>
                     </div>
                 </div>
 
-                <button onclick="publishNewReel()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 font-extrabold text-sm text-zinc-950 shadow-lg hover:opacity-95 transition cursor-pointer">
-                    Publish Reel & Claim +₦150
+                <textarea id="reel-caption-input" rows="2" placeholder="Describe your video, comedy skit, music or tutorial... #PayReel" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl p-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400"></textarea>
+
+                <div>
+                    <label class="text-xs text-zinc-400 font-semibold block mb-2">Choose Backdrop Theme (for Text Reels):</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" onclick="selectReelTheme(0)" class="reel-theme-btn h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-900 ring-2 ring-white cursor-pointer"></button>
+                        <button type="button" onclick="selectReelTheme(1)" class="reel-theme-btn h-9 rounded-xl bg-gradient-to-br from-pink-600 to-purple-900 cursor-pointer"></button>
+                        <button type="button" onclick="selectReelTheme(2)" class="reel-theme-btn h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-800 cursor-pointer"></button>
+                        <button type="button" onclick="selectReelTheme(3)" class="reel-theme-btn h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-900 cursor-pointer"></button>
+                    </div>
+                </div>
+
+                <button onclick="publishNewReel()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 font-black text-sm shadow-lg hover:opacity-95 transition cursor-pointer">
+                    Publish Reel & Claim +₦150 💸
                 </button>
             </div>
         </div>
 
         <!-- ==========================================
-             MODAL 2: WITHDRAW CASH REQUEST
+             MODAL 2: WITHDRAW CASH REQUEST (WITH PAYSTACK BANK CODES)
              ========================================== -->
         <div id="withdraw-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                    <h3 class="font-extrabold text-base text-white">Withdraw Creator Earnings</h3>
+                    <div>
+                        <h3 class="font-extrabold text-base text-white">Withdraw Creator Earnings</h3>
+                        <p class="text-[10px] text-emerald-400">Supports Instant Nigerian Bank & Wallet Transfers</p>
+                    </div>
                     <button onclick="closeWithdrawModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
                 </div>
 
                 <div class="space-y-3">
                     <div>
-                        <label class="text-xs text-zinc-400 block mb-1">Payout Method</label>
-                        <select id="withdraw-method" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
-                            <option value="Bank Transfer (OPay / PalmPay / GTBank)">Bank Transfer (OPay / PalmPay / Bank)</option>
-                            <option value="Mobile Airtime / Data Top-Up">Instant Airtime / Data Top-Up</option>
-                            <option value="PayPal / USDT Wallet">PayPal / Crypto Wallet</option>
+                        <label class="text-xs text-zinc-400 block mb-1">Select Nigerian Bank / Mobile Wallet</label>
+                        <select id="withdraw-bank-code" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+                            <option value="999992|OPay">OPay Digital Services (999992)</option>
+                            <option value="999991|PalmPay">PalmPay Wallet (999991)</option>
+                            <option value="50515|Moniepoint">Moniepoint MFB (50515)</option>
+                            <option value="50211|Kuda Bank">Kuda Microfinance Bank (50211)</option>
+                            <option value="058|GTBank">Guaranty Trust Bank - GTBank (058)</option>
+                            <option value="044|Access Bank">Access Bank (044)</option>
+                            <option value="011|First Bank">First Bank of Nigeria (011)</option>
+                            <option value="033|UBA">United Bank for Africa - UBA (033)</option>
+                            <option value="057|Zenith Bank">Zenith Bank (057)</option>
                         </select>
                     </div>
                     <div>
-                        <label class="text-xs text-zinc-400 block mb-1">Account Number / Tag</label>
-                        <input id="withdraw-account" type="text" placeholder="e.g. 8012345678 - OPay" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                        <label class="text-xs text-zinc-400 block mb-1">10-Digit Account Number</label>
+                        <input id="withdraw-account" type="tel" maxlength="10" placeholder="e.g. 8012345678" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
                     </div>
                     <div>
-                        <label class="text-xs text-zinc-400 block mb-1">Amount (Min ₦500)</label>
+                        <label class="text-xs text-zinc-400 block mb-1">Amount in Naira (Min ₦500)</label>
                         <input id="withdraw-amount" type="number" placeholder="500" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
                     </div>
                 </div>
 
-                <button onclick="submitWithdrawal()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs shadow-lg cursor-pointer">
+                <button id="withdraw-submit-btn" onclick="submitWithdrawal()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs shadow-lg cursor-pointer">
                     Submit Payout Request
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             MODAL 2B: BUY CREATOR COINS (PAYSTACK CHECKOUT)
+             ========================================== -->
+        <div id="topup-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-zinc-900 border border-amber-500/30 rounded-3xl p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                    <div>
+                        <h3 class="font-extrabold text-base text-amber-300">💳 Top Up Creator Coins</h3>
+                        <p class="text-[10px] text-zinc-400">Buy coins to send Creator Gifts & boost reels</p>
+                    </div>
+                    <button onclick="closeTopupModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="selectTopupPack(500, this)" class="topup-pack-btn p-3 rounded-2xl bg-amber-500/20 border-2 border-amber-400 text-center cursor-pointer">
+                        <div class="text-base">🪙</div>
+                        <div class="font-black text-xs text-white mt-1">₦500</div>
+                        <div class="text-[9px] text-amber-300">10 Tips</div>
+                    </button>
+                    <button type="button" onclick="selectTopupPack(1500, this)" class="topup-pack-btn p-3 rounded-2xl bg-zinc-800 border border-zinc-700 text-center cursor-pointer">
+                        <div class="text-base">💰</div>
+                        <div class="font-black text-xs text-white mt-1">₦1,500</div>
+                        <div class="text-[9px] text-emerald-400">+₦200 Bonus</div>
+                    </button>
+                    <button type="button" onclick="selectTopupPack(5000, this)" class="topup-pack-btn p-3 rounded-2xl bg-zinc-800 border border-zinc-700 text-center cursor-pointer">
+                        <div class="text-base">👑</div>
+                        <div class="font-black text-xs text-white mt-1">₦5,000</div>
+                        <div class="text-[9px] text-emerald-400">+₦1,000 Bonus</div>
+                    </button>
+                </div>
+
+                <div>
+                    <label class="text-xs text-zinc-400 block mb-1">Your Email (for Paystack Receipt)</label>
+                    <input id="topup-email-input" type="email" placeholder="creator@example.com" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                </div>
+
+                <div>
+                    <label class="text-xs text-zinc-400 block mb-1">Paystack Public Key (Optional — leave blank for Demo)</label>
+                    <input id="paystack-public-key-input" type="text" placeholder="pk_test_xxxxxxxxxxxxxxxxxxxx" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                </div>
+
+                <button onclick="processCoinTopup()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 font-black text-xs shadow-lg cursor-pointer">
+                    Pay & Credit Wallet Now
                 </button>
             </div>
         </div>
@@ -456,6 +638,229 @@
             </div>
         </div>
 
+        <!-- ==========================================
+             MODAL 5: EDIT CREATOR PROFILE
+             ========================================== -->
+        <div id="edit-profile-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                    <h3 class="font-extrabold text-base text-white">✏️ Customize Creator Profile</h3>
+                    <button onclick="closeEditProfileModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-1">Creator Handle</label>
+                        <input id="edit-handle-input" type="text" placeholder="@PreciousCreator" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-1">Avatar Badge Initials (2–3 letters)</label>
+                        <input id="edit-avatar-input" type="text" maxlength="3" placeholder="ME" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white uppercase focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-1">Bio / Status Line</label>
+                        <input id="edit-bio-input" type="text" placeholder="Creator Partner • Monetization Active 💸" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-1">Displayed Follower Count</label>
+                        <input id="edit-followers-input" type="text" placeholder="18.9K" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                </div>
+
+                <button onclick="saveProfileChanges()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 font-extrabold text-xs shadow-lg cursor-pointer">
+                    Save Profile Details
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             MODAL 6: SUPABASE CLOUD BACKEND CONNECTION
+             ========================================== -->
+        <div id="cloud-sync-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-zinc-900 border border-cyan-500/30 rounded-3xl p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                    <div>
+                        <h3 class="font-extrabold text-base text-cyan-300">☁️ Supabase Cloud Sync</h3>
+                        <p class="text-[11px] text-zinc-400">Persist reels, videos & balances across devices</p>
+                    </div>
+                    <button onclick="closeCloudSyncModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-1">Supabase Project URL</label>
+                        <input id="supabase-url-input" type="url" placeholder="https://xyzcompany.supabase.co" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-1">Supabase Public Anon Key</label>
+                        <input id="supabase-key-input" type="password" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <button onclick="disconnectSupabase()" class="flex-1 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs cursor-pointer">
+                        Use Local Only
+                    </button>
+                    <button onclick="connectSupabase()" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-zinc-950 font-extrabold text-xs cursor-pointer">
+                        Connect & Sync
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             MODAL 7: DISCOVER, SEARCH & CREATOR LEADERBOARD
+             ========================================== -->
+        <div id="discover-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-start justify-center p-4 pt-16">
+            <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                    <h3 class="font-extrabold text-base text-white">🔍 Discover Reels & Creators</h3>
+                    <button onclick="closeDiscoverModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+                </div>
+
+                <div class="flex gap-2">
+                    <input id="discover-search-input" type="text" placeholder="Search creator, caption, or #hashtag..." class="flex-grow bg-zinc-800 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" onkeydown="if(event.key==='Enter') applyFeedSearch()">
+                    <button onclick="applyFeedSearch()" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Go</button>
+                </div>
+
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-2">Trending Hashtags</span>
+                    <div class="flex flex-wrap gap-1.5 text-xs font-bold">
+                        <button onclick="quickFilterTag('#PayReel')" class="px-3 py-1 rounded-full bg-zinc-800 hover:bg-emerald-500/20 text-emerald-300 border border-zinc-700 cursor-pointer">#PayReel</button>
+                        <button onclick="quickFilterTag('#NaijaComedy')" class="px-3 py-1 rounded-full bg-zinc-800 hover:bg-emerald-500/20 text-emerald-300 border border-zinc-700 cursor-pointer">#NaijaComedy</button>
+                        <button onclick="quickFilterTag('#TechCreator')" class="px-3 py-1 rounded-full bg-zinc-800 hover:bg-emerald-500/20 text-emerald-300 border border-zinc-700 cursor-pointer">#TechCreator</button>
+                        <button onclick="quickFilterTag('#DanceChallenge')" class="px-3 py-1 rounded-full bg-zinc-800 hover:bg-emerald-500/20 text-emerald-300 border border-zinc-700 cursor-pointer">#DanceChallenge</button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 block mb-2">🏆 Top-Tipped Creators</span>
+                    <div id="top-creators-list" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             MODAL 8: CREATOR SIGN-IN & ACCOUNT SESSION
+             ========================================== -->
+        <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-zinc-900 border border-cyan-500/30 rounded-3xl p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                    <h3 class="font-extrabold text-base text-white">🔐 Creator Account</h3>
+                    <button onclick="closeAuthModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+                </div>
+
+                <div id="auth-logged-out-view" class="space-y-3">
+                    <p class="text-xs text-zinc-400">Sign in to link your email to your PayReel creator wallet and cloud uploads.</p>
+                    <input id="auth-email-input" type="email" placeholder="you@example.com" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                    <input id="auth-handle-input" type="text" placeholder="@YourCreatorHandle" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-400">
+                    <button onclick="signInCreator()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">
+                        Continue as Creator
+                    </button>
+                </div>
+
+                <div id="auth-logged-in-view" class="hidden space-y-3 text-center">
+                    <div class="text-3xl">✅</div>
+                    <p id="auth-active-email" class="text-xs font-bold text-cyan-300"></p>
+                    <button onclick="signOutCreator()" class="w-full py-2.5 rounded-xl bg-rose-500/20 text-rose-300 font-bold text-xs cursor-pointer">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             MODAL 9: ADD STORY (PHOTO OR VIDEO)
+             ========================================== -->
+        <div id="add-story-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-zinc-900 border border-emerald-500/30 rounded-3xl p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                    <h3 class="font-extrabold text-base text-white">📸 Post a 24h Story</h3>
+                    <button onclick="closeAddStoryModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+                </div>
+
+                <label for="story-media-file" class="flex flex-col items-center justify-center py-5 px-3 rounded-2xl border-2 border-dashed border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/15 cursor-pointer text-center">
+                    <span class="text-2xl mb-1">🖼️🎬</span>
+                    <span id="story-file-label" class="text-xs font-extrabold text-cyan-300">Select Photo or Video</span>
+                    <span class="text-[10px] text-zinc-400 mt-0.5">JPG, PNG, MP4, WebM</span>
+                </label>
+                <input id="story-media-file" type="file" accept="image/*,video/*" class="hidden" onchange="handleStoryFileSelect(this)">
+
+                <input id="story-caption-input" type="text" placeholder="Add a story caption or status..." class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+
+                <button onclick="publishStory()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 font-black text-xs shadow-lg cursor-pointer">
+                    Share to Story ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             MODAL 10: FULLSCREEN STORY VIEWER (PHOTO + VIDEO WITH AUDIO)
+             ========================================== -->
+        <div id="story-viewer-modal" class="hidden fixed inset-0 z-50 bg-black flex items-center justify-center">
+            <div id="story-viewer-stage" class="relative w-full max-w-md h-full bg-zinc-950 flex flex-col justify-between p-4 overflow-hidden">
+                <!-- Progress Bar -->
+                <div class="w-full h-1 bg-white/25 rounded-full overflow-hidden z-20">
+                    <div id="story-viewer-progress" class="h-full bg-emerald-400 w-full transition-all duration-300"></div>
+                </div>
+
+                <!-- Header -->
+                <div class="flex items-center justify-between z-20 pt-2">
+                    <div class="flex items-center gap-2.5">
+                        <div id="story-viewer-avatar" class="w-9 h-9 rounded-full bg-emerald-500 text-zinc-950 flex items-center justify-center font-black text-xs"></div>
+                        <div>
+                            <div id="story-viewer-user" class="text-xs font-extrabold text-white drop-shadow"></div>
+                            <div id="story-viewer-time" class="text-[10px] text-zinc-300"></div>
+                        </div>
+                    </div>
+                    <button onclick="closeStoryViewer()" class="w-8 h-8 rounded-full bg-black/50 text-white font-bold text-lg flex items-center justify-center cursor-pointer">&times;</button>
+                </div>
+
+                <!-- Media Layer (Image, Video with Sound, or Styled Card) -->
+                <div id="story-viewer-media" class="absolute inset-0 flex items-center justify-center z-10"></div>
+
+                <!-- Footer Caption + Quick Reply -->
+                <div class="z-20 space-y-2.5 bg-gradient-to-t from-black/90 via-black/50 to-transparent pt-8 pb-2">
+                    <p id="story-viewer-caption" class="text-sm font-bold text-white text-center drop-shadow"></p>
+                    <div class="flex items-center gap-2">
+                        <input id="story-reply-input" type="text" placeholder="Reply to story..." class="flex-grow bg-white/15 backdrop-blur-md border border-white/25 rounded-full px-4 py-2 text-xs text-white placeholder-zinc-300 focus:outline-none" onkeydown="if(event.key==='Enter') sendStoryReply()">
+                        <button onclick="sendStoryReply()" class="px-4 py-2 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             MODAL 11: DIRECT MESSAGE CHAT THREAD
+             ========================================== -->
+        <div id="dm-chat-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center">
+            <div class="w-full max-w-md h-full sm:h-[85vh] bg-zinc-950 sm:border sm:border-zinc-800 sm:rounded-3xl flex flex-col justify-between overflow-hidden">
+                <!-- Chat Header -->
+                <div class="p-4 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <button onclick="closeDmChat()" class="text-zinc-300 hover:text-white text-lg font-bold cursor-pointer">←</button>
+                        <div id="dm-chat-avatar" class="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 text-zinc-950 flex items-center justify-center font-black text-xs"></div>
+                        <div>
+                            <div id="dm-chat-name" class="text-sm font-extrabold text-white"></div>
+                            <div class="text-[10px] text-emerald-400 font-semibold">● Online on PayReel</div>
+                        </div>
+                    </div>
+                    <button onclick="sendDmTipGift()" class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-extrabold cursor-pointer">
+                        🎁 Tip ₦50
+                    </button>
+                </div>
+
+                <!-- Messages Stream -->
+                <div id="dm-chat-messages" class="flex-grow p-4 space-y-3 overflow-y-auto no-scrollbar"></div>
+
+                <!-- Message Composer -->
+                <div class="p-3 bg-zinc-900 border-t border-zinc-800 flex items-center gap-2">
+                    <input id="dm-message-input" type="text" placeholder="Type a message..." class="flex-grow bg-zinc-800 border border-zinc-700 rounded-full px-4 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400" onkeydown="if(event.key==='Enter') sendDirectMessage()">
+                    <button onclick="sendDirectMessage()" class="px-4 py-2.5 rounded-full bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Send</button>
+                </div>
+            </div>
+        </div>
+
         <!-- Toast Banner -->
         <div id="toast-msg" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full border border-zinc-700 shadow-2xl">
             Done!
@@ -477,24 +882,47 @@
         ];
 
         let userBalance = parseInt(localStorage.getItem('payreel_balance') || '1250', 10);
-        let dailyClaimed = false;
+        let dailyClaimed = localStorage.getItem('payreel_daily_claimed') === 'true';
         let selectedTheme = 0;
         let selectedVideoURL = null;
+        let selectedVideoFile = null;
+        let selectedMediaType = null; // 'image' | 'video' | null
+        let editorState = {
+            filter: 'none',
+            brightness: 100,
+            fit: 'cover',
+            overlayText: '',
+            sticker: ''
+        };
         let activeCommentId = null;
+        let activeInboxFilter = 'all';
+        let activeFeedFilter = '';
 
-        let postsData = [
+        let creatorProfile = JSON.parse(localStorage.getItem('payreel_profile') || JSON.stringify({
+            handle: '@PreciousCreator',
+            avatar: 'ME',
+            bio: 'Creator Partner • Monetization Active 💸',
+            followers: '18.9K',
+            email: ''
+        }));
+
+        let supabaseConfig = JSON.parse(localStorage.getItem('payreel_supabase') || 'null');
+
+        const defaultPosts = [
             {
                 id: 101,
-                user: "@KofiBeats",
-                avatar: "KB",
-                caption: "Afrobeats studio session in Lagos! Watch 8 seconds to earn +₦50 🔥🎶 #PayReel #Afrobeats",
-                music: "Original Sound - KofiBeats",
+                user: "@TundeComedy",
+                avatar: "TC",
+                caption: "When your data finishes right as the movie gets good 😂🎬 #NaijaComedy #PayReel",
+                music: "Original Sound - TundeComedy",
                 gradient: reelGradients[0],
-                emoji: "🎧",
+                emoji: "😂",
                 videoUrl: null,
                 likes: 3420,
                 liked: false,
+                following: false,
                 tipsEarned: 850,
+                views: "14.2K",
                 isMine: false,
                 comments: [
                     { user: "@ZaraDev", text: "This beat is pure fire! 🔥" }
@@ -511,7 +939,9 @@
                 videoUrl: null,
                 likes: 1890,
                 liked: false,
+                following: false,
                 tipsEarned: 450,
+                views: "9.8K",
                 isMine: false,
                 comments: [
                     { user: "@TundeComedy", text: "Inspiring work! Keep going 🙌" }
@@ -528,42 +958,414 @@
                 videoUrl: null,
                 likes: 5120,
                 liked: false,
+                following: false,
                 tipsEarned: 1200,
+                views: "28.4K",
                 isMine: false,
                 comments: []
             }
         ];
 
-        let transactions = [
+        const savedUserReels = JSON.parse(localStorage.getItem('payreel_my_reels') || '[]');
+        let postsData = [...savedUserReels, ...defaultPosts];
+
+        let transactions = JSON.parse(localStorage.getItem('payreel_tx') || JSON.stringify([
             { title: "Welcome Creator Bonus", amount: "+₦1,000", type: "in", time: "Today" },
             { title: "Watch-to-Earn Milestone", amount: "+₦250", type: "in", time: "Today" }
+        ]));
+
+        let payoutRequests = JSON.parse(localStorage.getItem('payreel_payouts') || JSON.stringify([
+            { id: 501, user: "@TundeComedy", method: "OPay - 8012345678", amount: 2500, status: "Pending" }
+        ]));
+
+        let inboxNotifications = JSON.parse(localStorage.getItem('payreel_inbox') || JSON.stringify([
+            { id: 1, category: 'tips', icon: '🎁', title: 'Fan Gift Tip Received!', body: '@ZaraDev sent a ₦150 gift tip to your creator wallet.', time: '12m ago', unread: true },
+            { id: 2, category: 'social', icon: '💬', title: 'New Comment on Your Reel', body: '@TundeComedy commented: "This beat is pure fire! 🔥"', time: '1h ago', unread: true },
+            { id: 3, category: 'tips', icon: '💸', title: 'Creator Monetization Active', body: 'Your account is verified to earn ₦50 per reel watched & ₦150 per upload.', time: 'Today', unread: false }
+        ]));
+
+        let storiesData = [
+            { id: 1, user: '@TundeComedy', avatar: 'TC', time: '25m ago', type: 'card', emoji: '😂🎬', gradient: reelGradients[0], mediaUrl: null, caption: 'New comedy skit dropping at 8PM! Turn up your volume 🔊' },
+            { id: 2, user: '@ZaraDev', avatar: 'ZD', time: '1h ago', type: 'card', emoji: '💻💸', gradient: reelGradients[1], mediaUrl: null, caption: 'Just cashed out ₦5,000 from PayReel creator tips!' },
+            { id: 3, user: '@AmaraVibes', avatar: 'AV', time: '3h ago', type: 'card', emoji: '💃✨', gradient: reelGradients[2], mediaUrl: null, caption: 'Behind the scenes of our Amapiano dance challenge!' }
         ];
 
-        let payoutRequests = [
-            { id: 501, user: "@TundeComedy", method: "OPay - 8012345678", amount: 2500, status: "Pending" }
-        ];
+        let dmThreads = JSON.parse(localStorage.getItem('payreel_dms') || JSON.stringify([
+            {
+                id: 'tunde',
+                user: '@TundeComedy',
+                avatar: 'TC',
+                unread: true,
+                messages: [
+                    { sender: 'them', text: 'Yo! Loved your latest reel on PayReel 🔥', time: '10:14 AM' },
+                    { sender: 'them', text: 'Want to collab on a comedy skit this weekend?', time: '10:15 AM' }
+                ]
+            },
+            {
+                id: 'zara',
+                user: '@ZaraDev',
+                avatar: 'ZD',
+                unread: false,
+                messages: [
+                    { sender: 'them', text: 'Just sent you a creator gift tip! Keep posting 🙌', time: 'Yesterday' }
+                ]
+            },
+            {
+                id: 'amara',
+                user: '@AmaraVibes',
+                avatar: 'AV',
+                unread: false,
+                messages: [
+                    { sender: 'them', text: 'Hey! Which audio track did you use in your video?', time: '2d ago' }
+                ]
+            }
+        ]));
+
+        let activeDmId = null;
+        let activeStoryViewerId = null;
+        let pendingStoryFile = null;
+        let pendingStoryUrl = null;
+        let pendingStoryType = 'card';
+
+        /**
+         * ==========================================
+         * WEB AUDIO SYNTHESIZER & GLOBAL SOUND UNLOCK
+         * ==========================================
+         */
+        let audioCtx = null;
+        let globalSoundUnlocked = false;
+
+        function unlockGlobalAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                globalSoundUnlocked = true;
+            } catch (e) {}
+        }
+
+        function playToneEffect(type) {
+            unlockGlobalAudio();
+            if (!audioCtx) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'coin') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(660, now);
+                    osc.frequency.setValueAtTime(990, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'like') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(587, now + 0.06);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
+                } else if (type === 'msg') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(783.99, now + 0.07);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                }
+            } catch (e) {}
+        }
+
+        // Unlock browser audio on the very first touch/click anywhere
+        document.addEventListener('pointerdown', () => {
+            if (!globalSoundUnlocked) {
+                unlockGlobalAudio();
+                const visibleVideo = Array.from(document.querySelectorAll('#reels-feed-container video')).find(v => {
+                    const rect = v.getBoundingClientRect();
+                    return rect.top >= -100 && rect.top < window.innerHeight / 2;
+                });
+                if (visibleVideo && visibleVideo.muted) {
+                    visibleVideo.muted = false;
+                    visibleVideo.volume = 1.0;
+                    visibleVideo.play().catch(() => {});
+                    const btn = visibleVideo.parentElement.querySelector('.sound-toggle-btn');
+                    if (btn) {
+                        btn.textContent = '🔊 Sound On';
+                        btn.className = 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-xs font-extrabold shadow-lg cursor-pointer';
+                    }
+                }
+            }
+        }, { once: false });
+
+        function persistAppState() {
+            localStorage.setItem('payreel_balance', userBalance.toString());
+            localStorage.setItem('payreel_daily_claimed', dailyClaimed.toString());
+            localStorage.setItem('payreel_tx', JSON.stringify(transactions));
+            localStorage.setItem('payreel_payouts', JSON.stringify(payoutRequests));
+            localStorage.setItem('payreel_inbox', JSON.stringify(inboxNotifications));
+
+            const storableMyReels = postsData
+                .filter(p => p.isMine)
+                .map(p => ({
+                    ...p,
+                    videoUrl: p.videoUrl && p.videoUrl.startsWith('blob:') ? null : p.videoUrl
+                }));
+            localStorage.setItem('payreel_my_reels', JSON.stringify(storableMyReels));
+        }
+
+        function pushInboxNotification(category, icon, title, body) {
+            inboxNotifications.unshift({
+                id: Date.now(),
+                category,
+                icon,
+                title,
+                body,
+                time: 'Just now',
+                unread: true
+            });
+            persistAppState();
+            updateInboxBadge();
+        }
+
+        function updateInboxBadge() {
+            const dot = document.getElementById('inbox-unread-dot');
+            if (!dot) return;
+            const hasUnread = inboxNotifications.some(n => n.unread) || dmThreads.some(t => t.unread);
+            dot.classList.toggle('hidden', !hasUnread);
+        }
+
+        let liveMediaStream = null;
+        let liveMediaRecorder = null;
+        let liveRecordedChunks = [];
 
         function handleVideoFileSelect(input) {
             const file = input.files && input.files[0];
             if (file) {
+                selectedVideoFile = file;
                 selectedVideoURL = URL.createObjectURL(file);
-                document.getElementById('selected-video-label').textContent = `✓ Selected: ${file.name}`;
+                selectedMediaType = file.type.startsWith('image/') ? 'image' : 'video';
+                document.getElementById('selected-video-label').textContent = `✓ Selected ${selectedMediaType.toUpperCase()}: ${file.name}`;
+                openMediaEditorStudio();
             }
         }
 
-        function toggleReelAudio(btn) {
-            if (!btn) return;
-            const slide = btn.closest('.reel-card');
-            const video = slide ? slide.querySelector('video') : null;
-            if (!video) return;
-            video.muted = !video.muted;
-            video.volume = 1.0;
-            if (video.paused) video.play();
-            btn.textContent = video.muted ? '🔇 Tap for Sound' : '🔊 Sound On';
-            btn.className = video.muted
-                ? 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-xs font-extrabold shadow-lg animate-pulse cursor-pointer'
-                : 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-xs font-extrabold shadow-lg cursor-pointer';
-            showToast(video.muted ? '🔇 Video Muted' : '🔊 Sound Unmuted!');
+        function openMediaEditorStudio() {
+            const studio = document.getElementById('media-editor-studio');
+            const imgEl = document.getElementById('editor-image-preview');
+            const vidEl = document.getElementById('editor-video-preview');
+            const soundBtn = document.getElementById('editor-sound-btn');
+
+            editorState = { filter: 'none', brightness: 100, fit: 'cover', overlayText: '', sticker: '' };
+            document.getElementById('editor-brightness-slider').value = 100;
+            document.getElementById('editor-brightness-val').textContent = '100%';
+            document.getElementById('editor-overlay-text-input').value = '';
+            document.getElementById('editor-text-badge').classList.add('hidden');
+            document.getElementById('editor-sticker-badge').textContent = '';
+            document.getElementById('editor-fit-btn').textContent = 'Fit: Full Fill';
+
+            if (selectedMediaType === 'image') {
+                vidEl.pause();
+                vidEl.classList.add('hidden');
+                soundBtn.classList.add('hidden');
+                imgEl.src = selectedVideoURL;
+                imgEl.classList.remove('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+                vidEl.src = selectedVideoURL;
+                vidEl.muted = false;
+                vidEl.volume = 1.0;
+                vidEl.classList.remove('hidden');
+                soundBtn.classList.remove('hidden');
+                soundBtn.textContent = '🔊 Mute';
+                vidEl.play().catch(() => {
+                    vidEl.muted = true;
+                    soundBtn.textContent = '🔇 Unmute';
+                    vidEl.play().catch(() => {});
+                });
+            }
+            applyEditorStylesToPreview();
+            studio.classList.remove('hidden');
+        }
+
+        function clearSelectedMedia() {
+            const vidEl = document.getElementById('editor-video-preview');
+            vidEl.pause();
+            vidEl.src = '';
+            selectedVideoURL = null;
+            selectedVideoFile = null;
+            selectedMediaType = null;
+            document.getElementById('reel-video-file').value = '';
+            document.getElementById('selected-video-label').textContent = 'No photo or video selected yet';
+            document.getElementById('media-editor-studio').classList.add('hidden');
+        }
+
+        function applyEditorStylesToPreview() {
+            const cssFilter = `${editorState.filter === 'none' ? '' : editorState.filter} brightness(${editorState.brightness}%)`.trim();
+            const fitClass = editorState.fit === 'contain' ? 'object-contain' : 'object-cover';
+            const imgEl = document.getElementById('editor-image-preview');
+            const vidEl = document.getElementById('editor-video-preview');
+            [imgEl, vidEl].forEach(el => {
+                el.style.filter = cssFilter;
+                el.classList.remove('object-cover', 'object-contain');
+                el.classList.add(fitClass);
+            });
+        }
+
+        function setMediaFilter(filterVal, btnEl) {
+            editorState.filter = filterVal;
+            document.querySelectorAll('.editor-filter-btn').forEach(b => {
+                b.className = 'editor-filter-btn py-1.5 rounded-lg bg-zinc-800 text-zinc-300 cursor-pointer';
+            });
+            if (btnEl) btnEl.className = 'editor-filter-btn py-1.5 rounded-lg bg-emerald-500 text-zinc-950 cursor-pointer';
+            applyEditorStylesToPreview();
+        }
+
+        function updateMediaBrightness(val) {
+            editorState.brightness = val;
+            document.getElementById('editor-brightness-val').textContent = `${val}%`;
+            applyEditorStylesToPreview();
+        }
+
+        function toggleMediaFit() {
+            editorState.fit = editorState.fit === 'cover' ? 'contain' : 'cover';
+            document.getElementById('editor-fit-btn').textContent = editorState.fit === 'contain' ? 'Fit: Original' : 'Fit: Full Fill';
+            applyEditorStylesToPreview();
+        }
+
+        function updateEditorOverlayText(txt) {
+            editorState.overlayText = txt.trim();
+            const badge = document.getElementById('editor-text-badge');
+            if (editorState.overlayText) {
+                badge.textContent = editorState.overlayText;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function setEditorSticker(emoji) {
+            editorState.sticker = emoji;
+            document.getElementById('editor-sticker-badge').textContent = emoji;
+        }
+
+        function toggleEditorPreviewAudio() {
+            const vidEl = document.getElementById('editor-video-preview');
+            const btn = document.getElementById('editor-sound-btn');
+            vidEl.muted = !vidEl.muted;
+            btn.textContent = vidEl.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+        }
+
+        async function toggleLiveCameraBox() {
+            const box = document.getElementById('live-camera-box');
+            if (!box.classList.contains('hidden')) {
+                stopLiveCamera();
+                box.classList.add('hidden');
+                return;
+            }
+            try {
+                liveMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
+                document.getElementById('camera-preview-el').srcObject = liveMediaStream;
+                box.classList.remove('hidden');
+            } catch (err) {
+                showToast('Camera/Mic permission needed or unavailable on this browser.');
+            }
+        }
+
+        function startCameraRecording() {
+            if (!liveMediaStream) return;
+            liveRecordedChunks = [];
+            liveMediaRecorder = new MediaRecorder(liveMediaStream);
+            liveMediaRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) liveRecordedChunks.push(e.data);
+            };
+            liveMediaRecorder.onstop = () => {
+                const blob = new Blob(liveRecordedChunks, { type: 'video/webm' });
+                selectedVideoFile = new File([blob], `camera_reel_${Date.now()}.webm`, { type: 'video/webm' });
+                selectedVideoURL = URL.createObjectURL(blob);
+                selectedMediaType = 'video';
+                document.getElementById('selected-video-label').textContent = '✓ Camera Video Clip Ready!';
+                stopLiveCamera();
+                document.getElementById('live-camera-box').classList.add('hidden');
+                openMediaEditorStudio();
+                showToast('🎥 Clip ready in Media Editor Studio!');
+            };
+            liveMediaRecorder.start();
+            document.getElementById('start-rec-btn').classList.add('hidden');
+            document.getElementById('stop-rec-btn').classList.remove('hidden');
+                const cssFilter = `${post.mediaFilter && post.mediaFilter !== 'none' ? post.mediaFilter : ''} brightness(${post.mediaBrightness || 100}%)`.trim();
+                const fitClass = post.mediaFit === 'contain' ? 'object-contain' : 'object-cover';
+                const overlayBadgesHTML = (post.overlaySticker || post.overlayText)
+                    ? `<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-[5]">
+                           ${post.overlaySticker ? `<span class="text-5xl drop-shadow-xl mb-1">${post.overlaySticker}</span>` : ''}
+                           ${post.overlayText ? `<span class="px-3.5 py-1.5 rounded-xl bg-black/65 text-white font-black text-base tracking-wide shadow-xl border border-white/20">${escapeHTML(post.overlayText)}</span>` : ''}
+                       </div>`
+                    : '';
+
+                let centerMediaHTML = '';
+                if (post.mediaType === 'image' && (post.mediaUrl || post.videoUrl)) {
+                    const imgSrc = post.mediaUrl || post.videoUrl;
+                    centerMediaHTML = `
+                       <img src="${imgSrc}" style="filter: ${cssFilter};" class="absolute inset-0 w-full h-full ${fitClass} z-0" alt="Creator Photo">
+                       <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35 pointer-events-none z-[1]"></div>
+                       ${overlayBadgesHTML}
+                       <div class="relative z-10 mt-auto mb-3 flex flex-wrap items-center gap-2">
+                           <span class="px-3 py-1.5 rounded-full bg-black/65 text-[11px] font-bold text-cyan-300 border border-cyan-400/30 pointer-events-none">
+                               📸 Photo Post
+                           </span>
+                           <span class="px-3 py-1.5 rounded-full bg-black/65 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">
+                               🎁 Tips: ₦${post.tipsEarned}
+                           </span>
+                       </div>`;
+                } else if (post.videoUrl || post.mediaUrl) {
+                    const vidSrc = post.videoUrl || post.mediaUrl;
+                    centerMediaHTML = `
+                       <video src="${vidSrc}" style="filter: ${cssFilter};" class="reel-video absolute inset-0 w-full h-full ${fitClass} z-0" autoplay loop muted playsinline onclick="toggleReelAudio(this.parentElement.querySelector('.sound-toggle-btn'))"></video>
+                       ${overlayBadgesHTML}
+                       <div class="relative z-10 mt-auto mb-3 flex flex-wrap items-center gap-2">
+                           <button type="button" onclick="toggleReelAudio(this)" class="sound-toggle-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-xs font-extrabold shadow-lg animate-pulse cursor-pointer">
+                               🔇 Tap for Sound
+                           </button>
+                           <span class="px-3 py-1.5 rounded-full bg-black/60 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">
+                               🎁 Tips: ₦${post.tipsEarned}
+                           </span>
+                       </div>`;
+                } else {
+                    centerMediaHTML = `
+                       <div class="my-auto flex flex-col items-center text-center pointer-events-none z-10">
+                           <div class="text-8xl mb-4 animate-float drop-shadow-2xl">${post.emoji}</div>
+                           <span class="px-3 py-1 rounded-full bg-black/40 text-[11px] font-bold text-emerald-300 border border-emerald-400/30">
+                               🎁 Creator Tips: ₦${post.tipsEarned}
+                           </span>
+                       </div>`;
+                }
+                        vid.play().then(() => {
+                            if (!vid.muted && btn) {
+                                btn.textContent = '🔊 Sound On';
+                                btn.className = 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-xs font-extrabold shadow-lg cursor-pointer';
+                            }
+                        }).catch(() => {
+                            vid.muted = true;
+                            vid.play().catch(() => {});
+                        });
+                    } else {
+                        vid.pause();
+                        vid.muted = true;
+                    }
+                });
+            }, { threshold: 0.6 });
+
+            videos.forEach(v => observer.observe(v));
         }
 
         /**
@@ -590,8 +1392,8 @@
 
         function creditEarnings(amount, label) {
             userBalance += amount;
-            localStorage.setItem('payreel_balance', userBalance.toString());
             transactions.unshift({ title: label, amount: `+₦${amount}`, type: "in", time: "Just now" });
+            persistAppState();
             updateWalletDisplays();
         }
 
@@ -600,10 +1402,16 @@
             document.getElementById('header-balance').textContent = formatted;
             document.getElementById('wallet-main-balance').textContent = `${formatted}.00`;
             document.getElementById('profile-earned-total').textContent = formatted;
+            if (dailyClaimed) {
+                const btn = document.getElementById('daily-checkin-btn');
+                btn.textContent = 'Claimed ✓';
+                btn.className = "px-3.5 py-1.5 rounded-xl bg-zinc-700 text-zinc-400 font-bold text-xs";
+            }
             renderTransactions();
         }
 
         function spawnFloatingCoin(text) {
+            playToneEffect('coin');
             const anchor = document.getElementById('coin-pop-container');
             const badge = document.createElement('div');
             badge.className = "coin-float px-4 py-1.5 rounded-full bg-emerald-500 text-zinc-950 font-black text-xs shadow-xl";
@@ -614,15 +1422,91 @@
 
         /**
          * ==========================================
-         * RENDER REELS, WALLET & PROFILE
+         * DISCOVER, SEARCH & CREATOR LEADERBOARD
+         * ==========================================
+         */
+        function openDiscoverModal() {
+            const list = document.getElementById('top-creators-list');
+            const sorted = [...postsData].sort((a, b) => b.tipsEarned - a.tipsEarned).slice(0, 3);
+            list.innerHTML = sorted.map((p, i) => `
+                <div onclick="closeDiscoverModal(); jumpToFeedReel(${p.id})" class="p-2.5 rounded-2xl bg-zinc-800/80 hover:bg-zinc-800 border border-zinc-700/70 flex items-center justify-between cursor-pointer">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs font-black text-amber-400">#${i + 1}</span>
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr ${p.gradient} flex items-center justify-center font-extrabold text-[11px] text-white">${p.avatar}</div>
+                        <div>
+                            <div class="text-xs font-bold text-white">${escapeHTML(p.user)}</div>
+                            <div class="text-[10px] text-zinc-400 truncate max-w-[140px]">${escapeHTML(p.caption)}</div>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-emerald-400">₦${p.tipsEarned}</span>
+                </div>
+            `).join('');
+            document.getElementById('discover-modal').classList.remove('hidden');
+        }
+
+        function closeDiscoverModal() {
+            document.getElementById('discover-modal').classList.add('hidden');
+        }
+
+        function applyFeedSearch() {
+            const q = document.getElementById('discover-search-input').value.trim();
+            activeFeedFilter = q;
+            closeDiscoverModal();
+            switchView('reels');
+            renderReels();
+        }
+
+        function quickFilterTag(tag) {
+            document.getElementById('discover-search-input').value = tag;
+            applyFeedSearch();
+        }
+
+        function resetFeedFilter() {
+            activeFeedFilter = '';
+            const input = document.getElementById('discover-search-input');
+            if (input) input.value = '';
+            renderReels();
+        }
+
+        /**
+         * ==========================================
+         * RENDER REELS, INBOX, WALLET & PROFILE
          * ==========================================
          */
         function renderReels() {
             const container = document.getElementById('reels-feed-container');
+            const filterBar = document.getElementById('active-filter-bar');
+            const filterLabel = document.getElementById('active-filter-label');
             container.innerHTML = '';
 
-            postsData.forEach(post => {
+            let visiblePosts = postsData;
+            if (activeFeedFilter) {
+                const q = activeFeedFilter.toLowerCase();
+                visiblePosts = postsData.filter(p =>
+                    p.user.toLowerCase().includes(q) ||
+                    p.caption.toLowerCase().includes(q) ||
+                    p.music.toLowerCase().includes(q)
+                );
+                filterLabel.textContent = `Filtered: "${activeFeedFilter}" (${visiblePosts.length})`;
+                filterBar.classList.remove('hidden');
+            } else {
+                filterBar.classList.add('hidden');
+            }
+
+            if (visiblePosts.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center p-6 text-center space-y-3">
+                        <div class="text-5xl">🔍</div>
+                        <p class="text-sm font-bold text-white">No reels matched "${escapeHTML(activeFeedFilter)}"</p>
+                        <button onclick="resetFeedFilter()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Show All Reels</button>
+                    </div>
+                `;
+                return;
+            }
+
+            visiblePosts.forEach(post => {
                 const slide = document.createElement('div');
+                slide.id = `feed-reel-${post.id}`;
                 slide.className = `reel-card relative w-full bg-gradient-to-b ${post.gradient} flex flex-col justify-between p-5 pt-14 select-none overflow-hidden`;
                 slide.ondblclick = () => doubleTapReel(post.id, slide);
 
@@ -644,7 +1528,7 @@
                        </div>`;
 
                 slide.innerHTML = `
-                    <!-- Center Visual Stage (Real Video or Animated Card) -->
+                    <!-- Center Visual Stage -->
                     ${centerMediaHTML}
 
                     <!-- Heart Animation Anchor -->
@@ -652,16 +1536,16 @@
 
                     <!-- Bottom Overlay: Creator Info + Right Action Bar -->
                     <div class="flex items-end justify-between gap-3 z-10">
-                        <!-- Left Creator Details -->
                         <div class="space-y-2 max-w-[74%]">
                             <div class="flex items-center gap-2">
                                 <div class="w-9 h-9 rounded-full bg-black/60 border border-white/40 flex items-center justify-center font-extrabold text-xs text-white">
                                     ${post.avatar}
                                 </div>
                                 <span class="font-extrabold text-sm text-white drop-shadow">${post.user}</span>
-                                <button onclick="showToast('Subscribed to ${post.user}!')" class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-zinc-950 text-[11px] font-extrabold cursor-pointer">
-                                    Follow
-                                </button>
+                                ${post.isMine
+                                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">Your Reel</span>`
+                                    : `<button onclick="toggleFollowCreator(${post.id})" class="px-2.5 py-0.5 rounded-full ${post.following ? 'bg-zinc-800 text-emerald-300 border border-emerald-400/40' : 'bg-emerald-500 text-zinc-950'} text-[11px] font-extrabold cursor-pointer">${post.following ? 'Following ✓' : 'Follow'}</button>`
+                                }
                             </div>
                             <p class="text-xs text-white/95 leading-snug drop-shadow">${escapeHTML(post.caption)}</p>
                             <div class="flex items-center gap-2 text-[11px] text-white/85 bg-black/40 px-3 py-1 rounded-full w-fit">
@@ -670,9 +1554,8 @@
                             </div>
                         </div>
 
-                        <!-- Right TikTok-Style Action Sidebar + Gift Tip Button -->
-                        <div class="flex flex-col items-center gap-3.5">
-                            <!-- Like -->
+                        <!-- Right TikTok-Style Action Sidebar + Gift Tip & Share Buttons -->
+                        <div class="flex flex-col items-center gap-3">
                             <button onclick="toggleReelLike(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
                                 <div class="w-11 h-11 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-xl">
                                     ${post.liked ? '❤️' : '🤍'}
@@ -680,7 +1563,6 @@
                                 <span class="text-[11px] font-bold text-white">${formatCount(post.likes)}</span>
                             </button>
 
-                            <!-- Send Creator Tip (Monetization Feature) -->
                             <button onclick="sendCreatorTip(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
                                 <div class="w-11 h-11 rounded-full bg-amber-500/25 border border-amber-400 backdrop-blur-md flex items-center justify-center text-xl shadow-lg">
                                     🎁
@@ -688,7 +1570,6 @@
                                 <span class="text-[10px] font-extrabold text-amber-300">Tip ₦50</span>
                             </button>
 
-                            <!-- Comment -->
                             <button onclick="openCommentsModal(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
                                 <div class="w-11 h-11 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-xl">
                                     💬
@@ -696,8 +1577,14 @@
                                 <span class="text-[11px] font-bold text-white">${post.comments.length}</span>
                             </button>
 
-                            <!-- Spinning Music Disc -->
-                            <div class="w-10 h-10 rounded-full bg-zinc-900 border-2 border-zinc-600 flex items-center justify-center text-xs animate-vinyl shadow-lg">
+                            <button onclick="shareReelLink(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
+                                <div class="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-base">
+                                    ↗️
+                                </div>
+                                <span class="text-[10px] font-bold text-white">Share</span>
+                            </button>
+
+                            <div class="w-9 h-9 rounded-full bg-zinc-900 border-2 border-zinc-600 flex items-center justify-center text-xs animate-vinyl shadow-lg">
                                 💿
                             </div>
                         </div>
@@ -705,6 +1592,292 @@
                 `;
                 container.appendChild(slide);
             });
+            attachReelVideoObserver();
+        }
+        function switchInboxSubtab(tab) {
+            const isMsg = tab === 'messages';
+            document.getElementById('inbox-messages-panel').classList.toggle('hidden', !isMsg);
+            document.getElementById('inbox-alerts-panel').classList.toggle('hidden', isMsg);
+            document.getElementById('inbox-tab-messages').className = isMsg
+                ? 'py-2 rounded-xl bg-emerald-500 text-zinc-950 transition cursor-pointer'
+                : 'py-2 rounded-xl text-zinc-400 hover:text-white transition cursor-pointer';
+            document.getElementById('inbox-tab-alerts').className = !isMsg
+                ? 'py-2 rounded-xl bg-emerald-500 text-zinc-950 transition cursor-pointer'
+                : 'py-2 rounded-xl text-zinc-400 hover:text-white transition cursor-pointer';
+        }
+
+        function renderStoriesBar() {
+            const bar = document.getElementById('stories-carousel-bar');
+            if (!bar) return;
+            const addCircle = `
+                <div onclick="openAddStoryModal()" class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer">
+                    <div class="w-16 h-16 rounded-full bg-zinc-900 border-2 border-dashed border-emerald-400 flex items-center justify-center text-xl font-black text-emerald-400">
+                        +
+                    </div>
+                    <span class="text-[10px] font-bold text-zinc-300">Your Story</span>
+                </div>
+            `;
+            const storyCircles = storiesData.map(s => `
+                <div onclick="openStoryViewer(${s.id})" class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer">
+                    <div class="w-16 h-16 rounded-full p-[2.5px] bg-gradient-to-tr from-emerald-400 via-cyan-400 to-pink-500">
+                        <div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center font-black text-xs text-white relative overflow-hidden">
+                            ${s.type === 'image' && s.mediaUrl ? `<img src="${s.mediaUrl}" class="w-full h-full object-cover">` : s.avatar}
+                            ${s.type === 'video' ? `<span class="absolute bottom-0 inset-x-0 bg-black/75 text-[8px] text-center text-emerald-300 font-bold">▶ VID</span>` : ''}
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-semibold text-zinc-300 truncate max-w-[64px]">${escapeHTML(s.user.replace('@', ''))}</span>
+                </div>
+            `).join('');
+            bar.innerHTML = addCircle + storyCircles;
+        }
+
+        function openAddStoryModal() {
+            document.getElementById('add-story-modal').classList.remove('hidden');
+        }
+
+        function closeAddStoryModal() {
+            document.getElementById('add-story-modal').classList.add('hidden');
+        }
+
+        function handleStoryFileSelect(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            pendingStoryFile = file;
+            pendingStoryUrl = URL.createObjectURL(file);
+            pendingStoryType = file.type.startsWith('video/') ? 'video' : 'image';
+            document.getElementById('story-file-label').textContent = `✓ ${pendingStoryType.toUpperCase()}: ${file.name}`;
+        }
+
+        function publishStory() {
+            const caption = document.getElementById('story-caption-input').value.trim();
+            if (!caption && !pendingStoryUrl) {
+                showToast('Select a photo/video or write a story caption!');
+                return;
+            }
+            storiesData.unshift({
+                id: Date.now(),
+                user: creatorProfile.handle,
+                avatar: creatorProfile.avatar,
+                time: 'Just now',
+                type: pendingStoryUrl ? pendingStoryType : 'card',
+                emoji: '🔥✨',
+                gradient: reelGradients[0],
+                mediaUrl: pendingStoryUrl,
+                caption: caption || 'Check out my new PayReel story! ✨'
+            });
+            document.getElementById('story-caption-input').value = '';
+            document.getElementById('story-file-label').textContent = 'Select Photo or Video';
+            pendingStoryFile = null;
+            pendingStoryUrl = null;
+            pendingStoryType = 'card';
+            closeAddStoryModal();
+            renderStoriesBar();
+            playToneEffect('coin');
+            showToast('24h Story published! 📸');
+        }
+
+        function openStoryViewer(id) {
+            unlockGlobalAudio();
+            const story = storiesData.find(s => s.id === id);
+            if (!story) return;
+            activeStoryViewerId = id;
+            document.getElementById('story-viewer-avatar').textContent = story.avatar;
+            document.getElementById('story-viewer-user').textContent = story.user;
+            document.getElementById('story-viewer-time').textContent = story.time;
+            document.getElementById('story-viewer-caption').textContent = story.caption;
+
+            const mediaBox = document.getElementById('story-viewer-media');
+            if (story.type === 'video' && story.mediaUrl) {
+                mediaBox.innerHTML = `<video id="active-story-video" src="${story.mediaUrl}" class="w-full h-full object-cover" autoplay playsinline loop></video>`;
+                const vid = document.getElementById('active-story-video');
+                if (vid) {
+                    vid.muted = false;
+                    vid.volume = 1.0;
+                    vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
+                }
+            } else if (story.type === 'image' && story.mediaUrl) {
+                mediaBox.innerHTML = `<img src="${story.mediaUrl}" class="w-full h-full object-cover">`;
+            } else {
+                mediaBox.innerHTML = `
+                    <div class="w-full h-full bg-gradient-to-b ${story.gradient} flex flex-col items-center justify-center p-6 text-center">
+                        <div class="text-7xl mb-4 animate-float">${story.emoji}</div>
+                    </div>
+                `;
+            }
+            document.getElementById('story-viewer-modal').classList.remove('hidden');
+        }
+
+        function closeStoryViewer() {
+            const vid = document.getElementById('active-story-video');
+            if (vid) vid.pause();
+            document.getElementById('story-viewer-modal').classList.add('hidden');
+            activeStoryViewerId = null;
+        }
+
+        function sendStoryReply() {
+            const input = document.getElementById('story-reply-input');
+            const text = input.value.trim();
+            const story = storiesData.find(s => s.id === activeStoryViewerId);
+            if (!text || !story) return;
+
+            let thread = dmThreads.find(t => t.user === story.user);
+            if (!thread) {
+                thread = { id: 'dm_' + Date.now(), user: story.user, avatar: story.avatar, unread: false, messages: [] };
+                dmThreads.unshift(thread);
+            }
+            thread.messages.push({ sender: 'me', text: `Replied to story: "${text}"`, time: 'Just now' });
+            localStorage.setItem('payreel_dms', JSON.stringify(dmThreads));
+            input.value = '';
+            closeStoryViewer();
+            renderDmThreads();
+            playToneEffect('msg');
+            showToast(`Reply sent to ${story.user}! 💬`);
+        }
+
+        function renderDmThreads() {
+            const list = document.getElementById('dm-threads-list');
+            if (!list) return;
+            list.innerHTML = dmThreads.map(t => {
+                const lastMsg = t.messages[t.messages.length - 1];
+                return `
+                    <div onclick="openDmChat('${t.id}')" class="p-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800/90 border ${t.unread ? 'border-emerald-500/40' : 'border-zinc-800'} flex items-center justify-between gap-3 cursor-pointer transition">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 text-zinc-950 flex items-center justify-center font-black text-xs flex-shrink-0">
+                                ${t.avatar}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-xs text-white">${escapeHTML(t.user)}</div>
+                                <div class="text-[11px] ${t.unread ? 'text-white font-bold' : 'text-zinc-400'} truncate">
+                                    ${lastMsg ? escapeHTML(lastMsg.text) : 'Tap to start chatting'}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-end gap-1 flex-shrink-0">
+                            <span class="text-[10px] text-zinc-500">${lastMsg ? lastMsg.time : ''}</span>
+                            ${t.unread ? `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openDmChat(threadId) {
+            activeDmId = threadId;
+            const thread = dmThreads.find(t => t.id === threadId);
+            if (!thread) return;
+            thread.unread = false;
+            localStorage.setItem('payreel_dms', JSON.stringify(dmThreads));
+            renderDmThreads();
+
+            document.getElementById('dm-chat-avatar').textContent = thread.avatar;
+            document.getElementById('dm-chat-name').textContent = thread.user;
+            renderDmMessages(thread);
+            document.getElementById('dm-chat-modal').classList.remove('hidden');
+        }
+
+        function closeDmChat() {
+            document.getElementById('dm-chat-modal').classList.add('hidden');
+            activeDmId = null;
+        }
+
+        function renderDmMessages(thread) {
+            const box = document.getElementById('dm-chat-messages');
+            box.innerHTML = thread.messages.map(m => `
+                <div class="flex flex-col ${m.sender === 'me' ? 'items-end' : 'items-start'}">
+                    <div class="max-w-[78%] px-3.5 py-2.5 rounded-2xl text-xs ${m.sender === 'me' ? 'bg-emerald-500 text-zinc-950 font-bold rounded-br-sm' : 'bg-zinc-800 text-zinc-100 rounded-bl-sm'}">
+                        ${escapeHTML(m.text)}
+                    </div>
+                    <span class="text-[9px] text-zinc-500 mt-1 px-1">${m.time}</span>
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendDirectMessage() {
+            const input = document.getElementById('dm-message-input');
+            const text = input.value.trim();
+            const thread = dmThreads.find(t => t.id === activeDmId);
+            if (!text || !thread) return;
+
+            thread.messages.push({ sender: 'me', text, time: 'Just now' });
+            input.value = '';
+            localStorage.setItem('payreel_dms', JSON.stringify(dmThreads));
+            renderDmMessages(thread);
+            renderDmThreads();
+            playToneEffect('msg');
+
+            setTimeout(() => {
+                if (activeDmId === thread.id) {
+                    thread.messages.push({ sender: 'them', text: 'Got your message! Let’s make a viral PayReel together 🎬💸', time: 'Just now' });
+                    localStorage.setItem('payreel_dms', JSON.stringify(dmThreads));
+                    renderDmMessages(thread);
+                    renderDmThreads();
+                    playToneEffect('msg');
+                }
+            }, 900);
+        }
+
+        function sendDmTipGift() {
+            const thread = dmThreads.find(t => t.id === activeDmId);
+            if (!thread) return;
+            if (userBalance < 50) {
+                showToast('Watch a reel for 8s to earn more coins first!');
+                return;
+            }
+            userBalance -= 50;
+            transactions.unshift({ title: `Chat Gift Tip to ${thread.user}`, amount: '-₦50', type: 'out', time: 'Just now' });
+            thread.messages.push({ sender: 'me', text: '🎁 Sent a ₦50 Creator Gift Tip!', time: 'Just now' });
+            persistAppState();
+            localStorage.setItem('payreel_dms', JSON.stringify(dmThreads));
+            updateWalletDisplays();
+            renderDmMessages(thread);
+            playToneEffect('coin');
+            showToast(`🎁 Sent ₦50 Tip to ${thread.user}!`);
+        }
+
+        function renderInbox() {
+            renderStoriesBar();
+            renderDmThreads();
+            const container = document.getElementById('inbox-list-container');
+            if (!container) return;
+
+            const items = inboxNotifications.filter(n => activeInboxFilter === 'all' || n.category === activeInboxFilter);
+            if (items.length === 0) {
+                container.innerHTML = `<p class="text-center text-xs text-zinc-500 py-10">No notifications in this category yet.</p>`;
+                return;
+            }
+
+            container.innerHTML = items.map(n => `
+                <div class="p-3.5 rounded-2xl bg-zinc-900 border ${n.unread ? 'border-emerald-500/40' : 'border-zinc-800'} flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center text-xl flex-shrink-0">
+                        ${n.icon}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-xs text-white truncate">${escapeHTML(n.title)}</span>
+                            <span class="text-[10px] text-zinc-500 flex-shrink-0">${n.time}</span>
+                        </div>
+                        <p class="text-[11px] text-zinc-300 mt-0.5 leading-relaxed">${escapeHTML(n.body)}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterInbox(category, btnEl) {
+            activeInboxFilter = category;
+            document.querySelectorAll('.inbox-filter-btn').forEach(b => {
+                b.className = 'inbox-filter-btn px-3.5 py-1.5 rounded-full bg-zinc-800 text-zinc-300 cursor-pointer';
+            });
+            btnEl.className = 'inbox-filter-btn px-3.5 py-1.5 rounded-full bg-emerald-500 text-zinc-950 cursor-pointer';
+            renderInbox();
+        }
+
+        function clearInboxUnread() {
+            inboxNotifications.forEach(n => n.unread = false);
+            persistAppState();
+            updateInboxBadge();
+            renderInbox();
+            showToast('All alerts marked as read ✓');
         }
 
         function renderTransactions() {
@@ -725,42 +1898,108 @@
         }
 
         function renderProfile() {
+            document.getElementById('profile-handle-display').textContent = creatorProfile.handle;
+            document.getElementById('profile-avatar-display').textContent = creatorProfile.avatar;
+            document.getElementById('profile-bio-display').textContent = creatorProfile.bio;
+            document.getElementById('profile-followers-display').textContent = creatorProfile.followers;
+
+            const emailEl = document.getElementById('profile-email-display');
+            const authBtn = document.getElementById('auth-status-btn');
+            if (creatorProfile.email) {
+                emailEl.textContent = `✓ ${creatorProfile.email}`;
+                emailEl.classList.remove('hidden');
+                authBtn.textContent = '✓ Account';
+            } else {
+                emailEl.classList.add('hidden');
+                authBtn.textContent = '🔐 Sign In';
+            }
+
+            updateCloudBadge();
+
+            // Update Creator Tier & Analytics
+            const tierBadge = document.getElementById('creator-tier-badge');
+            const tierNext = document.getElementById('creator-tier-next');
+            const tierBar = document.getElementById('creator-tier-bar');
+            if (userBalance >= 5000) {
+                tierBadge.textContent = '👑 Pro Partner • Level 2';
+                tierNext.textContent = 'Max Payout Priority Unlocked';
+                tierBar.style.width = '100%';
+            } else {
+                const pct = Math.min(100, Math.round((userBalance / 5000) * 100));
+                tierBadge.textContent = '⭐ Rising Creator • Level 1';
+                tierNext.textContent = `Next: Pro Partner (₦5,000)`;
+                tierBar.style.width = `${Math.max(12, pct)}%`;
+            }
+
             const myReels = postsData.filter(p => p.isMine);
+            const totalMyLikes = myReels.reduce((sum, r) => sum + r.likes, 0);
+            const totalMyGifts = myReels.reduce((sum, r) => sum + r.tipsEarned, 0);
+            document.getElementById('analytics-total-likes').textContent = formatCount(totalMyLikes);
+            document.getElementById('analytics-gift-revenue').textContent = `₦${totalMyGifts.toLocaleString()}`;
+
             document.getElementById('profile-reels-count').textContent = myReels.length;
             const grid = document.getElementById('profile-reels-grid');
             grid.innerHTML = '';
 
+            if (myReels.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-2 rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/60 p-6 text-center space-y-2">
+                        <div class="text-3xl">🎬</div>
+                        <p class="text-xs font-bold text-zinc-200">No monetized reels published yet</p>
+                        <p class="text-[11px] text-zinc-400">Tap the + button below to publish your first reel and earn +₦150 instantly!</p>
+                        <button onclick="openCreateReelModal()" class="mt-2 px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">
+                            + Publish First Reel
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
             myReels.forEach(reel => {
                 const item = document.createElement('div');
-                item.onclick = () => switchView('reels');
-                item.className = `h-36 rounded-2xl bg-gradient-to-br ${reel.gradient} p-3 flex flex-col justify-between cursor-pointer border border-white/10`;
-                item.innerHTML = `
-                    <div class="flex justify-between items-center">
-                        <span class="text-2xl">${reel.videoUrl ? '🎬' : reel.emoji}</span>
-                        <span class="text-[10px] font-bold bg-black/40 px-2 py-0.5 rounded-full text-emerald-300">₦${reel.tipsEarned}</span>
-                    </div>
-                    <p class="text-[11px] text-white font-medium line-clamp-2">${escapeHTML(reel.caption)}</p>
-                `;
-                grid.appendChild(item);
-            });
-        }
+                item.onclick = () => jumpToFeedReel(reel.id);
+                item.className = `relative h-48 rounded-2xl bg-gradient-to-br ${reel.gradient} p-3 flex flex-col justify-between cursor-pointer border border-white/15 overflow-hidden shadow-lg active:scale-95 transition`;
 
-        /**
-         * ==========================================
-         * INTERACTIONS: CREATING REELS, TIPPING & PAYOUTS
-         * ==========================================
-         */
-        function switchView(view) {
-            ['reels', 'wallet', 'profile'].forEach(v => {
-                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
-                const nav = document.getElementById(`nav-${v}`);
-                if (nav) {
-                    nav.classList.toggle('text-white', v === view);
-                    nav.classList.toggle('text-zinc-500', v !== view);
+                const cssFilter = `${reel.mediaFilter && reel.mediaFilter !== 'none' ? reel.mediaFilter : ''} brightness(${reel.mediaBrightness || 100}%)`.trim();
+                const mediaSrc = reel.mediaUrl || reel.videoUrl;
+                let previewLayer = `<div class="absolute inset-0 flex items-center justify-center opacity-25 text-5xl pointer-events-none">${reel.emoji}</div>`;
+                if (reel.mediaType === 'image' && mediaSrc) {
+                    previewLayer = `<img src="${mediaSrc}" style="filter: ${cssFilter};" class="absolute inset-0 w-full h-full object-cover z-0" alt="Photo">
+                       <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/45 z-10"></div>`;
+                } else if (mediaSrc) {
+                    previewLayer = `<video src="${mediaSrc}" style="filter: ${cssFilter};" class="absolute inset-0 w-full h-full object-cover z-0" muted playsinline></video>
+                       <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/45 z-10"></div>`;
                 }
             });
             if (view === 'wallet') updateWalletDisplays();
+            if (view === 'inbox') renderInbox();
             if (view === 'profile') renderProfile();
+        }
+
+        function toggleFollowCreator(id) {
+            const post = postsData.find(p => p.id === id);
+            if (!post) return;
+            post.following = !post.following;
+            renderReels();
+            showToast(post.following ? `Subscribed to ${post.user}! 🔔` : `Unfollowed ${post.user}`);
+        }
+
+        function shareReelLink(id) {
+            const post = postsData.find(p => p.id === id);
+            if (!post) return;
+            const shareUrl = `${window.location.origin}${window.location.pathname}?reel=${id}&ref=PAY23`;
+            if (navigator.share) {
+                navigator.share({
+                    title: `Watch ${post.user} on PayReel`,
+                    text: `${post.caption} — Watch & earn rewards on PayReel!`,
+                    url: shareUrl
+                }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareUrl).catch(() => {});
+                showToast('🔗 Reel share link copied to clipboard!');
+            } else {
+                showToast('🔗 Reel link ready to share!');
+            }
         }
 
         function toggleReelLike(id) {
@@ -768,6 +2007,8 @@
             if (!post) return;
             post.liked = !post.liked;
             post.likes += post.liked ? 1 : -1;
+            if (post.liked) playToneEffect('like');
+            persistAppState();
             renderReels();
         }
 
@@ -776,6 +2017,7 @@
             if (post && !post.liked) {
                 post.liked = true;
                 post.likes += 1;
+                persistAppState();
                 renderReels();
             }
             const anchor = slideEl.querySelector('.heart-anchor');
@@ -794,10 +2036,11 @@
             if (!post) return;
             userBalance -= 50;
             post.tipsEarned += 50;
-            localStorage.setItem('payreel_balance', userBalance.toString());
             transactions.unshift({ title: `Sent Gift Tip to ${post.user}`, amount: "-₦50", type: "out", time: "Just now" });
+            pushInboxNotification('tips', '🎁', `Sent ₦50 Creator Gift`, `You tipped ${post.user} ₦50 on their reel.`);
             updateWalletDisplays();
             renderReels();
+            renderProfile();
             showToast(`🎁 Sent ₦50 Creator Gift to ${post.user}!`);
         }
 
@@ -811,13 +2054,17 @@
             btn.textContent = 'Claimed ✓';
             btn.className = "px-3.5 py-1.5 rounded-xl bg-zinc-700 text-zinc-400 font-bold text-xs";
             creditEarnings(100, "Daily Creator Check-In Bonus");
+            pushInboxNotification('tips', '📅', 'Daily Check-In Bonus', 'You claimed +₦100 daily creator reward!');
             spawnFloatingCoin("+₦100 Daily Bonus!");
         }
 
         function claimReferralBonus() {
+            const inviteLink = `${window.location.origin}${window.location.pathname}?ref=PAY23`;
+            if (navigator.clipboard) navigator.clipboard.writeText(inviteLink).catch(() => {});
             creditEarnings(250, "Referral Invite Link Shared (PAY23)");
+            pushInboxNotification('tips', '🤝', 'Referral Link Shared', 'You earned +₦250 for sharing invite code PAY23.');
             spawnFloatingCoin("+₦250 Invite Bonus!");
-            showToast('Invite code PAY23 copied! +₦250 credited.');
+            showToast('Invite link & code PAY23 copied! +₦250 credited.');
         }
 
         // Create Reel Modal
@@ -826,6 +2073,7 @@
         }
 
         function closeCreateReelModal() {
+            stopLiveCamera();
             document.getElementById('create-reel-modal').classList.add('hidden');
         }
 
@@ -841,37 +2089,51 @@
             const input = document.getElementById('reel-caption-input');
             const caption = input.value.trim();
             if (!caption && !selectedVideoURL) {
-                showToast('Select a video or write a caption first!');
+                showToast('Select a photo/video or write a caption first!');
                 return;
             }
             const emojis = ["🔥", "🎬", "💸", "✨", "🎶"];
-            postsData.unshift({
+            const isPhoto = selectedMediaType === 'image';
+            const newReel = {
                 id: Date.now(),
-                user: "@PreciousCreator",
-                avatar: "ME",
-                caption: caption || "Check out my new PayReel video! 🔥🎬 #PayReel",
-                music: "Original Audio - PreciousCreator",
+                user: creatorProfile.handle,
+                avatar: creatorProfile.avatar,
+                caption: caption || (isPhoto ? "Check out my new PayReel photo! 📸✨ #PayReel" : "Check out my new PayReel video! 🔥🎬 #PayReel"),
+                music: isPhoto ? `Photo Frame • ${creatorProfile.handle.replace('@', '')}` : `Original Audio - ${creatorProfile.handle.replace('@', '')}`,
                 gradient: reelGradients[selectedTheme],
                 emoji: emojis[Math.floor(Math.random() * emojis.length)],
-                videoUrl: selectedVideoURL,
+                mediaType: selectedMediaType || 'card',
+                mediaUrl: selectedVideoURL,
+                videoUrl: isPhoto ? null : selectedVideoURL,
+                mediaFilter: editorState.filter,
+                mediaBrightness: editorState.brightness,
+                mediaFit: editorState.fit,
+                overlayText: editorState.overlayText,
+                overlaySticker: editorState.sticker,
                 likes: 1,
                 liked: true,
+                following: false,
                 tipsEarned: 150,
+                views: "1",
                 isMine: true,
                 comments: []
-            });
+            };
+            postsData.unshift(newReel);
+
+            if (supabaseConfig && supabaseConfig.url && supabaseConfig.anonKey) {
+                syncReelToSupabase(newReel, selectedVideoFile);
+            }
 
             input.value = '';
-            selectedVideoURL = null;
-            document.getElementById('reel-video-file').value = '';
-            document.getElementById('selected-video-label').textContent = 'Tap to Select Video from Gallery or Camera';
+            clearSelectedMedia();
             closeCreateReelModal();
-            creditEarnings(150, "Published New Short Reel");
-            renderReels();
+            creditEarnings(150, isPhoto ? "Published New Photo Post" : "Published New Short Reel");
+            pushInboxNotification('tips', isPhoto ? '📸' : '🎬', 'Post Published & Monetized!', `Your post "${newReel.caption.slice(0, 32)}..." is live! +₦150 added.`);
+            resetFeedFilter();
+            renderProfile();
             switchView('reels');
             spawnFloatingCoin("+₦150 Creator Bonus!");
 
-            // Attempt immediate unmute since the user just tapped Publish
             setTimeout(() => {
                 const firstVideo = document.querySelector('#reels-feed-container video');
                 const firstSoundBtn = document.querySelector('#reels-feed-container .sound-toggle-btn');
@@ -895,13 +2157,18 @@
             document.getElementById('withdraw-modal').classList.add('hidden');
         }
 
-        function submitWithdrawal() {
+        async function submitWithdrawal() {
             const account = document.getElementById('withdraw-account').value.trim();
             const amount = parseInt(document.getElementById('withdraw-amount').value, 10);
-            const method = document.getElementById('withdraw-method').value;
+            const bankRaw = document.getElementById('withdraw-bank-code').value;
+            const [bankCode, bankName] = bankRaw.split('|');
 
-            if (!account || isNaN(amount) || amount < 500) {
-                showToast('Enter valid account & minimum ₦500!');
+            if (account.length !== 10 || !/^\d+$/.test(account)) {
+                showToast('Enter a valid 10-digit Nigerian account number!');
+                return;
+            }
+            if (isNaN(amount) || amount < 500) {
+                showToast('Minimum withdrawal is ₦500!');
                 return;
             }
             if (amount > userBalance) {
@@ -909,16 +2176,130 @@
                 return;
             }
 
-            userBalance -= amount;
-            localStorage.setItem('payreel_balance', userBalance.toString());
-            transactions.unshift({ title: `Withdrawal (${method.split(' ')[0]})`, amount: `-₦${amount}`, type: "out", time: "Pending" });
-            payoutRequests.unshift({ id: Date.now(), user: "@PreciousCreator", method: `${method} - ${account}`, amount, status: "Pending" });
+            const submitBtn = document.getElementById('withdraw-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing Transfer...';
 
+            let payoutStatus = 'Pending';
+
+            if (supabaseConfig && supabaseConfig.url && supabaseConfig.anonKey) {
+                try {
+                    const res = await fetch(`${supabaseConfig.url}/functions/v1/paystack-withdraw`, {
+                        method: 'POST',
+                        headers: {
+                            'apikey': supabaseConfig.anonKey,
+                            'Authorization': `Bearer ${supabaseConfig.anonKey}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            amount,
+                            bank_code: bankCode,
+                            account_number: account
+                        })
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        payoutStatus = 'Paid';
+                        showToast(`✅ Instant Paystack Transfer Sent! Ref: ${data.reference}`);
+                    } else {
+                        showToast(`Queued for manual review (${data.error || 'Auth required'})`);
+                    }
+                } catch (err) {
+                    showToast('Queued for owner payout approval');
+                }
+            }
+
+            userBalance -= amount;
+            transactions.unshift({ title: `Withdrawal (${bankName})`, amount: `-₦${amount}`, type: "out", time: payoutStatus });
+            payoutRequests.unshift({ id: Date.now(), user: creatorProfile.handle, method: `${bankName} - ${account}`, amount, status: payoutStatus });
+            pushInboxNotification('tips', '💸', `Payout Request (${payoutStatus})`, `₦${amount.toLocaleString()} to ${bankName} (${account}).`);
+
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Payout Request';
             document.getElementById('withdraw-account').value = '';
             document.getElementById('withdraw-amount').value = '';
+            persistAppState();
             closeWithdrawModal();
             updateWalletDisplays();
-            showToast('Withdrawal request submitted! 💸');
+            if (payoutStatus === 'Pending') {
+                showToast('Withdrawal request submitted! 💸');
+            }
+        }
+
+        // Top Up Coins (Paystack Checkout Integration)
+        let selectedTopupAmount = 500;
+
+        function openTopupModal() {
+            const savedPk = localStorage.getItem('payreel_paystack_pk') || '';
+            document.getElementById('paystack-public-key-input').value = savedPk;
+            if (creatorProfile.email) {
+                document.getElementById('topup-email-input').value = creatorProfile.email;
+            }
+            document.getElementById('topup-modal').classList.remove('hidden');
+        }
+
+        function closeTopupModal() {
+            document.getElementById('topup-modal').classList.add('hidden');
+        }
+
+        function selectTopupPack(amount, btnEl) {
+            selectedTopupAmount = amount;
+            document.querySelectorAll('.topup-pack-btn').forEach(btn => {
+                btn.className = 'topup-pack-btn p-3 rounded-2xl bg-zinc-800 border border-zinc-700 text-center cursor-pointer';
+            });
+            btnEl.className = 'topup-pack-btn p-3 rounded-2xl bg-amber-500/20 border-2 border-amber-400 text-center cursor-pointer';
+        }
+
+        function getBonusForPack(amount) {
+            if (amount === 1500) return 200;
+            if (amount === 5000) return 1000;
+            return 0;
+        }
+
+        function processCoinTopup() {
+            const email = document.getElementById('topup-email-input').value.trim() || creatorProfile.email || 'creator@payreel.app';
+            const pk = document.getElementById('paystack-public-key-input').value.trim();
+            if (pk) localStorage.setItem('payreel_paystack_pk', pk);
+
+            const totalCredit = selectedTopupAmount + getBonusForPack(selectedTopupAmount);
+
+            if (pk.startsWith('pk_')) {
+                const launchPaystack = () => {
+                    const handler = window.PaystackPop.setup({
+                        key: pk,
+                        email: email,
+                        amount: selectedTopupAmount * 100,
+                        currency: 'NGN',
+                        ref: 'PAYREEL_TOPUP_' + Date.now(),
+                        callback: function () {
+                            creditEarnings(totalCredit, `Paystack Coin Top-Up (+₦${totalCredit})`);
+                            pushInboxNotification('tips', '💳', 'Coin Top-Up Successful', `+₦${totalCredit} added via Paystack.`);
+                            closeTopupModal();
+                            spawnFloatingCoin(`+₦${totalCredit} Coins Added!`);
+                        },
+                        onClose: function () {
+                            showToast('Payment window closed');
+                        }
+                    });
+                    handler.openIframe();
+                };
+
+                if (window.PaystackPop) {
+                    launchPaystack();
+                } else {
+                    const script = document.createElement('script');
+                    script.src = 'https://js.paystack.co/v1/inline.js';
+                    script.onload = launchPaystack;
+                    document.body.appendChild(script);
+                }
+                return;
+            }
+
+            creditEarnings(totalCredit, `Coin Pack Top-Up (Demo +₦${totalCredit})`);
+            pushInboxNotification('tips', '💳', 'Coin Pack Credited', `+₦${totalCredit} added to your creator wallet.`);
+            closeTopupModal();
+            spawnFloatingCoin(`+₦${totalCredit} Coins Added!`);
+            showToast('Demo top-up credited! Add pk_test_... for live Paystack.');
         }
 
         // Comments Modal
@@ -949,10 +2330,229 @@
             if (!text || !activeCommentId) return;
             const post = postsData.find(p => p.id === activeCommentId);
             if (post) {
-                post.comments.push({ user: "@PreciousCreator", text });
+                post.comments.push({ user: creatorProfile.handle, text });
                 input.value = '';
+                pushInboxNotification('social', '💬', 'Comment Posted', `You commented on ${post.user}'s reel: "${text}"`);
                 openCommentsModal(activeCommentId);
                 renderReels();
+                renderProfile();
+            }
+        }
+
+        /**
+         * ==========================================
+         * CREATOR AUTH, CUSTOM PROFILE & SUPABASE SYNC
+         * ==========================================
+         */
+        function openAuthModal() {
+            if (creatorProfile.email) {
+                document.getElementById('auth-logged-out-view').classList.add('hidden');
+                document.getElementById('auth-logged-in-view').classList.remove('hidden');
+                document.getElementById('auth-active-email').textContent = `${creatorProfile.handle} (${creatorProfile.email})`;
+            } else {
+                document.getElementById('auth-logged-out-view').classList.remove('hidden');
+                document.getElementById('auth-logged-in-view').classList.add('hidden');
+                document.getElementById('auth-handle-input').value = creatorProfile.handle;
+            }
+            document.getElementById('auth-modal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function signInCreator() {
+            const email = document.getElementById('auth-email-input').value.trim();
+            let handle = document.getElementById('auth-handle-input').value.trim() || creatorProfile.handle;
+            if (!email || !email.includes('@')) {
+                showToast('Enter a valid email address!');
+                return;
+            }
+            if (!handle.startsWith('@')) handle = '@' + handle;
+            const initials = handle.replace('@', '').slice(0, 2).toUpperCase() || 'ME';
+
+            creatorProfile.email = email;
+            creatorProfile.handle = handle;
+            creatorProfile.avatar = initials;
+            localStorage.setItem('payreel_profile', JSON.stringify(creatorProfile));
+
+            postsData.forEach(p => {
+                if (p.isMine) {
+                    p.user = handle;
+                    p.avatar = initials;
+                }
+            });
+            persistAppState();
+            closeAuthModal();
+            renderProfile();
+            renderReels();
+            showToast(`Signed in as ${handle}! 🎉`);
+        }
+
+        function signOutCreator() {
+            creatorProfile.email = '';
+            localStorage.setItem('payreel_profile', JSON.stringify(creatorProfile));
+            closeAuthModal();
+            renderProfile();
+            showToast('Signed out of creator session');
+        }
+
+        function openEditProfileModal() {
+            document.getElementById('edit-handle-input').value = creatorProfile.handle;
+            document.getElementById('edit-avatar-input').value = creatorProfile.avatar;
+            document.getElementById('edit-bio-input').value = creatorProfile.bio;
+            document.getElementById('edit-followers-input').value = creatorProfile.followers;
+            document.getElementById('edit-profile-modal').classList.remove('hidden');
+        }
+
+        function closeEditProfileModal() {
+            document.getElementById('edit-profile-modal').classList.add('hidden');
+        }
+
+        function saveProfileChanges() {
+            let handle = document.getElementById('edit-handle-input').value.trim() || '@PreciousCreator';
+            if (!handle.startsWith('@')) handle = '@' + handle;
+            const avatar = (document.getElementById('edit-avatar-input').value.trim() || 'ME').toUpperCase().slice(0, 3);
+            const bio = document.getElementById('edit-bio-input').value.trim() || 'Creator Partner • Monetization Active 💸';
+            const followers = document.getElementById('edit-followers-input').value.trim() || '18.9K';
+
+            creatorProfile = { ...creatorProfile, handle, avatar, bio, followers };
+            localStorage.setItem('payreel_profile', JSON.stringify(creatorProfile));
+
+            postsData.forEach(p => {
+                if (p.isMine) {
+                    p.user = handle;
+                    p.avatar = avatar;
+                }
+            });
+            persistAppState();
+            closeEditProfileModal();
+            renderProfile();
+            renderReels();
+            showToast('Creator profile updated! ✨');
+        }
+
+        function openCloudSyncModal() {
+            document.getElementById('supabase-url-input').value = supabaseConfig ? supabaseConfig.url : '';
+            document.getElementById('supabase-key-input').value = supabaseConfig ? supabaseConfig.anonKey : '';
+            document.getElementById('cloud-sync-modal').classList.remove('hidden');
+        }
+
+        function closeCloudSyncModal() {
+            document.getElementById('cloud-sync-modal').classList.add('hidden');
+        }
+
+        function updateCloudBadge() {
+            const dot = document.getElementById('cloud-status-dot');
+            const label = document.getElementById('cloud-status-label');
+            if (!dot || !label) return;
+            if (supabaseConfig && supabaseConfig.url && supabaseConfig.anonKey) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                label.textContent = 'Supabase Connected';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                label.textContent = 'Local Mode';
+            }
+        }
+
+        async function connectSupabase() {
+            const url = document.getElementById('supabase-url-input').value.trim().replace(/\/$/, '');
+            const anonKey = document.getElementById('supabase-key-input').value.trim();
+            if (!url.startsWith('https://') || !anonKey) {
+                showToast('Enter a valid Supabase URL & Anon Key');
+                return;
+            }
+            supabaseConfig = { url, anonKey };
+            localStorage.setItem('payreel_supabase', JSON.stringify(supabaseConfig));
+            updateCloudBadge();
+            closeCloudSyncModal();
+            await loadCloudReels();
+            showToast('Connected to Supabase Cloud! ☁️');
+        }
+
+        function disconnectSupabase() {
+            supabaseConfig = null;
+            localStorage.removeItem('payreel_supabase');
+            updateCloudBadge();
+            closeCloudSyncModal();
+            showToast('Switched to Local Browser Mode');
+        }
+
+        async function syncReelToSupabase(reel, videoFile) {
+            try {
+                let publicVideoUrl = reel.videoUrl || '';
+                if (videoFile) {
+                    const filePath = `public/${Date.now()}_${videoFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+                    const uploadRes = await fetch(`${supabaseConfig.url}/storage/v1/object/reel-videos/${filePath}`, {
+                        method: 'POST',
+                        headers: {
+                            'apikey': supabaseConfig.anonKey,
+                            'Authorization': `Bearer ${supabaseConfig.anonKey}`,
+                            'Content-Type': videoFile.type || 'video/mp4'
+                        },
+                        body: videoFile
+                    });
+                    if (uploadRes.ok) {
+                        publicVideoUrl = `${supabaseConfig.url}/storage/v1/object/public/reel-videos/${filePath}`;
+                        reel.videoUrl = publicVideoUrl;
+                        persistAppState();
+                    }
+                }
+                await fetch(`${supabaseConfig.url}/rest/v1/reels`, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': supabaseConfig.anonKey,
+                        'Authorization': `Bearer ${supabaseConfig.anonKey}`,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'return=minimal'
+                    },
+                    body: JSON.stringify({
+                        caption: `${reel.user}: ${reel.caption}`,
+                        video_url: publicVideoUrl,
+                        likes_count: reel.likes,
+                        tips_earned: reel.tipsEarned
+                    })
+                });
+            } catch (err) {
+                console.warn('Cloud sync skipped:', err);
+            }
+        }
+
+        async function loadCloudReels() {
+            if (!supabaseConfig || !supabaseConfig.url || !supabaseConfig.anonKey) return;
+            try {
+                const res = await fetch(`${supabaseConfig.url}/rest/v1/reels?select=*&order=created_at.desc&limit=20`, {
+                    headers: {
+                        'apikey': supabaseConfig.anonKey,
+                        'Authorization': `Bearer ${supabaseConfig.anonKey}`
+                    }
+                });
+                if (!res.ok) return;
+                const rows = await res.json();
+                if (Array.isArray(rows) && rows.length > 0) {
+                    const cloudPosts = rows.map(r => ({
+                        id: `cloud-${r.id}`,
+                        user: creatorProfile.handle,
+                        avatar: creatorProfile.avatar,
+                        caption: r.caption,
+                        music: 'Cloud Audio Stream',
+                        gradient: reelGradients[0],
+                        emoji: '☁️',
+                        videoUrl: r.video_url || null,
+                        likes: r.likes_count || 1,
+                        liked: false,
+                        following: false,
+                        tipsEarned: Number(r.tips_earned || 150),
+                        views: 'Cloud',
+                        isMine: true,
+                        comments: []
+                    }));
+                    postsData = [...cloudPosts, ...defaultPosts];
+                    renderReels();
+                    renderProfile();
+                }
+            } catch (err) {
+                console.warn('Could not fetch cloud reels:', err);
             }
         }
 
@@ -1023,6 +2623,7 @@
             const req = payoutRequests.find(r => r.id === id);
             if (req) {
                 req.status = 'Paid';
+                persistAppState();
                 renderOwnerPanel();
                 showToast('Payout marked as Paid! ✓');
             }
@@ -1030,8 +2631,10 @@
 
         function deleteReelAsOwner(id) {
             postsData = postsData.filter(p => p.id !== id);
+            persistAppState();
             renderOwnerPanel();
             renderReels();
+            renderProfile();
             showToast('Reel removed by Owner.');
         }
 
@@ -1073,6 +2676,11 @@
         window.onload = function () {
             renderReels();
             updateWalletDisplays();
+            updateInboxBadge();
+            renderStoriesBar();
+            renderDmThreads();
+            renderProfile();
+            loadCloudReels();
         };
     </script>
 </body>
