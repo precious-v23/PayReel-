@@ -361,6 +361,25 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Studio Music & Audio Track Selector -->
+                    <div class="pt-2.5 border-t border-zinc-800/90 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">🎵 Studio Music & Beat</span>
+                            <span id="editor-selected-music-badge" class="text-[10px] font-bold text-emerald-400 truncate max-w-[165px]">Original Audio</span>
+                        </div>
+                        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                            <button type="button" onclick="selectStudioMusic('Original Audio', 'none', this)" class="studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 text-[10px] font-extrabold cursor-pointer">Original</button>
+                            <button type="button" onclick="selectStudioMusic('Afrobeats Vibe Loop 🥁', 'afro', this)" class="studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-[10px] font-bold cursor-pointer">🥁 Afrobeats</button>
+                            <button type="button" onclick="selectStudioMusic('Amapiano Log Drum 🎹', 'amapiano', this)" class="studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-[10px] font-bold cursor-pointer">🎹 Amapiano</button>
+                            <button type="button" onclick="selectStudioMusic('Chill Lo-Fi Synth 🎧', 'lofi', this)" class="studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-[10px] font-bold cursor-pointer">🎧 Lo-Fi</button>
+                            <label for="studio-custom-audio-file" class="flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[10px] font-extrabold cursor-pointer">
+                                📁 Upload MP3
+                            </label>
+                        </div>
+                        <input id="studio-custom-audio-file" type="file" accept="audio/*" class="hidden" onchange="handleStudioAudioUpload(this)">
+                        <audio id="studio-bg-audio-el" loop class="hidden"></audio>
+                    </div>
                 </div>
             </div>
 
@@ -407,41 +426,41 @@
             </button>
 
             <button onclick="switchView('profile')" id="nav-profile" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                <span class="text-[10px] font-bold">Profile</span>
-            </button>
-        </nav>
-
-        <!-- ==========================================
-             MODAL 1: CREATE MONETIZED SHORT REEL (GALLERY OR CAMERA)
-             ========================================== -->
-        <div id="create-reel-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-            <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar">
-                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                    <div>
-                        <h3 class="font-extrabold text-base text-white">Post a Short Reel</h3>
-                        <span class="text-[11px] text-emerald-400 font-bold">Earn +₦150 instant creator reward + fan gifts!</span>
+                    <!-- Text & Sticker Overlay -->
+                    <div class="space-y-2">
+                        <input id="editor-overlay-text-input" type="text" maxlength="40" placeholder="Add text sticker on photo/video..." oninput="updateEditorOverlayText(this.value)" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[10px] font-bold text-zinc-400">Stickers:</span>
+                            <div class="flex gap-1.5">
+                                <button type="button" onclick="setEditorSticker('')" class="px-2 py-1 rounded-lg bg-zinc-800 text-[10px] text-zinc-300 cursor-pointer">None</button>
+                                <button type="button" onclick="setEditorSticker('🔥')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">🔥</button>
+                                <button type="button" onclick="setEditorSticker('💸')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">💸</button>
+                                <button type="button" onclick="setEditorSticker('😂')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">😂</button>
+                                <button type="button" onclick="setEditorSticker('👑')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">👑</button>
+                                <button type="button" onclick="setEditorSticker('❤️')" class="px-2 py-1 rounded-lg bg-zinc-800 text-sm cursor-pointer">❤️</button>
+                            </div>
+                        </div>
                     </div>
-                    <button onclick="closeCreateReelModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
-                </div>
 
-                <!-- Upload Gallery Video OR Record Live Camera -->
-                <div class="grid grid-cols-2 gap-2">
-                    <label for="reel-video-file" class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-dashed border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/15 cursor-pointer transition text-center">
-                        <span class="text-xl mb-1">📁</span>
-                        <span class="text-[11px] font-extrabold text-emerald-300">Upload Gallery</span>
-                        <span class="text-[9px] text-zinc-400">MP4, MOV, WebM</span>
-                    </label>
-                    <button type="button" onclick="toggleLiveCameraBox()" class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-dashed border-cyan-500/50 bg-cyan-500/10 hover:bg-cyan-500/15 cursor-pointer transition text-center">
-                        <span class="text-xl mb-1">🎥</span>
-                        <span class="text-[11px] font-extrabold text-cyan-300">Record Camera</span>
-                        <span class="text-[9px] text-zinc-400">Live Video + Audio</span>
-                    </button>
+                    <!-- Studio Music & Audio Track Selector -->
+                    <div class="pt-2.5 border-t border-zinc-800/90 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">🎵 Studio Music & Beat</span>
+                            <span id="editor-selected-music-badge" class="text-[10px] font-bold text-emerald-400 truncate max-w-[165px]">Original Audio</span>
+                        </div>
+                        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                            <button type="button" onclick="selectStudioMusic('Original Audio', 'none', this)" class="studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 text-[10px] font-extrabold cursor-pointer">Original</button>
+                            <button type="button" onclick="selectStudioMusic('Afrobeats Vibe Loop 🥁', 'afro', this)" class="studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-[10px] font-bold cursor-pointer">🥁 Afrobeats</button>
+                            <button type="button" onclick="selectStudioMusic('Amapiano Log Drum 🎹', 'amapiano', this)" class="studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-[10px] font-bold cursor-pointer">🎹 Amapiano</button>
+                            <button type="button" onclick="selectStudioMusic('Chill Lo-Fi Synth 🎧', 'lofi', this)" class="studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-[10px] font-bold cursor-pointer">🎧 Lo-Fi</button>
+                            <label for="studio-custom-audio-file" class="flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 text-[10px] font-extrabold cursor-pointer">
+                                📁 Upload MP3
+                            </label>
+                        </div>
+                        <input id="studio-custom-audio-file" type="file" accept="audio/*" class="hidden" onchange="handleStudioAudioUpload(this)">
+                        <audio id="studio-bg-audio-el" loop class="hidden"></audio>
+                    </div>
                 </div>
-                <input id="reel-video-file" type="file" accept="video/*" class="hidden" onchange="handleVideoFileSelect(this)">
-                <p id="selected-video-label" class="text-[11px] text-center font-bold text-emerald-300">No video selected yet (or post a styled text reel below)</p>
 
                 <!-- Live Camera Recorder Stage -->
                 <div id="live-camera-box" class="hidden space-y-2 bg-black p-3 rounded-2xl border border-zinc-800">
@@ -892,7 +911,10 @@
             brightness: 100,
             fit: 'cover',
             overlayText: '',
-            sticker: ''
+            sticker: '',
+            musicTitle: '',
+            musicPreset: 'none',
+            customAudioUrl: null
         };
         let activeCommentId = null;
         let activeInboxFilter = 'all';
@@ -1165,13 +1187,16 @@
             const vidEl = document.getElementById('editor-video-preview');
             const soundBtn = document.getElementById('editor-sound-btn');
 
-            editorState = { filter: 'none', brightness: 100, fit: 'cover', overlayText: '', sticker: '' };
+            stopStudioBeatLoop();
+            editorState = { filter: 'none', brightness: 100, fit: 'cover', overlayText: '', sticker: '', musicTitle: '', musicPreset: 'none', customAudioUrl: null };
             document.getElementById('editor-brightness-slider').value = 100;
             document.getElementById('editor-brightness-val').textContent = '100%';
             document.getElementById('editor-overlay-text-input').value = '';
             document.getElementById('editor-text-badge').classList.add('hidden');
             document.getElementById('editor-sticker-badge').textContent = '';
             document.getElementById('editor-fit-btn').textContent = 'Fit: Full Fill';
+            const badge = document.getElementById('editor-selected-music-badge');
+            if (badge) badge.textContent = 'Original Audio';
 
             if (selectedMediaType === 'image') {
                 vidEl.pause();
@@ -1193,6 +1218,99 @@
                     vidEl.play().catch(() => {});
                 });
             }
+            applyEditorStylesToPreview();
+            studio.classList.remove('hidden');
+        }
+
+        function clearSelectedMedia() {
+            stopStudioBeatLoop();
+            const vidEl = document.getElementById('editor-video-preview');
+            vidEl.pause();
+            vidEl.src = '';
+            selectedVideoURL = null;
+            selectedVideoFile = null;
+            selectedMediaType = null;
+            document.getElementById('reel-video-file').value = '';
+            document.getElementById('selected-video-label').textContent = 'No photo or video selected yet';
+            document.getElementById('media-editor-studio').classList.add('hidden');
+        }
+
+        let studioBeatTimer = null;
+
+        function stopStudioBeatLoop() {
+            if (studioBeatTimer) {
+                clearInterval(studioBeatTimer);
+                studioBeatTimer = null;
+            }
+            const audioEl = document.getElementById('studio-bg-audio-el');
+            if (audioEl) {
+                audioEl.pause();
+                audioEl.currentTime = 0;
+            }
+        }
+
+        function startStudioSynthBeat(preset) {
+            stopStudioBeatLoop();
+            if (preset === 'none') return;
+            unlockGlobalAudio();
+            const patterns = {
+                afro: [261.63, 329.63, 392.0, 329.63, 440.0, 392.0],
+                amapiano: [110.0, 146.83, 110.0, 164.81, 130.81, 110.0],
+                lofi: [349.23, 440.0, 523.25, 392.0]
+            };
+            const notes = patterns[preset] || patterns.afro;
+            let step = 0;
+            studioBeatTimer = setInterval(() => {
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = preset === 'amapiano' ? 'triangle' : 'sine';
+                osc.frequency.setValueAtTime(notes[step % notes.length], now);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+                step++;
+            }, preset === 'lofi' ? 450 : 300);
+        }
+
+        function selectStudioMusic(title, preset, btnEl) {
+            editorState.musicTitle = preset === 'none' ? '' : title;
+            editorState.musicPreset = preset;
+            editorState.customAudioUrl = null;
+            document.getElementById('editor-selected-music-badge').textContent = title;
+            document.querySelectorAll('.studio-music-btn').forEach(b => {
+                b.className = 'studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-[10px] font-bold cursor-pointer';
+            });
+            if (btnEl) {
+                btnEl.className = 'studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 text-[10px] font-extrabold cursor-pointer';
+            }
+            startStudioSynthBeat(preset);
+            showToast(`🎵 Track selected: ${title}`);
+        }
+
+        function handleStudioAudioUpload(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            stopStudioBeatLoop();
+            const url = URL.createObjectURL(file);
+            editorState.musicTitle = `🎵 ${file.name}`;
+            editorState.musicPreset = 'custom';
+            editorState.customAudioUrl = url;
+            document.getElementById('editor-selected-music-badge').textContent = file.name;
+            document.querySelectorAll('.studio-music-btn').forEach(b => {
+                b.className = 'studio-music-btn flex-shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 text-zinc-300 text-[10px] font-bold cursor-pointer';
+            });
+            const audioEl = document.getElementById('studio-bg-audio-el');
+            if (audioEl) {
+                audioEl.src = url;
+                audioEl.play().catch(() => {});
+            }
+            showToast(`🎵 Added audio: ${file.name}`);
+        }
             applyEditorStylesToPreview();
             studio.classList.remove('hidden');
         }
@@ -2074,6 +2192,7 @@
 
         function closeCreateReelModal() {
             stopLiveCamera();
+            stopStudioBeatLoop();
             document.getElementById('create-reel-modal').classList.add('hidden');
         }
 
@@ -2094,17 +2213,20 @@
             }
             const emojis = ["🔥", "🎬", "💸", "✨", "🎶"];
             const isPhoto = selectedMediaType === 'image';
+            const chosenMusic = editorState.musicTitle
+                || (isPhoto ? `Photo Frame • ${creatorProfile.handle.replace('@', '')}` : `Original Audio - ${creatorProfile.handle.replace('@', '')}`);
             const newReel = {
                 id: Date.now(),
                 user: creatorProfile.handle,
                 avatar: creatorProfile.avatar,
                 caption: caption || (isPhoto ? "Check out my new PayReel photo! 📸✨ #PayReel" : "Check out my new PayReel video! 🔥🎬 #PayReel"),
-                music: isPhoto ? `Photo Frame • ${creatorProfile.handle.replace('@', '')}` : `Original Audio - ${creatorProfile.handle.replace('@', '')}`,
+                music: chosenMusic,
                 gradient: reelGradients[selectedTheme],
                 emoji: emojis[Math.floor(Math.random() * emojis.length)],
                 mediaType: selectedMediaType || 'card',
                 mediaUrl: selectedVideoURL,
                 videoUrl: isPhoto ? null : selectedVideoURL,
+                audioUrl: editorState.customAudioUrl || null,
                 mediaFilter: editorState.filter,
                 mediaBrightness: editorState.brightness,
                 mediaFit: editorState.fit,
