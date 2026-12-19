@@ -1,6 +1,6 @@
 {
-  "applied": "com.payreel.app",
-  "appname": "PayReel",
+  "appId": "com.payreel.app",
+  "appName": "PayReel",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
