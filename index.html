@@ -69,19 +69,19 @@
     <div id="app-shell" class="w-full max-w-md min-h-screen bg-zinc-950 border-x border-zinc-800/80 flex flex-col justify-between relative shadow-2xl">
 
         <!-- TOP OVERLAY BAR -->
-        <header id="top-bar" class="fixed top-0 w-full max-w-md z-30 px-4 py-3 flex items-center justify-between bg-gradient-to-b from-black/90 via-black/55 to-transparent pointer-events-none">
-            <div class="flex items-center gap-2 pointer-events-auto cursor-pointer" onclick="resetFeedFilter(); switchView('reels')">
+        <header id="top-bar" class="fixed top-0 w-full max-w-md z-30 px-3.5 py-2.5 flex items-center justify-between gap-2 bg-gradient-to-b from-black/95 via-black/70 to-transparent pointer-events-none">
+            <div class="flex items-center gap-2 pointer-events-auto cursor-pointer flex-shrink-0" onclick="resetFeedFilter(); switchView('reels')">
                 <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-400 via-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/30">
-                    <span class="font-black text-zinc-950 text-sm">▶₦</span>
+                    <span class="font-black text-zinc-950 text-xs">▶₦</span>
                 </div>
-                <div>
-                    <span id="brand-title-display" class="font-black text-base tracking-tight text-white drop-shadow">PayReel</span>
-                    <span class="block text-[9px] font-bold uppercase tracking-widest text-emerald-400">Watch & Create to Earn</span>
+                <div class="leading-tight">
+                    <span id="brand-title-display" class="font-black text-sm tracking-tight text-white drop-shadow block">PayReel</span>
+                    <span class="block text-[8px] font-bold uppercase tracking-wider text-emerald-400 whitespace-nowrap">Watch & Earn</span>
                 </div>
             </div>
 
-            <div class="flex items-center gap-1.5 pointer-events-auto">
-                <button id="header-join-btn" onclick="openAuthModal('signup')" class="px-2.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-[10px] shadow-lg transition cursor-pointer">
+            <div class="flex items-center gap-1.5 pointer-events-auto flex-shrink-0">
+                <button id="header-join-btn" onclick="openAuthModal('signup')" class="px-2 py-1 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-[10px] shadow-lg transition cursor-pointer">
                     Join
                 </button>
                 <a href="pulsegrid_studio.html" class="w-8 h-8 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shadow-lg transition cursor-pointer" title="Open PulseGrid Studio">
@@ -93,8 +93,8 @@
                     </svg>
                 </button>
                 <button onclick="switchView('wallet')" class="px-2.5 py-1.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-emerald-500/40 backdrop-blur-md flex items-center gap-1 shadow-lg transition cursor-pointer">
-                    <span class="text-xs">💰</span>
-                    <span id="header-balance" class="font-extrabold text-xs text-emerald-400">₦1,250</span>
+                    <span class="text-[11px]">💰</span>
+                    <span id="header-balance" class="font-extrabold text-[11px] text-emerald-400 whitespace-nowrap">₦1,250</span>
                 </button>
                 <button onclick="openOwnerGate()" class="w-8 h-8 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-amber-500/40 flex items-center justify-center text-amber-400 shadow-lg transition cursor-pointer" title="Owner Admin Dashboard">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -111,17 +111,17 @@
         </div>
 
         <!-- FLOATING COIN REWARD ANIMATION ANCHOR -->
-        <div id="coin-pop-container" class="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-40"></div>
+        <div id="coin-pop-container" class="pointer-events-none fixed top-24 left-1/2 -translate-x-1/2 z-40"></div>
 
         <!-- VIEW 1: FOR YOU FEED -->
         <main id="view-reels" class="flex-grow">
-            <div class="fixed top-14 left-1/2 -translate-x-1/2 w-full max-w-md z-20 px-4 space-y-1.5 pointer-events-none">
-                <div class="bg-black/45 backdrop-blur-md border border-white/10 rounded-full px-3 py-1 flex items-center justify-between text-[10px]">
-                    <span class="text-zinc-300 font-semibold">Watch Reward Timer:</span>
-                    <div class="w-28 h-1.5 bg-zinc-800 rounded-full overflow-hidden mx-2">
+            <div class="fixed top-14 left-1/2 -translate-x-1/2 w-full max-w-md z-20 px-3.5 space-y-1.5 pointer-events-none">
+                <div class="bg-black/60 backdrop-blur-md border border-white/10 rounded-full px-3 py-1 flex items-center justify-between text-[10px]">
+                    <span class="text-zinc-300 font-semibold whitespace-nowrap">Watch Timer</span>
+                    <div class="flex-1 h-1.5 bg-zinc-800 rounded-full overflow-hidden mx-2.5">
                         <div id="watch-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 w-0 transition-all duration-300"></div>
                     </div>
-                    <span id="watch-reward-status" class="text-emerald-400 font-bold">+₦50 / reel</span>
+                    <span id="watch-reward-status" class="text-emerald-400 font-bold whitespace-nowrap">+₦50 / reel</span>
                 </div>
                 <div id="active-filter-bar" class="hidden pointer-events-auto flex items-center justify-between bg-emerald-500/90 text-zinc-950 rounded-full px-3.5 py-1 text-[11px] font-extrabold shadow-lg">
                     <span id="active-filter-label">Showing: #PayReel</span>
@@ -462,7 +462,7 @@
             </div>
         </div>
 
-        <!-- MODAL 2B: BUY CREATOR COINS (DIRECT BANK TRANSFER — MONIEPOINT MFB 8142130513) -->
+        <!-- MODAL 2B: BUY CREATOR COINS -->
         <div id="topup-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-sm bg-zinc-900 border border-amber-500/30 rounded-3xl p-5 space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -916,7 +916,79 @@
         let pendingStoryUrl = null;
         let pendingStoryType = 'card';
 
-        /* First-Visit Sign Up Gate */
+        /* ==========================================
+           ENHANCED VOLUME BOOSTER ENGINE (Up to 300%)
+           ========================================== */
+        let audioCtx = null;
+        let globalSoundUnlocked = false;
+        let volumeBoostLevel = 2.0;
+        const boostedVideoMap = new WeakMap();
+
+        function unlockGlobalAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+                globalSoundUnlocked = true;
+            } catch (e) {}
+        }
+
+        function attachVolumeBoost(videoEl) {
+            if (!videoEl || boostedVideoMap.has(videoEl)) return;
+            try {
+                unlockGlobalAudio();
+                if (!audioCtx) return;
+                const source = audioCtx.createMediaElementSource(videoEl);
+                const gainNode = audioCtx.createGain();
+                gainNode.gain.value = volumeBoostLevel;
+                source.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                boostedVideoMap.set(videoEl, gainNode);
+            } catch (e) {}
+        }
+
+        function cycleVolumeBoost(btn) {
+            unlockGlobalAudio();
+            const levels = [1.0, 2.0, 3.0];
+            const idx = levels.indexOf(volumeBoostLevel);
+            volumeBoostLevel = levels[(idx + 1) % levels.length];
+
+            document.querySelectorAll('video').forEach(v => {
+                const gain = boostedVideoMap.get(v);
+                if (gain) gain.gain.value = volumeBoostLevel;
+            });
+
+            if (btn) btn.textContent = `🔊 ${Math.round(volumeBoostLevel * 100)}%`;
+            showToast(`🔊 Volume Boost set to ${Math.round(volumeBoostLevel * 100)}%`);
+        }
+
+        function playToneEffect(type) {
+            unlockGlobalAudio();
+            if (!audioCtx) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                if (type === 'coin') {
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(660, now); osc.frequency.setValueAtTime(990, now + 0.08);
+                    gain.gain.setValueAtTime(0.2, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now); osc.stop(now + 0.28);
+                } else if (type === 'like') {
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(440, now); osc.frequency.setValueAtTime(587, now + 0.06);
+                    gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now); osc.stop(now + 0.18);
+                } else if (type === 'msg') {
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(783.99, now + 0.07);
+                    gain.gain.setValueAtTime(0.14, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now); osc.stop(now + 0.22);
+                }
+            } catch (e) {}
+        }
+
         function checkOnboardingGate() {
             const gate = document.getElementById('onboarding-signup-gate');
             const appShell = document.getElementById('app-shell');
@@ -1025,45 +1097,6 @@
             showToast(`🎵 Using sound: ${name}`);
         }
 
-        let audioCtx = null;
-        let globalSoundUnlocked = false;
-
-        function unlockGlobalAudio() {
-            try {
-                if (!audioCtx) {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContextClass) audioCtx = new AudioContextClass();
-                }
-                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-                globalSoundUnlocked = true;
-            } catch (e) {}
-        }
-
-        function playToneEffect(type) {
-            unlockGlobalAudio();
-            if (!audioCtx) return;
-            try {
-                const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                if (type === 'coin') {
-                    osc.type = 'sine'; osc.frequency.setValueAtTime(660, now); osc.frequency.setValueAtTime(990, now + 0.08);
-                    gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-                    osc.start(now); osc.stop(now + 0.28);
-                } else if (type === 'like') {
-                    osc.type = 'triangle'; osc.frequency.setValueAtTime(440, now); osc.frequency.setValueAtTime(587, now + 0.06);
-                    gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-                    osc.start(now); osc.stop(now + 0.18);
-                } else if (type === 'msg') {
-                    osc.type = 'sine'; osc.frequency.setValueAtTime(523.25, now); osc.frequency.setValueAtTime(783.99, now + 0.07);
-                    gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-                    osc.start(now); osc.stop(now + 0.22);
-                }
-            } catch (e) {}
-        }
-
         function persistAppState() {
             safeSetItem('payreel_balance', userBalance.toString());
             safeSetItem('payreel_daily_claimed', dailyClaimed.toString());
@@ -1121,6 +1154,7 @@
                 imgEl.src = selectedVideoURL; imgEl.classList.remove('hidden');
             } else {
                 imgEl.classList.add('hidden'); vidEl.src = selectedVideoURL; vidEl.muted = false; vidEl.volume = 1.0;
+                attachVolumeBoost(vidEl);
                 vidEl.classList.remove('hidden'); soundBtn.classList.remove('hidden'); soundBtn.textContent = '🔊 Mute';
                 vidEl.play().catch(() => { vidEl.muted = true; soundBtn.textContent = '🔇 Unmute'; vidEl.play().catch(() => {}); });
             }
@@ -1181,6 +1215,7 @@
         function toggleEditorPreviewAudio() {
             const vidEl = document.getElementById('editor-video-preview');
             vidEl.muted = !vidEl.muted;
+            if (!vidEl.muted) { vidEl.volume = 1.0; attachVolumeBoost(vidEl); }
             document.getElementById('editor-sound-btn').textContent = vidEl.muted ? '🔇 Unmute' : '🔊 Mute';
         }
 
@@ -1229,9 +1264,11 @@
             const slide = btn.closest('.reel-card');
             const video = slide ? slide.querySelector('video') : null;
             if (!video) return;
-            video.muted = !video.muted; video.volume = 1.0;
+            video.muted = !video.muted;
+            video.volume = 1.0;
+            if (!video.muted) attachVolumeBoost(video);
             if (video.paused) video.play();
-            btn.textContent = video.muted ? '🔇 Tap for Sound' : '🔊 Sound On';
+            btn.textContent = video.muted ? '🔇 Tap for Sound' : `🔊 Sound On`;
             btn.className = video.muted
                 ? 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-xs font-extrabold shadow-lg animate-pulse cursor-pointer'
                 : 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-xs font-extrabold shadow-lg cursor-pointer';
@@ -1347,7 +1384,7 @@
             visiblePosts.forEach(post => {
                 const slide = document.createElement('div');
                 slide.id = `feed-reel-${post.id}`;
-                slide.className = `reel-card relative w-full bg-gradient-to-b ${post.gradient} flex flex-col justify-between p-5 pt-14 select-none overflow-hidden`;
+                slide.className = `reel-card relative w-full bg-gradient-to-b ${post.gradient} flex flex-col justify-between p-4 pt-24 pb-5 select-none overflow-hidden`;
                 slide.ondblclick = () => doubleTapReel(post.id, slide);
 
                 const cssFilter = `${post.mediaFilter && post.mediaFilter !== 'none' ? post.mediaFilter : ''} brightness(${post.mediaBrightness || 100}%)`.trim();
@@ -1362,52 +1399,55 @@
                 if (post.mediaType === 'image' && (post.mediaUrl || post.videoUrl)) {
                     centerMediaHTML = `
                        <img src="${post.mediaUrl || post.videoUrl}" style="filter: ${cssFilter};" class="absolute inset-0 w-full h-full ${fitClass} z-0" alt="Creator Photo">
-                       <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35 pointer-events-none z-[1]"></div>
+                       <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/45 pointer-events-none z-[1]"></div>
                        ${overlayBadgesHTML}
-                       <div class="relative z-10 mt-auto mb-3 flex flex-wrap items-center gap-2">
-                           <span class="px-3 py-1.5 rounded-full bg-black/65 text-[11px] font-bold text-cyan-300 border border-cyan-400/30 pointer-events-none">📸 Photo Post</span>
-                           <span class="px-3 py-1.5 rounded-full bg-black/65 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">🎁 Tips: ₦${post.tipsEarned}</span>
+                       <div class="relative z-10 mt-auto mb-2 flex flex-wrap items-center gap-2">
+                           <span class="px-3 py-1 rounded-full bg-black/65 text-[11px] font-bold text-cyan-300 border border-cyan-400/30 pointer-events-none">📸 Photo Post</span>
+                           <span class="px-3 py-1 rounded-full bg-black/65 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">🎁 Tips: ₦${post.tipsEarned}</span>
                        </div>`;
                 } else if (post.videoUrl || post.mediaUrl) {
                     centerMediaHTML = `
                        <video src="${post.videoUrl || post.mediaUrl}" style="filter: ${cssFilter};" class="reel-video absolute inset-0 w-full h-full ${fitClass} z-0" autoplay loop muted playsinline onclick="toggleReelAudio(this.parentElement.querySelector('.sound-toggle-btn'))"></video>
+                       <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40 pointer-events-none z-[1]"></div>
                        ${overlayBadgesHTML}
-                       <div class="relative z-10 mt-auto mb-3 flex flex-wrap items-center gap-2">
-                           <button type="button" onclick="toggleReelAudio(this)" class="sound-toggle-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-xs font-extrabold shadow-lg animate-pulse cursor-pointer">🔇 Tap for Sound</button>
-                           <span class="px-3 py-1.5 rounded-full bg-black/60 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">🎁 Tips: ₦${post.tipsEarned}</span>
+                       <div class="relative z-10 mt-auto mb-2 flex flex-wrap items-center gap-2">
+                           <button type="button" onclick="toggleReelAudio(this)" class="sound-toggle-btn px-3 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-[11px] font-extrabold shadow-lg animate-pulse cursor-pointer">🔇 Tap for Sound</button>
+                           <button type="button" onclick="cycleVolumeBoost(this)" class="px-2.5 py-1.5 rounded-full bg-cyan-500/90 text-zinc-950 text-[11px] font-extrabold shadow-lg cursor-pointer">🔊 ${Math.round(volumeBoostLevel * 100)}%</button>
+                           <span class="px-2.5 py-1 rounded-full bg-black/60 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">🎁 ₦${post.tipsEarned}</span>
                        </div>`;
                 } else {
                     centerMediaHTML = `
                        <div class="my-auto flex flex-col items-center text-center pointer-events-none z-10">
-                           <div class="text-8xl mb-4 animate-float drop-shadow-2xl">${post.emoji}</div>
-                           <span class="px-3 py-1 rounded-full bg-black/40 text-[11px] font-bold text-emerald-300 border border-emerald-400/30">🎁 Creator Tips: ₦${post.tipsEarned}</span>
+                           <div class="text-7xl mb-3 animate-float drop-shadow-2xl">${post.emoji}</div>
+                           <span class="px-3 py-1 rounded-full bg-black/45 text-[11px] font-bold text-emerald-300 border border-emerald-400/30">🎁 Creator Tips: ₦${post.tipsEarned}</span>
                        </div>`;
                 }
 
+                // Bottom overlay anchored cleanly INSIDE the slide above the nav bar
                 slide.innerHTML = `
                     ${centerMediaHTML}
                     <div class="heart-anchor pointer-events-none absolute inset-0 flex items-center justify-center z-20"></div>
-                    <div class="flex items-end justify-between gap-3 z-10">
-                        <div class="space-y-2 max-w-[74%]">
-                            <div class="flex items-center gap-2">
+                    <div class="absolute inset-x-0 bottom-0 z-20 px-4 pb-4 pt-10 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex items-end justify-between gap-3">
+                        <div class="space-y-1.5 max-w-[75%]">
+                            <div class="flex items-center gap-2 flex-wrap">
                                 <span class="font-extrabold text-sm text-white drop-shadow">${escapeHTML(post.user)}</span>
                                 ${post.isMine ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">Your Post</span>` : ''}
                             </div>
-                            <p class="text-xs text-white/95 leading-snug drop-shadow">${escapeHTML(post.caption)}</p>
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                <div class="flex items-center gap-1.5 text-[11px] text-white/90 bg-black/45 px-3 py-1 rounded-full border border-white/10">
+                            <p class="text-xs text-white/95 leading-snug drop-shadow line-clamp-2">${escapeHTML(post.caption)}</p>
+                            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                <div class="flex items-center gap-1 text-[10px] text-white/95 bg-black/65 px-2.5 py-1 rounded-full border border-white/15">
                                     <span>🎵</span>
-                                    <span class="truncate max-w-[130px]">${escapeHTML(post.music)}</span>
+                                    <span class="truncate max-w-[125px]">${escapeHTML(post.music)}</span>
                                 </div>
-                                <button type="button" onclick="useSoundFromPost('${post.music.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-emerald-500/90 hover:bg-emerald-400 text-zinc-950 text-[10px] font-black shadow cursor-pointer">
+                                <button type="button" onclick="useSoundFromPost('${post.music.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-[10px] font-black shadow cursor-pointer">
                                     Use Sound
                                 </button>
                             </div>
                         </div>
 
-                        <div class="flex flex-col items-center gap-3">
-                            <div class="relative mb-1">
-                                <div class="w-11 h-11 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center font-black text-xs text-zinc-950 overflow-hidden shadow-lg">
+                        <div class="flex flex-col items-center gap-2.5 flex-shrink-0">
+                            <div class="relative mb-0.5">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center font-black text-xs text-zinc-950 overflow-hidden shadow-lg">
                                     ${post.isMine && creatorProfile.photoUrl
                                         ? `<img src="${creatorProfile.photoUrl}" class="w-full h-full object-cover" alt="${escapeHTML(post.user)}" />`
                                         : post.avatar}
@@ -1416,23 +1456,23 @@
                                     ${post.following ? '✓' : '+'}
                                 </button>
                             </div>
-                            <button onclick="toggleReelLike(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
-                                <div class="w-11 h-11 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-xl">${post.liked ? '❤️' : '🤍'}</div>
-                                <span class="text-[11px] font-bold text-white">${formatCount(post.likes)}</span>
+                            <button onclick="toggleReelLike(${post.id})" class="flex flex-col items-center gap-0.5 cursor-pointer">
+                                <div class="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-lg">${post.liked ? '❤️' : '🤍'}</div>
+                                <span class="text-[10px] font-bold text-white">${formatCount(post.likes)}</span>
                             </button>
-                            <button onclick="openCommentsModal(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
-                                <div class="w-11 h-11 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-xl">💬</div>
-                                <span class="text-[11px] font-bold text-white">${post.comments.length}</span>
+                            <button onclick="openCommentsModal(${post.id})" class="flex flex-col items-center gap-0.5 cursor-pointer">
+                                <div class="w-10 h-10 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-lg">💬</div>
+                                <span class="text-[10px] font-bold text-white">${post.comments.length}</span>
                             </button>
-                            <button onclick="sendCreatorTip(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
-                                <div class="w-11 h-11 rounded-full bg-amber-500/25 border border-amber-400 backdrop-blur-md flex items-center justify-center text-xl shadow-lg">🎁</div>
-                                <span class="text-[10px] font-extrabold text-amber-300">₦50</span>
+                            <button onclick="sendCreatorTip(${post.id})" class="flex flex-col items-center gap-0.5 cursor-pointer">
+                                <div class="w-10 h-10 rounded-full bg-amber-500/25 border border-amber-400 backdrop-blur-md flex items-center justify-center text-lg shadow-lg">🎁</div>
+                                <span class="text-[9px] font-extrabold text-amber-300">₦50</span>
                             </button>
-                            <button onclick="shareReelLink(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
-                                <div class="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-base">↗️</div>
-                                <span class="text-[10px] font-bold text-white">Share</span>
+                            <button onclick="shareReelLink(${post.id})" class="flex flex-col items-center gap-0.5 cursor-pointer">
+                                <div class="w-9 h-9 rounded-full bg-black/50 backdrop-blur-md flex items-center justify-center text-sm">↗️</div>
+                                <span class="text-[9px] font-bold text-white">Share</span>
                             </button>
-                            <div class="w-9 h-9 rounded-full bg-zinc-900 border-2 border-zinc-600 flex items-center justify-center text-xs animate-vinyl shadow-lg">💿</div>
+                            <div class="w-8 h-8 rounded-full bg-zinc-900 border-2 border-zinc-600 flex items-center justify-center text-[10px] animate-vinyl shadow-lg">💿</div>
                         </div>
                     </div>`;
                 container.appendChild(slide);
@@ -1525,7 +1565,11 @@
             document.getElementById('story-viewer-time').textContent = story.time;
             document.getElementById('story-viewer-caption').textContent = story.caption;
             const mediaBox = document.getElementById('story-viewer-media');
-            if (story.type === 'video' && story.mediaUrl) mediaBox.innerHTML = `<video id="active-story-video" src="${story.mediaUrl}" class="w-full h-full object-cover" autoplay playsinline loop></video>`;
+            if (story.type === 'video' && story.mediaUrl) {
+                mediaBox.innerHTML = `<video id="active-story-video" src="${story.mediaUrl}" class="w-full h-full object-cover" autoplay playsinline loop></video>`;
+                const sv = document.getElementById('active-story-video');
+                if (sv) { sv.volume = 1.0; attachVolumeBoost(sv); }
+            }
             else if (story.type === 'image' && story.mediaUrl) mediaBox.innerHTML = `<img src="${story.mediaUrl}" class="w-full h-full object-cover">`;
             else mediaBox.innerHTML = `<div class="w-full h-full bg-gradient-to-b ${story.gradient} flex flex-col items-center justify-center p-6 text-center"><div class="text-7xl mb-4 animate-float">${story.emoji}</div></div>`;
             document.getElementById('story-viewer-modal').classList.remove('hidden');
@@ -1642,7 +1686,13 @@
                 grid.innerHTML = `<div class="col-span-2 rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/60 p-6 text-center space-y-2"><div class="text-3xl">🎬</div><p class="text-xs font-bold text-zinc-200">No monetized posts published yet</p><button onclick="openCreateReelModal()" class="mt-2 px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">+ Publish First Post</button></div>`;
                 return;
             }
-            grid.innerHTML = myReels.map(reel => `<div onclick="jumpToFeedReel(${reel.id})" class="relative h-48 rounded-2xl bg-gradient-to-br ${reel.gradient} p-3 flex flex-col justify-between cursor-pointer border border-white/15 overflow-hidden shadow-lg"><div class="relative z-20 flex justify-between items-center"><span class="text-[10px] font-black bg-emerald-500 text-zinc-950 px-2 py-0.5 rounded-full">+₦${reel.tipsEarned}</span></div><div class="relative z-20 space-y-1"><p class="text-[11px] text-white font-bold line-clamp-2">${escapeHTML(reel.caption)}</p></div></div>`).join('');
+            grid.innerHTML = myReels.map(reel => {
+                const mediaSrc = reel.mediaUrl || reel.videoUrl;
+                const previewLayer = (reel.mediaType === 'image' && mediaSrc)
+                    ? `<img src="${mediaSrc}" class="absolute inset-0 w-full h-full object-cover z-0" alt="Photo"><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/40 z-10"></div>`
+                    : (mediaSrc ? `<video src="${mediaSrc}" class="absolute inset-0 w-full h-full object-cover z-0" muted playsinline></video><div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/40 z-10"></div>` : '');
+                return `<div onclick="jumpToFeedReel(${reel.id})" class="relative h-48 rounded-2xl bg-gradient-to-br ${reel.gradient} p-3 flex flex-col justify-between cursor-pointer border border-white/15 overflow-hidden shadow-lg">${previewLayer}<div class="relative z-20 flex justify-between items-center"><span class="text-[10px] font-black bg-emerald-500 text-zinc-950 px-2 py-0.5 rounded-full">+₦${reel.tipsEarned}</span></div><div class="relative z-20 space-y-1"><p class="text-[11px] text-white font-bold line-clamp-2">${escapeHTML(reel.caption)}</p></div></div>`;
+            }).join('');
         }
 
         function jumpToFeedReel(reelId) {
@@ -1728,8 +1778,17 @@
             const input = document.getElementById('reel-caption-input');
             const caption = input.value.trim();
             if (!caption && !selectedVideoURL) { showToast('Select a photo/video or write a caption first!'); return; }
+
+            const capturedUrl = selectedVideoURL;
+            const capturedType = selectedMediaType || 'card';
+            const capturedFilter = editorState.filter;
+            const capturedBrightness = editorState.brightness;
+            const capturedFit = editorState.fit;
+            const capturedOverlayText = editorState.overlayText;
+            const capturedSticker = editorState.sticker;
+            const isPhoto = capturedType === 'image';
+
             const emojis = ["🔥", "🎬", "💸", "✨", "🎶"];
-            const isPhoto = selectedMediaType === 'image';
             const soundInputEl = document.getElementById('editor-sound-name-input');
             const customSound = soundInputEl ? soundInputEl.value.trim() : '';
             const finalMusic = customSound || selectedSoundName || (isPhoto ? `Photo Frame • ${creatorProfile.handle.replace('@', '')}` : `Original Audio - ${creatorProfile.handle.replace('@', '')}`);
@@ -1743,19 +1802,40 @@
                 id: Date.now(), user: creatorProfile.handle, avatar: creatorProfile.avatar,
                 caption: caption || (isPhoto ? "Check out my new PayReel photo! 📸✨ #PayReel" : "Check out my new PayReel video! 🔥🎬 #PayReel"),
                 music: finalMusic, gradient: reelGradients[selectedTheme], emoji: emojis[Math.floor(Math.random() * emojis.length)],
-                mediaType: selectedMediaType || 'card', mediaUrl: selectedVideoURL, videoUrl: isPhoto ? null : selectedVideoURL,
-                mediaFilter: editorState.filter, mediaBrightness: editorState.brightness, mediaFit: editorState.fit,
-                overlayText: editorState.overlayText, overlaySticker: editorState.sticker,
+                mediaType: capturedType, mediaUrl: capturedUrl, videoUrl: isPhoto ? null : capturedUrl,
+                mediaFilter: capturedFilter, mediaBrightness: capturedBrightness, mediaFit: capturedFit,
+                overlayText: capturedOverlayText, overlaySticker: capturedSticker,
                 likes: 1, liked: true, following: false, tipsEarned: 150, views: "1", isMine: true, comments: []
             };
             postsData.unshift(newReel);
             input.value = '';
             if (soundInputEl) soundInputEl.value = '';
             selectedSoundName = '';
-            clearSelectedMedia(); closeCreateReelModal();
+            clearSelectedMedia();
+            closeCreateReelModal();
             creditEarnings(150, isPhoto ? "Published New Photo Post" : "Published New Short Reel");
-            resetFeedFilter(); renderProfile(); switchView('reels');
+            resetFeedFilter();
+            renderProfile();
+            switchView('reels');
             spawnFloatingCoin("+₦150 Creator Bonus!");
+
+            setTimeout(() => {
+                const feedContainer = document.getElementById('reels-feed-container');
+                if (feedContainer) feedContainer.scrollTo({ top: 0, behavior: 'smooth' });
+                const firstVid = document.querySelector('#reels-feed-container video');
+                const firstBtn = document.querySelector('#reels-feed-container .sound-toggle-btn');
+                if (firstVid) {
+                    firstVid.muted = false;
+                    firstVid.volume = 1.0;
+                    attachVolumeBoost(firstVid);
+                    firstVid.play().then(() => {
+                        if (firstBtn) {
+                            firstBtn.textContent = '🔊 Sound On';
+                            firstBtn.className = 'sound-toggle-btn px-3 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-[11px] font-extrabold shadow-lg cursor-pointer';
+                        }
+                    }).catch(() => {});
+                }
+            }, 150);
         }
 
         function openWithdrawModal() { document.getElementById('withdraw-modal').classList.remove('hidden'); }
