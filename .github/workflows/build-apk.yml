@@ -27,6 +27,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Prepare www folder
+        run: |
+          mkdir -p www
+          if [ -f "index.html" ]; then
+            cp index.html www/index.html
+          fi
+
       - name: Add and sync Android platform
         run: |
           if [ ! -d "android" ]; then
@@ -45,4 +52,3 @@ jobs:
         with:
           name: payreel-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
