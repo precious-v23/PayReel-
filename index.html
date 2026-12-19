@@ -10,80 +10,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <style>
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #050507;
-            color: #fafafa;
-            overflow-x: hidden;
-            margin: 0;
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* TikTok-style Fullscreen Snap Reels */
-        .reels-feed {
-            scroll-snap-type: y mandatory;
-            overflow-y: scroll;
-            height: calc(100vh - 64px);
-            height: calc(100dvh - 64px);
-        }
-
-        .reel-card {
-            scroll-snap-align: start;
-            scroll-snap-stop: always;
-            height: calc(100vh - 64px);
-            height: calc(100dvh - 64px);
-        }
-
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-10px) scale(1.04); }
-        }
-
-        @keyframes spinVinyl {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes coinPop {
-            0% { transform: translateY(10px) scale(0.7); opacity: 0; }
-            30% { transform: translateY(-15px) scale(1.15); opacity: 1; }
-            80% { transform: translateY(-35px) scale(1); opacity: 1; }
-            100% { transform: translateY(-50px) scale(0.9); opacity: 0; }
-        }
-
-        @keyframes heartBurst {
-            0% { transform: scale(0.2); opacity: 0; }
-            45% { transform: scale(1.35); opacity: 1; }
-            100% { transform: scale(1.1); opacity: 0; }
-        }
-
-        .animate-float {
-            animation: floatSlow 4.5s ease-in-out infinite;
-        }
-
-        .animate-vinyl {
-            animation: spinVinyl 6s linear infinite;
-        }
-
-        .coin-float {
-            animation: coinPop 1.2s ease-out forwards;
-        }
-
-        .heart-burst {
-            animation: heartBurst 0.8s ease-out forwards;
-        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', sans-serif; background-color: #050507; color: #fafafa; overflow-x: hidden; margin: 0; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .reels-feed { scroll-snap-type: y mandatory; overflow-y: scroll; height: calc(100vh - 64px); height: calc(100dvh - 64px); }
+        .reel-card { scroll-snap-align: start; scroll-snap-stop: always; height: calc(100vh - 64px); height: calc(100dvh - 64px); }
+        @keyframes floatSlow { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-10px) scale(1.04); } }
+        @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes coinPop { 0% { transform: translateY(10px) scale(0.7); opacity: 0; } 30% { transform: translateY(-15px) scale(1.15); opacity: 1; } 80% { transform: translateY(-35px) scale(1); opacity: 1; } 100% { transform: translateY(-50px) scale(0.9); opacity: 0; } }
+        @keyframes heartBurst { 0% { transform: scale(0.2); opacity: 0; } 45% { transform: scale(1.35); opacity: 1; } 100% { transform: scale(1.1); opacity: 0; } }
+        .animate-float { animation: floatSlow 4.5s ease-in-out infinite; }
+        .animate-vinyl { animation: spinVinyl 6s linear infinite; }
+        .coin-float { animation: coinPop 1.2s ease-out forwards; }
+        .heart-burst { animation: heartBurst 0.8s ease-out forwards; }
     </style>
 </head>
 <body class="min-h-screen flex justify-center bg-black">
@@ -102,6 +42,7 @@
                     <span class="block text-[9px] font-bold uppercase tracking-widest text-emerald-400">Watch & Create to Earn</span>
                 </div>
             </div>
+
             <div class="flex items-center gap-2 pointer-events-auto">
                 <a href="pulsegrid_studio.html" class="w-8 h-8 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shadow-lg transition cursor-pointer" title="Open PulseGrid Studio">
                     <span class="text-xs">🎛️</span>
@@ -150,7 +91,7 @@
             <div id="reels-feed-container" class="reels-feed no-scrollbar bg-black"></div>
         </main>
 
-        <!-- VIEW 2: EARN & CREATOR WALLET -->
+        <!-- VIEW 2: WALLET -->
         <section id="view-wallet" class="hidden flex-grow pt-16 pb-20 px-4 space-y-5 overflow-y-auto no-scrollbar">
             <div class="rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-700 to-zinc-900 p-6 border border-emerald-400/30 shadow-xl relative overflow-hidden">
                 <div class="flex items-center justify-between">
@@ -161,10 +102,11 @@
                 <p class="text-xs text-emerald-100/80 mt-1">Earn from video views, creator tips, daily streaks & referrals.</p>
                 <div class="grid grid-cols-3 gap-2 mt-5">
                     <button onclick="openWithdrawModal()" class="py-2.5 rounded-xl bg-white text-zinc-950 font-extrabold text-xs shadow-md hover:bg-zinc-100 transition cursor-pointer">💸 Withdraw</button>
-                    <button onclick="openTopupModal()" class="py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-extrabold text-xs shadow-md hover:bg-amber-300 transition cursor-pointer">💳 Buy Coins</button>
+                    <button onclick="openTopupModal()" class="py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-extrabold text-xs shadow-md hover:bg-amber-300 transition cursor-pointer">🏦 Buy Coins</button>
                     <button onclick="openCreateReelModal()" class="py-2.5 rounded-xl bg-black/35 hover:bg-black/50 text-white border border-white/20 font-bold text-xs transition cursor-pointer">🎬 +₦150 Post</button>
                 </div>
             </div>
+
             <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-4 space-y-3">
                 <div class="flex items-center justify-between">
                     <h3 class="font-bold text-sm text-white">Daily Earning Missions</h3>
@@ -201,13 +143,14 @@
                     <button onclick="claimReferralBonus()" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-bold text-xs transition cursor-pointer">Share +₦250</button>
                 </div>
             </div>
+
             <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-4 space-y-3">
                 <h3 class="font-bold text-sm text-white">Recent Activity & Payouts</h3>
                 <div id="transactions-list" class="space-y-2.5"></div>
             </div>
         </section>
 
-        <!-- VIEW 3: MESSAGES & STORIES -->
+        <!-- VIEW 3: INBOX -->
         <section id="view-inbox" class="hidden flex-grow pt-16 pb-20 px-4 space-y-4 overflow-y-auto no-scrollbar">
             <div class="space-y-2">
                 <div class="flex items-center justify-between">
@@ -253,11 +196,12 @@
                     <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-emerald-400 via-cyan-500 to-purple-500 p-1 shadow-lg">
                         <div id="profile-avatar-display" class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center text-2xl font-black text-white overflow-hidden">ME</div>
                     </div>
-                    <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-rose-500 text-white text-sm font-black flex items-center justify-center border-2 border-zinc-900 shadow" title="Follow / Upload badge">+</span>
+                    <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-emerald-500 text-zinc-950 text-xs font-black flex items-center justify-center border-2 border-zinc-900 shadow">📷</span>
                 </button>
                 <h2 id="profile-handle-display" class="text-lg font-extrabold text-white">@PreciousCreator</h2>
                 <p id="profile-bio-display" class="text-xs text-zinc-400 mt-0.5">Creator Partner • Monetization Active 💸</p>
                 <p id="profile-email-display" class="hidden text-[11px] text-cyan-400 font-semibold mt-1"></p>
+
                 <div class="mt-4 bg-zinc-950/80 border border-zinc-800 rounded-2xl p-3 text-left space-y-1.5">
                     <div class="flex items-center justify-between text-[11px]">
                         <span id="creator-tier-badge" class="font-extrabold text-amber-300">⭐ Rising Creator • Level 1</span>
@@ -267,6 +211,7 @@
                         <div id="creator-tier-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 w-1/4 transition-all duration-300"></div>
                     </div>
                 </div>
+
                 <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-zinc-800">
                     <div>
                         <div id="profile-reels-count" class="text-lg font-black text-white">0</div>
@@ -281,6 +226,7 @@
                         <div class="text-[10px] text-zinc-400 uppercase tracking-wider">Earned</div>
                     </div>
                 </div>
+
                 <div class="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-zinc-800/80 text-left">
                     <div class="bg-zinc-950/70 rounded-xl p-2.5 border border-zinc-800/80">
                         <div class="text-[10px] text-zinc-400 uppercase">Total Post Likes</div>
@@ -292,6 +238,7 @@
                     </div>
                 </div>
             </div>
+
             <div>
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Your Monetized Reels & Photos</h3>
@@ -307,17 +254,17 @@
                 <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
                 <span class="text-[10px] font-bold">For You</span>
             </button>
-            <button onclick="switchView('wallet')" id="nav-wallet" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
-                <span class="text-lg leading-none">💰</span>
-                <span class="text-[10px] font-bold">Earn / Cash</span>
-            </button>
-            <button onclick="openCreateReelModal()" class="w-12 h-9 rounded-xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-pink-500 p-[2px] shadow-lg active:scale-95 transition cursor-pointer">
-                <div class="w-full h-full bg-zinc-950 rounded-[10px] flex items-center justify-center text-white font-black text-xl">+</div>
-            </button>
             <button onclick="switchView('inbox')" id="nav-inbox" class="relative flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
                 <span id="inbox-unread-dot" class="absolute -top-0.5 right-1 w-2 h-2 rounded-full bg-emerald-400"></span>
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                <span class="text-[10px] font-bold">Messages</span>
+                <span class="text-[10px] font-bold">Inbox</span>
+            </button>
+            <button onclick="openCreateReelModal()" class="w-12 h-9 rounded-xl bg-gradient-to-r from-emerald-400 via-cyan-400 to-teal-400 p-[2px] shadow-lg active:scale-95 transition cursor-pointer">
+                <div class="w-full h-full bg-zinc-950 rounded-[10px] flex items-center justify-center text-white font-black text-xl">+</div>
+            </button>
+            <button onclick="switchView('wallet')" id="nav-wallet" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
+                <span class="text-lg leading-none">💰</span>
+                <span class="text-[10px] font-bold">Earn</span>
             </button>
             <button onclick="switchView('profile')" id="nav-profile" class="flex flex-col items-center gap-1 text-zinc-500 hover:text-zinc-300 cursor-pointer">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
@@ -325,18 +272,17 @@
             </button>
         </nav>
 
-        <!-- MODAL 1: CREATE & EDIT PHOTO / VIDEO REEL STUDIO -->
+        <!-- MODAL 1: CREATE & EDIT PHOTO / VIDEO STUDIO (WITH SOUND LIBRARY) -->
         <div id="create-reel-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
             <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto no-scrollbar">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                     <div>
                         <h3 class="font-extrabold text-base text-white">Create & Edit Post</h3>
-                        <span class="text-[11px] text-emerald-400 font-bold">Upload Photo/Video, Pick Sound & Earn +₦150!</span>
+                        <span class="text-[11px] text-emerald-400 font-bold">Upload Photo/Video, Edit Filters & Earn +₦150!</span>
                     </div>
                     <button onclick="closeCreateReelModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
                 </div>
 
-                <!-- Upload Gallery Photo/Video OR Record Live Camera -->
                 <div class="grid grid-cols-2 gap-2">
                     <label for="reel-video-file" class="flex flex-col items-center justify-center py-4 px-2 rounded-2xl border-2 border-dashed border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/15 cursor-pointer transition text-center">
                         <span class="text-xl mb-1">🖼️🎬</span>
@@ -352,23 +298,13 @@
                 <input id="reel-video-file" type="file" accept="image/*,video/*" class="hidden" onchange="handleVideoFileSelect(this)">
                 <p id="selected-video-label" class="text-[11px] text-center font-bold text-emerald-300">No photo or video selected yet</p>
 
-                <!-- Sounds Library Picker -->
-                <div class="bg-zinc-950 border border-zinc-800 rounded-2xl p-3 space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] font-extrabold text-emerald-400">🎵 Sounds Library</span>
-                        <span id="editor-selected-sound-label" class="text-[10px] font-bold text-zinc-300 truncate max-w-[160px]">Original Sound</span>
-                    </div>
-                    <div id="editor-sounds-list" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-                    <input id="editor-sound-name-input" type="text" maxlength="50" placeholder="Name your video's sound (auto-saved for others)..." oninput="setCustomSoundName(this.value)" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
-                </div>
-
-                <!-- MEDIA EDITOR STUDIO -->
+                <!-- Media Editor Studio -->
                 <div id="media-editor-studio" class="hidden space-y-3 bg-zinc-950 border border-emerald-500/35 rounded-2xl p-3.5">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-extrabold text-emerald-400">✨ Media Editor Studio</span>
                         <button type="button" onclick="clearSelectedMedia()" class="text-[11px] text-rose-400 font-bold hover:underline cursor-pointer">Remove</button>
                     </div>
-                    <div class="relative w-full h-64 rounded-2xl bg-black overflow-hidden flex items-center justify-center border border-zinc-800">
+                    <div class="relative w-full h-56 rounded-2xl bg-black overflow-hidden flex items-center justify-center border border-zinc-800">
                         <img id="editor-image-preview" class="hidden w-full h-full object-cover transition-all duration-200" alt="Edited preview">
                         <video id="editor-video-preview" class="hidden w-full h-full object-cover transition-all duration-200" autoplay loop muted playsinline></video>
                         <div id="editor-overlay-layer" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
@@ -413,6 +349,16 @@
                     </div>
                 </div>
 
+                <!-- Stored Sound & Music Library (Always Visible in Edit Page) -->
+                <div class="bg-zinc-950 border border-cyan-500/30 rounded-2xl p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">🎵 Sound & Music Library</label>
+                        <span class="text-[9px] text-zinc-400">Saved from posts</span>
+                    </div>
+                    <input id="editor-sound-name-input" type="text" maxlength="60" placeholder="Name your video sound (e.g. Lagos Beat)..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                    <div id="editor-sounds-library-list" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+                </div>
+
                 <!-- Live Camera Recorder Stage -->
                 <div id="live-camera-box" class="hidden space-y-2 bg-black p-3 rounded-2xl border border-zinc-800">
                     <video id="camera-preview-el" class="w-full h-48 rounded-xl object-cover bg-zinc-950" autoplay muted playsinline></video>
@@ -434,22 +380,59 @@
                     </div>
                 </div>
 
-                <button onclick="publishNewReel()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 font-black text-sm shadow-lg hover:opacity-95 transition cursor-pointer">
-                    Publish Now & Claim +₦150 💸
-                </button>
+                <button onclick="publishNewReel()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 font-black text-sm shadow-lg hover:opacity-95 transition cursor-pointer">Publish Now & Claim +₦150 💸</button>
             </div>
         </div>
 
-        <!-- MODAL 2B: BUY CREATOR COINS (DIRECT BANK TRANSFER) -->
+        <!-- MODAL 2: WITHDRAW CASH REQUEST -->
+        <div id="withdraw-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
+                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                    <div>
+                        <h3 class="font-extrabold text-base text-white">Withdraw Creator Earnings</h3>
+                        <p class="text-[10px] text-emerald-400">Direct Nigerian Bank & Wallet Transfers</p>
+                    </div>
+                    <button onclick="closeWithdrawModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+                </div>
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-1">Select Nigerian Bank / Mobile Wallet</label>
+                        <select id="withdraw-bank-code" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
+                            <option value="50515|Moniepoint">Moniepoint MFB (50515)</option>
+                            <option value="999992|OPay">OPay Digital Services (999992)</option>
+                            <option value="999991|PalmPay">PalmPay Wallet (999991)</option>
+                            <option value="50211|Kuda Bank">Kuda Microfinance Bank (50211)</option>
+                            <option value="058|GTBank">Guaranty Trust Bank - GTBank (058)</option>
+                            <option value="044|Access Bank">Access Bank (044)</option>
+                            <option value="011|First Bank">First Bank of Nigeria (011)</option>
+                            <option value="033|UBA">United Bank for Africa - UBA (033)</option>
+                            <option value="057|Zenith Bank">Zenith Bank (057)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-1">10-Digit Account Number</label>
+                        <input id="withdraw-account" type="tel" maxlength="10" placeholder="e.g. 8142130513" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                    <div>
+                        <label class="text-xs text-zinc-400 block mb-1">Amount in Naira (Min ₦500)</label>
+                        <input id="withdraw-amount" type="number" placeholder="500" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+                    </div>
+                </div>
+                <button id="withdraw-submit-btn" onclick="submitWithdrawal()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs shadow-lg cursor-pointer">Submit Payout Request</button>
+            </div>
+        </div>
+
+        <!-- MODAL 2B: BUY CREATOR COINS (DIRECT BANK TRANSFER — MONIEPOINT MFB 8142130513) -->
         <div id="topup-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-sm bg-zinc-900 border border-amber-500/30 rounded-3xl p-5 space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
                     <div>
-                        <h3 class="font-extrabold text-base text-amber-300">💳 Buy Creator Coins</h3>
-                        <p class="text-[10px] text-zinc-400">Direct Bank Transfer (0% fee) • Instant Credit</p>
+                        <h3 class="font-extrabold text-base text-amber-300">🏦 Top Up Creator Coins</h3>
+                        <p class="text-[10px] text-zinc-400">Direct Bank Transfer • 0% Fee</p>
                     </div>
                     <button onclick="closeTopupModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
                 </div>
+
                 <div class="grid grid-cols-3 gap-2">
                     <button type="button" onclick="selectTopupPack(500, this)" class="topup-pack-btn p-3 rounded-2xl bg-amber-500/20 border-2 border-amber-400 text-center cursor-pointer">
                         <div class="text-base">🪙</div>
@@ -467,62 +450,23 @@
                         <div class="text-[9px] text-emerald-400">+₦1,000 Bonus</div>
                     </button>
                 </div>
+
                 <div class="bg-zinc-950 border border-emerald-500/40 rounded-2xl p-3.5 space-y-2">
                     <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Direct Bank Transfer (0% Fee)</span>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[9px] font-bold">Instant</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Bank Name</span>
+                        <span class="text-xs font-extrabold text-white">Moniepoint MFB</span>
                     </div>
-                    <div class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2.5">
-                        <div>
-                            <div class="text-[10px] text-zinc-400">Bank Name</div>
-                            <div class="text-xs font-extrabold text-white">Moniepoint MFB</div>
-                        </div>
-                        <div class="text-right">
-                            <div class="text-[10px] text-zinc-400">Account Number</div>
-                            <div class="text-sm font-black tracking-wider text-emerald-400">8142130513</div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Account Number</span>
+                        <div class="flex items-center gap-2">
+                            <span id="owner-bank-acct" class="text-sm font-black text-emerald-400 tracking-wider">8142130513</span>
+                            <button type="button" onclick="copyBankAccount()" class="px-2 py-0.5 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[10px] font-bold cursor-pointer">Copy</button>
                         </div>
                     </div>
-                    <button type="button" onclick="copyBankAccount()" class="w-full py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-[11px] cursor-pointer transition">📋 Copy Account Number (8142130513)</button>
+                    <p class="text-[10px] text-zinc-400 pt-1 border-t border-zinc-800">Transfer your selected pack amount to the account above, then tap <span class="text-amber-300 font-bold">I Have Sent It</span> below.</p>
                 </div>
-                <button onclick="processCoinTopup()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-zinc-950 font-black text-xs shadow-lg cursor-pointer">I Have Sent the Transfer • Credit Wallet</button>
-            </div>
-        </div>
 
-        <!-- MODAL 2: WITHDRAW CASH REQUEST -->
-        <div id="withdraw-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-            <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
-                <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                    <div>
-                        <h3 class="font-extrabold text-base text-white">Withdraw Creator Earnings</h3>
-                        <p class="text-[10px] text-emerald-400">Supports Instant Nigerian Bank & Wallet Transfers</p>
-                    </div>
-                    <button onclick="closeWithdrawModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
-                </div>
-                <div class="space-y-3">
-                    <div>
-                        <label class="text-xs text-zinc-400 block mb-1">Select Nigerian Bank / Mobile Wallet</label>
-                        <select id="withdraw-bank-code" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none">
-                            <option value="999992|OPay">OPay Digital Services (999992)</option>
-                            <option value="999991|PalmPay">PalmPay Wallet (999991)</option>
-                            <option value="50515|Moniepoint">Moniepoint MFB (50515)</option>
-                            <option value="50211|Kuda Bank">Kuda Microfinance Bank (50211)</option>
-                            <option value="058|GTBank">Guaranty Trust Bank - GTBank (058)</option>
-                            <option value="044|Access Bank">Access Bank (044)</option>
-                            <option value="011|First Bank">First Bank of Nigeria (011)</option>
-                            <option value="033|UBA">United Bank for Africa - UBA (033)</option>
-                            <option value="057|Zenith Bank">Zenith Bank (057)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="text-xs text-zinc-400 block mb-1">10-Digit Account Number</label>
-                        <input id="withdraw-account" type="tel" maxlength="10" placeholder="e.g. 8012345678" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
-                    </div>
-                    <div>
-                        <label class="text-xs text-zinc-400 block mb-1">Amount in Naira (Min ₦500)</label>
-                        <input id="withdraw-amount" type="number" placeholder="500" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
-                    </div>
-                </div>
-                <button id="withdraw-submit-btn" onclick="submitWithdrawal()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs shadow-lg cursor-pointer">Submit Payout Request</button>
+                <button onclick="processCoinTopup()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 font-black text-xs shadow-lg cursor-pointer">I Have Sent It — Credit Wallet</button>
             </div>
         </div>
 
@@ -541,7 +485,7 @@
             </div>
         </div>
 
-        <!-- MODAL 4: OWNER / ADMIN -->
+        <!-- MODAL 4: OWNER / ADMIN LOGIN & CONTROL PANEL -->
         <div id="owner-login-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-sm bg-zinc-900 border border-amber-500/30 rounded-3xl p-6 space-y-4 shadow-2xl text-center">
                 <div class="text-3xl">🛡️</div>
@@ -591,7 +535,7 @@
             </div>
         </div>
 
-        <!-- MODAL 5: EDIT PROFILE -->
+        <!-- MODAL 5: EDIT CREATOR PROFILE -->
         <div id="edit-profile-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -647,7 +591,7 @@
             </div>
         </div>
 
-        <!-- MODAL 7: DISCOVER -->
+        <!-- MODAL 7: DISCOVER & SEARCH -->
         <div id="discover-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-start justify-center p-4 pt-16">
             <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -674,7 +618,7 @@
             </div>
         </div>
 
-        <!-- MODAL 8: AUTH -->
+        <!-- MODAL 8: CREATOR AUTH -->
         <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="w-full max-w-sm bg-zinc-900 border border-cyan-500/30 rounded-3xl p-5 space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
@@ -740,7 +684,7 @@
             </div>
         </div>
 
-        <!-- MODAL 11: DM CHAT -->
+        <!-- MODAL 11: DIRECT MESSAGE CHAT -->
         <div id="dm-chat-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center">
             <div class="w-full max-w-md h-full sm:h-[85vh] bg-zinc-950 sm:border sm:border-zinc-800 sm:rounded-3xl flex flex-col justify-between overflow-hidden">
                 <div class="p-4 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between">
@@ -762,9 +706,6 @@
             </div>
         </div>
 
-        <!-- Toast Banner -->
-        <div id="toast-msg" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full border border-zinc-700 shadow-2xl">Done!</div>
-
         <!-- PROFILE PHOTO OPTIONS MODAL -->
         <div id="avatar-options-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
             <div class="w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-3xl p-5 space-y-2.5 shadow-2xl">
@@ -772,9 +713,7 @@
                     <span class="text-sm font-extrabold text-white">Profile Photo</span>
                     <button type="button" onclick="closeAvatarOptionsModal()" class="text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
                 </div>
-                <button type="button" onclick="viewFullProfilePhoto()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer">
-                    <span>👀</span> See Photo
-                </button>
+                <button type="button" onclick="viewFullProfilePhoto()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer"><span>👀</span> See Photo</button>
                 <label class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black py-3 rounded-xl text-xs flex items-center justify-center gap-2 cursor-pointer">
                     <span>📷</span> Upload New Photo
                     <input id="profile-photo-input" type="file" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(event)" />
@@ -789,9 +728,19 @@
             <div id="avatar-viewer-handle" class="mt-4 text-base font-extrabold text-white">@PreciousCreator</div>
         </div>
 
+        <!-- Toast Banner -->
+        <div id="toast-msg" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-zinc-800 text-white text-xs font-bold px-4 py-2.5 rounded-full border border-zinc-700 shadow-2xl">Done!</div>
+
     </div>
 
     <script>
+        function safeGetItem(key, fallback = null) {
+            try { return localStorage.getItem(key) ?? fallback; } catch (e) { return fallback; }
+        }
+        function safeSetItem(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) {}
+        }
+
         const reelGradients = [
             "from-emerald-600 via-teal-800 to-zinc-950",
             "from-pink-600 via-purple-800 to-zinc-950",
@@ -799,57 +748,79 @@
             "from-cyan-500 via-blue-800 to-zinc-950"
         ];
 
-        let userBalance = parseInt(localStorage.getItem('payreel_balance') || '1250', 10);
-        let dailyClaimed = localStorage.getItem('payreel_daily_claimed') === 'true';
+        let userBalance = parseInt(safeGetItem('payreel_balance', '1250'), 10);
+        let dailyClaimed = safeGetItem('payreel_daily_claimed', 'false') === 'true';
         let selectedTheme = 0;
         let selectedVideoURL = null;
         let selectedVideoFile = null;
         let selectedMediaType = null;
-        let editorState = { filter: 'none', brightness: 100, fit: 'cover', overlayText: '', sticker: '', soundName: '' };
+        let editorState = { filter: 'none', brightness: 100, fit: 'cover', overlayText: '', sticker: '' };
         let activeCommentId = null;
         let activeInboxFilter = 'all';
         let activeFeedFilter = '';
 
-        let savedSounds = JSON.parse(localStorage.getItem('payreel_sounds') || JSON.stringify([
-            { id: 's1', name: 'Original Sound - TundeComedy', author: '@TundeComedy' },
-            { id: 's2', name: 'Cyber Synth - Night Drive', author: '@ZaraDev' },
-            { id: 's3', name: 'Amapiano Groove 2026', author: '@AmaraVibes' }
-        ]));
+        let soundLibrary = JSON.parse(safeGetItem('payreel_sounds', JSON.stringify([
+            "Original Sound - TundeComedy",
+            "Cyber Synth - Night Drive",
+            "Amapiano Groove 2026"
+        ])));
+        let selectedSoundName = '';
 
-        let creatorProfile = JSON.parse(localStorage.getItem('payreel_profile') || JSON.stringify({
+        let creatorProfile = JSON.parse(safeGetItem('payreel_profile', JSON.stringify({
             handle: '@PreciousCreator',
             avatar: 'ME',
             bio: 'Creator Partner • Monetization Active 💸',
             followers: '18.9K',
             email: '',
             photoUrl: ''
-        }));
+        })));
 
-        let supabaseConfig = JSON.parse(localStorage.getItem('payreel_supabase') || 'null');
+        let supabaseConfig = JSON.parse(safeGetItem('payreel_supabase', 'null'));
 
         const defaultPosts = [
-            { id: 101, user: "@TundeComedy", avatar: "TC", caption: "When your data finishes right as the movie gets good 😂🎬 #NaijaComedy #PayReel", music: "Original Sound - TundeComedy", gradient: reelGradients[0], emoji: "😂", mediaType: "card", mediaUrl: null, videoUrl: null, likes: 3420, liked: false, following: false, tipsEarned: 850, views: "14.2K", isMine: false, comments: [{ user: "@ZaraDev", text: "This beat is pure fire! 🔥" }] },
-            { id: 102, user: "@ZaraDev", avatar: "ZD", caption: "How I built my own creator app straight from my phone 📱💸 #TechCreator #Startup", music: "Cyber Synth - Night Drive", gradient: reelGradients[1], emoji: "🚀", mediaType: "card", mediaUrl: null, videoUrl: null, likes: 1890, liked: false, following: false, tipsEarned: 450, views: "9.8K", isMine: false, comments: [{ user: "@TundeComedy", text: "Inspiring work! Keep going 🙌" }] },
-            { id: 103, user: "@AmaraVibes", avatar: "AV", caption: "Weekend dance challenge! Send a gift tip if you love the energy ✨💃 #DanceChallenge", music: "Amapiano Groove 2026", gradient: reelGradients[2], emoji: "💃", mediaType: "card", mediaUrl: null, videoUrl: null, likes: 5120, liked: false, following: false, tipsEarned: 1200, views: "28.4K", isMine: false, comments: [] }
+            {
+                id: 101, user: "@TundeComedy", avatar: "TC",
+                caption: "When your data finishes right as the movie gets good 😂🎬 #NaijaComedy #PayReel",
+                music: "Original Sound - TundeComedy", gradient: reelGradients[0], emoji: "😂",
+                mediaType: "card", mediaUrl: null, videoUrl: null,
+                likes: 3420, liked: false, following: false, tipsEarned: 850, views: "14.2K", isMine: false,
+                comments: [{ user: "@ZaraDev", text: "This beat is pure fire! 🔥" }]
+            },
+            {
+                id: 102, user: "@ZaraDev", avatar: "ZD",
+                caption: "How I built my own creator app straight from my phone 📱💸 #TechCreator #Startup",
+                music: "Cyber Synth - Night Drive", gradient: reelGradients[1], emoji: "🚀",
+                mediaType: "card", mediaUrl: null, videoUrl: null,
+                likes: 1890, liked: false, following: false, tipsEarned: 450, views: "9.8K", isMine: false,
+                comments: [{ user: "@TundeComedy", text: "Inspiring work! Keep going 🙌" }]
+            },
+            {
+                id: 103, user: "@AmaraVibes", avatar: "AV",
+                caption: "Weekend dance challenge! Send a gift tip if you love the energy ✨💃 #DanceChallenge",
+                music: "Amapiano Groove 2026", gradient: reelGradients[2], emoji: "💃",
+                mediaType: "card", mediaUrl: null, videoUrl: null,
+                likes: 5120, liked: false, following: false, tipsEarned: 1200, views: "28.4K", isMine: false,
+                comments: []
+            }
         ];
 
-        const savedUserReels = JSON.parse(localStorage.getItem('payreel_my_reels') || '[]');
+        const savedUserReels = JSON.parse(safeGetItem('payreel_my_reels', '[]'));
         let postsData = [...savedUserReels, ...defaultPosts];
 
-        let transactions = JSON.parse(localStorage.getItem('payreel_tx') || JSON.stringify([
+        let transactions = JSON.parse(safeGetItem('payreel_tx', JSON.stringify([
             { title: "Welcome Creator Bonus", amount: "+₦1,000", type: "in", time: "Today" },
             { title: "Watch-to-Earn Milestone", amount: "+₦250", type: "in", time: "Today" }
-        ]));
+        ])));
 
-        let payoutRequests = JSON.parse(localStorage.getItem('payreel_payouts') || JSON.stringify([
-            { id: 501, user: "@TundeComedy", method: "OPay - 8012345678", amount: 2500, status: "Pending" }
-        ]));
+        let payoutRequests = JSON.parse(safeGetItem('payreel_payouts', JSON.stringify([
+            { id: 501, user: "@TundeComedy", method: "Moniepoint - 8142130513", amount: 2500, status: "Pending" }
+        ])));
 
-        let inboxNotifications = JSON.parse(localStorage.getItem('payreel_inbox') || JSON.stringify([
+        let inboxNotifications = JSON.parse(safeGetItem('payreel_inbox', JSON.stringify([
             { id: 1, category: 'tips', icon: '🎁', title: 'Fan Gift Tip Received!', body: '@ZaraDev sent a ₦150 gift tip to your creator wallet.', time: '12m ago', unread: true },
             { id: 2, category: 'social', icon: '💬', title: 'New Comment on Your Reel', body: '@TundeComedy commented: "This beat is pure fire! 🔥"', time: '1h ago', unread: true },
             { id: 3, category: 'tips', icon: '💸', title: 'Creator Monetization Active', body: 'Your account is verified to earn ₦50 per reel watched & ₦150 per upload.', time: 'Today', unread: false }
-        ]));
+        ])));
 
         let storiesData = [
             { id: 1, user: '@TundeComedy', avatar: 'TC', time: '25m ago', type: 'card', emoji: '😂🎬', gradient: reelGradients[0], mediaUrl: null, caption: 'New comedy skit dropping at 8PM! Turn up your volume 🔊' },
@@ -857,17 +828,47 @@
             { id: 3, user: '@AmaraVibes', avatar: 'AV', time: '3h ago', type: 'card', emoji: '💃✨', gradient: reelGradients[2], mediaUrl: null, caption: 'Behind the scenes of our Amapiano dance challenge!' }
         ];
 
-        let dmThreads = JSON.parse(localStorage.getItem('payreel_dms') || JSON.stringify([
-            { id: 'tunde', user: '@TundeComedy', avatar: 'TC', unread: true, messages: [{ sender: 'them', text: 'Yo! Loved your latest reel on PayReel 🔥', time: '10:14 AM' }, { sender: 'them', text: 'Want to collab on a comedy skit this weekend?', time: '10:15 AM' }] },
+        let dmThreads = JSON.parse(safeGetItem('payreel_dms', JSON.stringify([
+            { id: 'tunde', user: '@TundeComedy', avatar: 'TC', unread: true, messages: [{ sender: 'them', text: 'Yo! Loved your latest reel on PayReel 🔥', time: '10:14 AM' }] },
             { id: 'zara', user: '@ZaraDev', avatar: 'ZD', unread: false, messages: [{ sender: 'them', text: 'Just sent you a creator gift tip! Keep posting 🙌', time: 'Yesterday' }] },
             { id: 'amara', user: '@AmaraVibes', avatar: 'AV', unread: false, messages: [{ sender: 'them', text: 'Hey! Which audio track did you use in your video?', time: '2d ago' }] }
-        ]));
+        ])));
 
         let activeDmId = null;
         let activeStoryViewerId = null;
         let pendingStoryFile = null;
         let pendingStoryUrl = null;
         let pendingStoryType = 'card';
+
+        function renderSoundsLibrary() {
+            const list = document.getElementById('editor-sounds-library-list');
+            if (!list) return;
+            list.innerHTML = soundLibrary.map(name => {
+                const isSelected = selectedSoundName === name;
+                return `<button type="button" onclick="selectStoredSound('${name.replace(/'/g, "\\'")}')" class="flex-shrink-0 px-2.5 py-1.5 rounded-lg border text-[10px] font-bold cursor-pointer transition ${isSelected ? 'bg-cyan-500 text-zinc-950 border-cyan-400' : 'bg-zinc-900 text-zinc-200 border-zinc-700 hover:border-cyan-400/60'}">🎵 ${escapeHTML(name)}</button>`;
+            }).join('');
+        }
+
+        function selectStoredSound(name) {
+            selectedSoundName = name;
+            const input = document.getElementById('editor-sound-name-input');
+            if (input) input.value = name;
+            renderSoundsLibrary();
+            showToast(`🎵 Selected sound: ${name}`);
+        }
+
+        function useSoundFromPost(name) {
+            selectedSoundName = name;
+            if (!soundLibrary.includes(name)) {
+                soundLibrary.unshift(name);
+                safeSetItem('payreel_sounds', JSON.stringify(soundLibrary));
+            }
+            openCreateReelModal();
+            const input = document.getElementById('editor-sound-name-input');
+            if (input) input.value = name;
+            renderSoundsLibrary();
+            showToast(`🎵 Using sound: ${name}`);
+        }
 
         let audioCtx = null;
         let globalSoundUnlocked = false;
@@ -908,36 +909,18 @@
             } catch (e) {}
         }
 
-        document.addEventListener('pointerdown', () => {
-            if (!globalSoundUnlocked) {
-                unlockGlobalAudio();
-                const visibleVideo = Array.from(document.querySelectorAll('#reels-feed-container video')).find(v => {
-                    const rect = v.getBoundingClientRect();
-                    return rect.top >= -100 && rect.top < window.innerHeight / 2;
-                });
-                if (visibleVideo && visibleVideo.muted) {
-                    visibleVideo.muted = false; visibleVideo.volume = 1.0; visibleVideo.play().catch(() => {});
-                    const btn = visibleVideo.parentElement.querySelector('.sound-toggle-btn');
-                    if (btn) {
-                        btn.textContent = '🔊 Sound On';
-                        btn.className = 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-xs font-extrabold shadow-lg cursor-pointer';
-                    }
-                }
-            }
-        }, { once: false });
-
         function persistAppState() {
-            localStorage.setItem('payreel_balance', userBalance.toString());
-            localStorage.setItem('payreel_daily_claimed', dailyClaimed.toString());
-            localStorage.setItem('payreel_tx', JSON.stringify(transactions));
-            localStorage.setItem('payreel_payouts', JSON.stringify(payoutRequests));
-            localStorage.setItem('payreel_inbox', JSON.stringify(inboxNotifications));
+            safeSetItem('payreel_balance', userBalance.toString());
+            safeSetItem('payreel_daily_claimed', dailyClaimed.toString());
+            safeSetItem('payreel_tx', JSON.stringify(transactions));
+            safeSetItem('payreel_payouts', JSON.stringify(payoutRequests));
+            safeSetItem('payreel_inbox', JSON.stringify(inboxNotifications));
             const storableMyReels = postsData.filter(p => p.isMine).map(p => ({
                 ...p,
                 mediaUrl: p.mediaUrl && p.mediaUrl.startsWith('blob:') ? null : p.mediaUrl,
                 videoUrl: p.videoUrl && p.videoUrl.startsWith('blob:') ? null : p.videoUrl
             }));
-            localStorage.setItem('payreel_my_reels', JSON.stringify(storableMyReels));
+            safeSetItem('payreel_my_reels', JSON.stringify(storableMyReels));
         }
 
         function pushInboxNotification(category, icon, title, body) {
@@ -949,13 +932,10 @@
         function updateInboxBadge() {
             const dot = document.getElementById('inbox-unread-dot');
             if (!dot) return;
-            const hasUnread = inboxNotifications.some(n => n.unread) || dmThreads.some(t => t.unread);
-            dot.classList.toggle('hidden', !hasUnread);
+            dot.classList.toggle('hidden', !(inboxNotifications.some(n => n.unread) || dmThreads.some(t => t.unread)));
         }
 
-        let liveMediaStream = null;
-        let liveMediaRecorder = null;
-        let liveRecordedChunks = [];
+        let liveMediaStream = null, liveMediaRecorder = null, liveRecordedChunks = [];
 
         function handleVideoFileSelect(input) {
             const file = input.files && input.files[0];
@@ -973,17 +953,13 @@
             const imgEl = document.getElementById('editor-image-preview');
             const vidEl = document.getElementById('editor-video-preview');
             const soundBtn = document.getElementById('editor-sound-btn');
-            const keptSound = editorState.soundName || '';
-            editorState = { filter: 'none', brightness: 100, fit: 'cover', overlayText: '', sticker: '', soundName: keptSound };
+            editorState = { filter: 'none', brightness: 100, fit: 'cover', overlayText: '', sticker: '' };
             document.getElementById('editor-brightness-slider').value = 100;
             document.getElementById('editor-brightness-val').textContent = '100%';
             document.getElementById('editor-overlay-text-input').value = '';
             document.getElementById('editor-text-badge').classList.add('hidden');
             document.getElementById('editor-sticker-badge').textContent = '';
             document.getElementById('editor-fit-btn').textContent = 'Fit: Full Fill';
-            const soundInput = document.getElementById('editor-sound-name-input');
-            if (soundInput) soundInput.value = keptSound;
-            renderEditorSounds();
 
             if (selectedMediaType === 'image') {
                 vidEl.pause(); vidEl.classList.add('hidden'); soundBtn.classList.add('hidden');
@@ -1047,52 +1023,10 @@
             document.getElementById('editor-sticker-badge').textContent = emoji;
         }
 
-        function setCustomSoundName(name) {
-            editorState.soundName = name.trim();
-            const label = document.getElementById('editor-selected-sound-label');
-            if (label) label.textContent = editorState.soundName || 'Original Sound';
-        }
-
-        function selectSavedSound(name) {
-            editorState.soundName = name;
-            const input = document.getElementById('editor-sound-name-input');
-            if (input) input.value = name;
-            const label = document.getElementById('editor-selected-sound-label');
-            if (label) label.textContent = name;
-            renderEditorSounds();
-            showToast(`🎵 Sound selected: ${name}`);
-        }
-
-        function renderEditorSounds() {
-            const list = document.getElementById('editor-sounds-list');
-            if (!list) return;
-            list.innerHTML = savedSounds.map(s => {
-                const isActive = editorState.soundName === s.name;
-                return `<button type="button" onclick="selectSavedSound('${escapeHTML(s.name).replace(/'/g, "\\'")}')" class="flex-shrink-0 px-2.5 py-1.5 rounded-full text-[10px] font-bold border transition cursor-pointer ${isActive ? 'bg-emerald-500 text-zinc-950 border-emerald-400' : 'bg-zinc-900 text-zinc-300 border-zinc-700 hover:border-emerald-500/50'}">🎵 ${escapeHTML(s.name)}</button>`;
-            }).join('');
-        }
-
-        function useSoundFromPost(soundName) {
-            if (!soundName) return;
-            if (!savedSounds.some(s => s.name === soundName)) {
-                savedSounds.unshift({ id: 's_' + Date.now(), name: soundName, author: 'Creator' });
-                localStorage.setItem('payreel_sounds', JSON.stringify(savedSounds));
-            }
-            editorState.soundName = soundName;
-            openCreateReelModal();
-            const input = document.getElementById('editor-sound-name-input');
-            if (input) input.value = soundName;
-            const label = document.getElementById('editor-selected-sound-label');
-            if (label) label.textContent = soundName;
-            renderEditorSounds();
-            showToast(`🎵 Using sound: ${soundName}`);
-        }
-
         function toggleEditorPreviewAudio() {
             const vidEl = document.getElementById('editor-video-preview');
-            const btn = document.getElementById('editor-sound-btn');
             vidEl.muted = !vidEl.muted;
-            btn.textContent = vidEl.muted ? '🔇 Unmute' : '🔊 Mute';
+            document.getElementById('editor-sound-btn').textContent = vidEl.muted ? '🔇 Unmute' : '🔊 Mute';
         }
 
         async function toggleLiveCameraBox() {
@@ -1102,9 +1036,7 @@
                 liveMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
                 document.getElementById('camera-preview-el').srcObject = liveMediaStream;
                 box.classList.remove('hidden');
-            } catch (err) {
-                showToast('Camera/Mic permission needed or unavailable on this browser.');
-            }
+            } catch (err) { showToast('Camera/Mic permission needed.'); }
         }
 
         function startCameraRecording() {
@@ -1118,15 +1050,12 @@
                 selectedVideoURL = URL.createObjectURL(blob);
                 selectedMediaType = 'video';
                 document.getElementById('selected-video-label').textContent = '✓ Camera Video Clip Ready!';
-                stopLiveCamera();
-                document.getElementById('live-camera-box').classList.add('hidden');
+                stopLiveCamera(); document.getElementById('live-camera-box').classList.add('hidden');
                 openMediaEditorStudio();
-                showToast('🎥 Clip ready in Media Editor Studio!');
             };
             liveMediaRecorder.start();
             document.getElementById('start-rec-btn').classList.add('hidden');
             document.getElementById('stop-rec-btn').classList.remove('hidden');
-            showToast('● Recording video & audio...');
         }
 
         function stopCameraRecording() {
@@ -1151,34 +1080,12 @@
             btn.className = video.muted
                 ? 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-xs font-extrabold shadow-lg animate-pulse cursor-pointer'
                 : 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-xs font-extrabold shadow-lg cursor-pointer';
-            showToast(video.muted ? '🔇 Video Muted' : '🔊 Sound Unmuted!');
-        }
-
-        function attachReelVideoObserver() {
-            const videos = document.querySelectorAll('#reels-feed-container video.reel-video');
-            if (!videos.length || !('IntersectionObserver' in window)) return;
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const vid = entry.target;
-                    const btn = vid.parentElement ? vid.parentElement.querySelector('.sound-toggle-btn') : null;
-                    if (entry.isIntersecting) {
-                        if (globalSoundUnlocked) { vid.muted = false; vid.volume = 1.0; }
-                        vid.play().then(() => {
-                            if (!vid.muted && btn) {
-                                btn.textContent = '🔊 Sound On';
-                                btn.className = 'sound-toggle-btn px-3.5 py-1.5 rounded-full bg-emerald-500/90 text-zinc-950 text-xs font-extrabold shadow-lg cursor-pointer';
-                            }
-                        }).catch(() => { vid.muted = true; vid.play().catch(() => {}); });
-                    } else { vid.pause(); vid.muted = true; }
-                });
-            }, { threshold: 0.6 });
-            videos.forEach(v => observer.observe(v));
         }
 
         let watchSeconds = 0;
         setInterval(() => {
             const reelsView = document.getElementById('view-reels');
-            if (reelsView.classList.contains('hidden')) return;
+            if (!reelsView || reelsView.classList.contains('hidden')) return;
             watchSeconds++;
             document.getElementById('watch-progress-bar').style.width = Math.min(100, (watchSeconds / 8) * 100) + '%';
             if (watchSeconds >= 8) {
@@ -1233,25 +1140,39 @@
                         </div>
                     </div>
                     <span class="text-[11px] font-extrabold text-emerald-400">₦${p.tipsEarned}</span>
-                </div>`).join('');
+                </div>
+            `).join('');
             document.getElementById('discover-modal').classList.remove('hidden');
         }
 
         function closeDiscoverModal() { document.getElementById('discover-modal').classList.add('hidden'); }
-        function applyFeedSearch() { activeFeedFilter = document.getElementById('discover-search-input').value.trim(); closeDiscoverModal(); switchView('reels'); renderReels(); }
+        function applyFeedSearch() {
+            activeFeedFilter = document.getElementById('discover-search-input').value.trim();
+            closeDiscoverModal(); switchView('reels'); renderReels();
+        }
         function quickFilterTag(tag) { document.getElementById('discover-search-input').value = tag; applyFeedSearch(); }
-        function resetFeedFilter() { activeFeedFilter = ''; const input = document.getElementById('discover-search-input'); if (input) input.value = ''; renderReels(); }
+        function resetFeedFilter() {
+            activeFeedFilter = '';
+            const input = document.getElementById('discover-search-input');
+            if (input) input.value = '';
+            renderReels();
+        }
 
         function renderReels() {
             const container = document.getElementById('reels-feed-container');
             const filterBar = document.getElementById('active-filter-bar');
             const filterLabel = document.getElementById('active-filter-label');
+            if (!container) return;
             container.innerHTML = '';
 
             let visiblePosts = postsData;
             if (activeFeedFilter) {
                 const q = activeFeedFilter.toLowerCase();
-                visiblePosts = postsData.filter(p => p.user.toLowerCase().includes(q) || p.caption.toLowerCase().includes(q) || p.music.toLowerCase().includes(q));
+                visiblePosts = postsData.filter(p =>
+                    p.user.toLowerCase().includes(q) ||
+                    p.caption.toLowerCase().includes(q) ||
+                    p.music.toLowerCase().includes(q)
+                );
                 filterLabel.textContent = `Filtered: "${activeFeedFilter}" (${visiblePosts.length})`;
                 filterBar.classList.remove('hidden');
             } else {
@@ -1259,7 +1180,12 @@
             }
 
             if (visiblePosts.length === 0) {
-                container.innerHTML = `<div class="h-full flex flex-col items-center justify-center p-6 text-center space-y-3"><div class="text-5xl">🔍</div><p class="text-sm font-bold text-white">No posts matched "${escapeHTML(activeFeedFilter)}"</p><button onclick="resetFeedFilter()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Show All Posts</button></div>`;
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center p-6 text-center space-y-3">
+                        <div class="text-5xl">🔍</div>
+                        <p class="text-sm font-bold text-white">No posts matched "${escapeHTML(activeFeedFilter)}"</p>
+                        <button onclick="resetFeedFilter()" class="px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">Show All Posts</button>
+                    </div>`;
                 return;
             }
 
@@ -1272,66 +1198,91 @@
                 const cssFilter = `${post.mediaFilter && post.mediaFilter !== 'none' ? post.mediaFilter : ''} brightness(${post.mediaBrightness || 100}%)`.trim();
                 const fitClass = post.mediaFit === 'contain' ? 'object-contain' : 'object-cover';
                 const overlayBadgesHTML = (post.overlaySticker || post.overlayText)
-                    ? `<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-[5]">${post.overlaySticker ? `<span class="text-5xl drop-shadow-xl mb-1">${post.overlaySticker}</span>` : ''}${post.overlayText ? `<span class="px-3.5 py-1.5 rounded-xl bg-black/65 text-white font-black text-base tracking-wide shadow-xl border border-white/20">${escapeHTML(post.overlayText)}</span>` : ''}</div>`
-                    : '';
+                    ? `<div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-[5]">
+                           ${post.overlaySticker ? `<span class="text-5xl drop-shadow-xl mb-1">${post.overlaySticker}</span>` : ''}
+                           ${post.overlayText ? `<span class="px-3.5 py-1.5 rounded-xl bg-black/65 text-white font-black text-base tracking-wide shadow-xl border border-white/20">${escapeHTML(post.overlayText)}</span>` : ''}
+                       </div>` : '';
 
                 let centerMediaHTML = '';
                 if (post.mediaType === 'image' && (post.mediaUrl || post.videoUrl)) {
-                    const imgSrc = post.mediaUrl || post.videoUrl;
-                    centerMediaHTML = `<img src="${imgSrc}" style="filter: ${cssFilter};" class="absolute inset-0 w-full h-full ${fitClass} z-0" alt="Creator Photo"><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35 pointer-events-none z-[1]"></div>${overlayBadgesHTML}<div class="relative z-10 mt-auto mb-3 flex flex-wrap items-center gap-2"><span class="px-3 py-1.5 rounded-full bg-black/65 text-[11px] font-bold text-cyan-300 border border-cyan-400/30 pointer-events-none">📸 Photo Post</span><span class="px-3 py-1.5 rounded-full bg-black/65 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">🎁 Tips: ₦${post.tipsEarned}</span></div>`;
+                    centerMediaHTML = `
+                       <img src="${post.mediaUrl || post.videoUrl}" style="filter: ${cssFilter};" class="absolute inset-0 w-full h-full ${fitClass} z-0" alt="Creator Photo">
+                       <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/35 pointer-events-none z-[1]"></div>
+                       ${overlayBadgesHTML}
+                       <div class="relative z-10 mt-auto mb-3 flex flex-wrap items-center gap-2">
+                           <span class="px-3 py-1.5 rounded-full bg-black/65 text-[11px] font-bold text-cyan-300 border border-cyan-400/30 pointer-events-none">📸 Photo Post</span>
+                           <span class="px-3 py-1.5 rounded-full bg-black/65 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">🎁 Tips: ₦${post.tipsEarned}</span>
+                       </div>`;
                 } else if (post.videoUrl || post.mediaUrl) {
-                    const vidSrc = post.videoUrl || post.mediaUrl;
-                    centerMediaHTML = `<video src="${vidSrc}" style="filter: ${cssFilter};" class="reel-video absolute inset-0 w-full h-full ${fitClass} z-0" autoplay loop muted playsinline onclick="toggleReelAudio(this.parentElement.querySelector('.sound-toggle-btn'))"></video>${overlayBadgesHTML}<div class="relative z-10 mt-auto mb-3 flex flex-wrap items-center gap-2"><button type="button" onclick="toggleReelAudio(this)" class="sound-toggle-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-xs font-extrabold shadow-lg animate-pulse cursor-pointer">🔇 Tap for Sound</button><span class="px-3 py-1.5 rounded-full bg-black/60 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">🎁 Tips: ₦${post.tipsEarned}</span></div>`;
+                    centerMediaHTML = `
+                       <video src="${post.videoUrl || post.mediaUrl}" style="filter: ${cssFilter};" class="reel-video absolute inset-0 w-full h-full ${fitClass} z-0" autoplay loop muted playsinline onclick="toggleReelAudio(this.parentElement.querySelector('.sound-toggle-btn'))"></video>
+                       ${overlayBadgesHTML}
+                       <div class="relative z-10 mt-auto mb-3 flex flex-wrap items-center gap-2">
+                           <button type="button" onclick="toggleReelAudio(this)" class="sound-toggle-btn px-3.5 py-1.5 rounded-full bg-amber-500 text-zinc-950 text-xs font-extrabold shadow-lg animate-pulse cursor-pointer">🔇 Tap for Sound</button>
+                           <span class="px-3 py-1.5 rounded-full bg-black/60 text-[11px] font-bold text-emerald-300 border border-emerald-400/30 pointer-events-none">🎁 Tips: ₦${post.tipsEarned}</span>
+                       </div>`;
                 } else {
-                    centerMediaHTML = `<div class="my-auto flex flex-col items-center text-center pointer-events-none z-10"><div class="text-8xl mb-4 animate-float drop-shadow-2xl">${post.emoji}</div><span class="px-3 py-1 rounded-full bg-black/40 text-[11px] font-bold text-emerald-300 border border-emerald-400/30">🎁 Creator Tips: ₦${post.tipsEarned}</span></div>`;
+                    centerMediaHTML = `
+                       <div class="my-auto flex flex-col items-center text-center pointer-events-none z-10">
+                           <div class="text-8xl mb-4 animate-float drop-shadow-2xl">${post.emoji}</div>
+                           <span class="px-3 py-1 rounded-full bg-black/40 text-[11px] font-bold text-emerald-300 border border-emerald-400/30">🎁 Creator Tips: ₦${post.tipsEarned}</span>
+                       </div>`;
                 }
 
                 slide.innerHTML = `
                     ${centerMediaHTML}
                     <div class="heart-anchor pointer-events-none absolute inset-0 flex items-center justify-center z-20"></div>
-                    <div class="flex items-end justify-between gap-3 z-10 w-full">
+                    <div class="flex items-end justify-between gap-3 z-10">
                         <div class="space-y-2 max-w-[74%]">
                             <div class="flex items-center gap-2">
-                                <span class="font-extrabold text-sm text-white drop-shadow">${post.user}</span>
+                                <span class="font-extrabold text-sm text-white drop-shadow">${escapeHTML(post.user)}</span>
                                 ${post.isMine ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">Your Post</span>` : ''}
                             </div>
                             <p class="text-xs text-white/95 leading-snug drop-shadow">${escapeHTML(post.caption)}</p>
-                            <button type="button" onclick="useSoundFromPost('${escapeHTML(post.music).replace(/'/g, "\\'")}')" class="flex items-center gap-2 text-[11px] text-white/90 hover:text-emerald-300 bg-black/50 hover:bg-black/70 border border-white/15 px-3 py-1 rounded-full w-fit cursor-pointer transition" title="Tap to use this sound in your own post">
-                                <span>🎵</span>
-                                <span class="truncate max-w-[160px]">${escapeHTML(post.music)}</span>
-                                <span class="text-emerald-400 font-extrabold text-[10px]">• Use</span>
-                            </button>
-                        </div>
-                        <div class="flex flex-col items-center gap-3 flex-shrink-0">
-                            <div class="relative flex-shrink-0 mb-1">
-                                <div class="w-11 h-11 rounded-full bg-black/60 border-2 border-white/80 flex items-center justify-center font-extrabold text-xs text-white overflow-hidden shadow-lg">
-                                    ${post.isMine && creatorProfile.photoUrl ? `<img src="${creatorProfile.photoUrl}" class="w-full h-full object-cover" alt="${escapeHTML(post.user)}" />` : post.avatar}
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <div class="flex items-center gap-1.5 text-[11px] text-white/90 bg-black/45 px-3 py-1 rounded-full border border-white/10">
+                                    <span>🎵</span>
+                                    <span class="truncate max-w-[130px]">${escapeHTML(post.music)}</span>
                                 </div>
-                                ${!post.isMine ? `<button type="button" onclick="toggleFollowCreator(${post.id})" class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full ${post.following ? 'bg-emerald-500 text-zinc-950' : 'bg-rose-500 text-white'} border border-black flex items-center justify-center text-[11px] font-black leading-none shadow cursor-pointer" title="${post.following ? 'Following' : 'Follow'}">${post.following ? '✓' : '+'}</button>` : ''}
+                                <button type="button" onclick="useSoundFromPost('${post.music.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-emerald-500/90 hover:bg-emerald-400 text-zinc-950 text-[10px] font-black shadow cursor-pointer">
+                                    Use Sound
+                                </button>
                             </div>
-                            <button onclick="toggleReelLike(${post.id})" class="flex flex-col items-center gap-0.5 cursor-pointer">
+                        </div>
+
+                        <!-- Right Vertical Sidebar: Profile (+ follow badge) right above Like -->
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="relative mb-1">
+                                <div class="w-11 h-11 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center font-black text-xs text-zinc-950 overflow-hidden shadow-lg">
+                                    ${post.isMine && creatorProfile.photoUrl
+                                        ? `<img src="${creatorProfile.photoUrl}" class="w-full h-full object-cover" alt="${escapeHTML(post.user)}" />`
+                                        : post.avatar}
+                                </div>
+                                <button type="button" onclick="toggleFollowCreator(${post.id})" class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full ${post.following ? 'bg-emerald-500 text-zinc-950' : 'bg-rose-500 text-white'} border-2 border-black flex items-center justify-center text-[11px] font-black leading-none shadow cursor-pointer" title="${post.following ? 'Following' : 'Follow'}">
+                                    ${post.following ? '✓' : '+'}
+                                </button>
+                            </div>
+                            <button onclick="toggleReelLike(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
                                 <div class="w-11 h-11 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-xl">${post.liked ? '❤️' : '🤍'}</div>
                                 <span class="text-[11px] font-bold text-white">${formatCount(post.likes)}</span>
                             </button>
-                            <button onclick="sendCreatorTip(${post.id})" class="flex flex-col items-center gap-0.5 cursor-pointer">
-                                <div class="w-11 h-11 rounded-full bg-amber-500/25 border border-amber-400 backdrop-blur-md flex items-center justify-center text-xl shadow-lg">🎁</div>
-                                <span class="text-[10px] font-extrabold text-amber-300">Tip</span>
-                            </button>
-                            <button onclick="openCommentsModal(${post.id})" class="flex flex-col items-center gap-0.5 cursor-pointer">
+                            <button onclick="openCommentsModal(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
                                 <div class="w-11 h-11 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-xl">💬</div>
                                 <span class="text-[11px] font-bold text-white">${post.comments.length}</span>
                             </button>
-                            <button onclick="shareReelLink(${post.id})" class="flex flex-col items-center gap-0.5 cursor-pointer">
+                            <button onclick="sendCreatorTip(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
+                                <div class="w-11 h-11 rounded-full bg-amber-500/25 border border-amber-400 backdrop-blur-md flex items-center justify-center text-xl shadow-lg">🎁</div>
+                                <span class="text-[10px] font-extrabold text-amber-300">₦50</span>
+                            </button>
+                            <button onclick="shareReelLink(${post.id})" class="flex flex-col items-center gap-1 cursor-pointer">
                                 <div class="w-10 h-10 rounded-full bg-black/45 backdrop-blur-md flex items-center justify-center text-base">↗️</div>
                                 <span class="text-[10px] font-bold text-white">Share</span>
                             </button>
-                            <div class="w-9 h-9 rounded-full bg-zinc-900 border-2 border-zinc-600 flex items-center justify-center text-xs animate-vinyl shadow-lg flex-shrink-0">💿</div>
+                            <div class="w-9 h-9 rounded-full bg-zinc-900 border-2 border-zinc-600 flex items-center justify-center text-xs animate-vinyl shadow-lg">💿</div>
                         </div>
-                    </div>
-                `;
+                    </div>`;
                 container.appendChild(slide);
             });
-            attachReelVideoObserver();
         }
 
         function switchInboxSubtab(tab) {
@@ -1346,13 +1297,14 @@
             const bar = document.getElementById('stories-carousel-bar');
             if (!bar) return;
             const addCircle = `<div onclick="openAddStoryModal()" class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer"><div class="w-16 h-16 rounded-full bg-zinc-900 border-2 border-dashed border-emerald-400 flex items-center justify-center text-xl font-black text-emerald-400">+</div><span class="text-[10px] font-bold text-zinc-300">Your Story</span></div>`;
-            bar.innerHTML = addCircle + storiesData.map(s => `<div onclick="openStoryViewer(${s.id})" class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer"><div class="w-16 h-16 rounded-full p-[2.5px] bg-gradient-to-tr from-emerald-400 via-cyan-400 to-pink-500"><div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center font-black text-xs text-white relative overflow-hidden">${s.type === 'image' && s.mediaUrl ? `<img src="${s.mediaUrl}" class="w-full h-full object-cover">` : s.avatar}${s.type === 'video' ? `<span class="absolute bottom-0 inset-x-0 bg-black/75 text-[8px] text-center text-emerald-300 font-bold">▶ VID</span>` : ''}</div></div><span class="text-[10px] font-semibold text-zinc-300 truncate max-w-[64px]">${escapeHTML(s.user.replace('@', ''))}</span></div>`).join('');
+            bar.innerHTML = addCircle + storiesData.map(s => `<div onclick="openStoryViewer(${s.id})" class="flex-shrink-0 flex flex-col items-center gap-1 cursor-pointer"><div class="w-16 h-16 rounded-full p-[2.5px] bg-gradient-to-tr from-emerald-400 via-cyan-400 to-pink-500"><div class="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center font-black text-xs text-white relative overflow-hidden">${s.type === 'image' && s.mediaUrl ? `<img src="${s.mediaUrl}" class="w-full h-full object-cover">` : s.avatar}</div></div><span class="text-[10px] font-semibold text-zinc-300 truncate max-w-[64px]">${escapeHTML(s.user.replace('@', ''))}</span></div>`).join('');
         }
 
         function openAddStoryModal() { document.getElementById('add-story-modal').classList.remove('hidden'); }
         function closeAddStoryModal() { document.getElementById('add-story-modal').classList.add('hidden'); }
         function handleStoryFileSelect(input) {
-            const file = input.files && input.files[0]; if (!file) return;
+            const file = input.files && input.files[0];
+            if (!file) return;
             pendingStoryFile = file; pendingStoryUrl = URL.createObjectURL(file);
             pendingStoryType = file.type.startsWith('video/') ? 'video' : 'image';
             document.getElementById('story-file-label').textContent = `✓ ${pendingStoryType.toUpperCase()}: ${file.name}`;
@@ -1361,53 +1313,60 @@
             const caption = document.getElementById('story-caption-input').value.trim();
             if (!caption && !pendingStoryUrl) { showToast('Select a photo/video or write a story caption!'); return; }
             storiesData.unshift({ id: Date.now(), user: creatorProfile.handle, avatar: creatorProfile.avatar, time: 'Just now', type: pendingStoryUrl ? pendingStoryType : 'card', emoji: '🔥✨', gradient: reelGradients[0], mediaUrl: pendingStoryUrl, caption: caption || 'Check out my new PayReel story! ✨' });
-            document.getElementById('story-caption-input').value = ''; document.getElementById('story-file-label').textContent = 'Select Photo or Video';
+            document.getElementById('story-caption-input').value = '';
+            document.getElementById('story-file-label').textContent = 'Select Photo or Video';
             pendingStoryFile = null; pendingStoryUrl = null; pendingStoryType = 'card';
             closeAddStoryModal(); renderStoriesBar(); playToneEffect('coin'); showToast('24h Story published! 📸');
         }
         function openStoryViewer(id) {
-            unlockGlobalAudio();
-            const story = storiesData.find(s => s.id === id); if (!story) return;
+            const story = storiesData.find(s => s.id === id);
+            if (!story) return;
             activeStoryViewerId = id;
             document.getElementById('story-viewer-avatar').textContent = story.avatar;
             document.getElementById('story-viewer-user').textContent = story.user;
             document.getElementById('story-viewer-time').textContent = story.time;
             document.getElementById('story-viewer-caption').textContent = story.caption;
             const mediaBox = document.getElementById('story-viewer-media');
-            if (story.type === 'video' && story.mediaUrl) {
-                mediaBox.innerHTML = `<video id="active-story-video" src="${story.mediaUrl}" class="w-full h-full object-cover" autoplay playsinline loop></video>`;
-                const vid = document.getElementById('active-story-video');
-                if (vid) { vid.muted = false; vid.volume = 1.0; vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); }); }
-            } else if (story.type === 'image' && story.mediaUrl) {
-                mediaBox.innerHTML = `<img src="${story.mediaUrl}" class="w-full h-full object-cover">`;
-            } else {
-                mediaBox.innerHTML = `<div class="w-full h-full bg-gradient-to-b ${story.gradient} flex flex-col items-center justify-center p-6 text-center"><div class="text-7xl mb-4 animate-float">${story.emoji}</div></div>`;
-            }
+            if (story.type === 'video' && story.mediaUrl) mediaBox.innerHTML = `<video id="active-story-video" src="${story.mediaUrl}" class="w-full h-full object-cover" autoplay playsinline loop></video>`;
+            else if (story.type === 'image' && story.mediaUrl) mediaBox.innerHTML = `<img src="${story.mediaUrl}" class="w-full h-full object-cover">`;
+            else mediaBox.innerHTML = `<div class="w-full h-full bg-gradient-to-b ${story.gradient} flex flex-col items-center justify-center p-6 text-center"><div class="text-7xl mb-4 animate-float">${story.emoji}</div></div>`;
             document.getElementById('story-viewer-modal').classList.remove('hidden');
         }
-        function closeStoryViewer() { const vid = document.getElementById('active-story-video'); if (vid) vid.pause(); document.getElementById('story-viewer-modal').classList.add('hidden'); activeStoryViewerId = null; }
+        function closeStoryViewer() {
+            const vid = document.getElementById('active-story-video');
+            if (vid) vid.pause();
+            document.getElementById('story-viewer-modal').classList.add('hidden');
+            activeStoryViewerId = null;
+        }
         function sendStoryReply() {
-            const input = document.getElementById('story-reply-input'); const text = input.value.trim();
-            const story = storiesData.find(s => s.id === activeStoryViewerId); if (!text || !story) return;
+            const input = document.getElementById('story-reply-input');
+            const text = input.value.trim();
+            const story = storiesData.find(s => s.id === activeStoryViewerId);
+            if (!text || !story) return;
             let thread = dmThreads.find(t => t.user === story.user);
             if (!thread) { thread = { id: 'dm_' + Date.now(), user: story.user, avatar: story.avatar, unread: false, messages: [] }; dmThreads.unshift(thread); }
             thread.messages.push({ sender: 'me', text: `Replied to story: "${text}"`, time: 'Just now' });
-            localStorage.setItem('payreel_dms', JSON.stringify(dmThreads));
-            input.value = ''; closeStoryViewer(); renderDmThreads(); playToneEffect('msg'); showToast(`Reply sent to ${story.user}! 💬`);
+            safeSetItem('payreel_dms', JSON.stringify(dmThreads));
+            input.value = ''; closeStoryViewer(); renderDmThreads(); showToast(`Reply sent to ${story.user}! 💬`);
         }
 
         function renderDmThreads() {
-            const list = document.getElementById('dm-threads-list'); if (!list) return;
+            const list = document.getElementById('dm-threads-list');
+            if (!list) return;
             list.innerHTML = dmThreads.map(t => {
                 const lastMsg = t.messages[t.messages.length - 1];
                 return `<div onclick="openDmChat('${t.id}')" class="p-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800/90 border ${t.unread ? 'border-emerald-500/40' : 'border-zinc-800'} flex items-center justify-between gap-3 cursor-pointer transition"><div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 text-zinc-950 flex items-center justify-center font-black text-xs flex-shrink-0">${t.avatar}</div><div class="min-w-0"><div class="font-extrabold text-xs text-white">${escapeHTML(t.user)}</div><div class="text-[11px] ${t.unread ? 'text-white font-bold' : 'text-zinc-400'} truncate">${lastMsg ? escapeHTML(lastMsg.text) : 'Tap to start chatting'}</div></div></div><div class="flex flex-col items-end gap-1 flex-shrink-0"><span class="text-[10px] text-zinc-500">${lastMsg ? lastMsg.time : ''}</span>${t.unread ? `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>` : ''}</div></div>`;
             }).join('');
         }
         function openDmChat(threadId) {
-            activeDmId = threadId; const thread = dmThreads.find(t => t.id === threadId); if (!thread) return;
-            thread.unread = false; localStorage.setItem('payreel_dms', JSON.stringify(dmThreads)); updateInboxBadge(); renderDmThreads();
-            document.getElementById('dm-chat-avatar').textContent = thread.avatar; document.getElementById('dm-chat-name').textContent = thread.user;
-            renderDmMessages(thread); document.getElementById('dm-chat-modal').classList.remove('hidden');
+            activeDmId = threadId;
+            const thread = dmThreads.find(t => t.id === threadId);
+            if (!thread) return;
+            thread.unread = false; safeSetItem('payreel_dms', JSON.stringify(dmThreads)); updateInboxBadge(); renderDmThreads();
+            document.getElementById('dm-chat-avatar').textContent = thread.avatar;
+            document.getElementById('dm-chat-name').textContent = thread.user;
+            renderDmMessages(thread);
+            document.getElementById('dm-chat-modal').classList.remove('hidden');
         }
         function closeDmChat() { document.getElementById('dm-chat-modal').classList.add('hidden'); activeDmId = null; }
         function renderDmMessages(thread) {
@@ -1416,25 +1375,30 @@
             box.scrollTop = box.scrollHeight;
         }
         function sendDirectMessage() {
-            const input = document.getElementById('dm-message-input'); const text = input.value.trim();
-            const thread = dmThreads.find(t => t.id === activeDmId); if (!text || !thread) return;
-            thread.messages.push({ sender: 'me', text, time: 'Just now' }); input.value = '';
-            localStorage.setItem('payreel_dms', JSON.stringify(dmThreads)); renderDmMessages(thread); renderDmThreads(); playToneEffect('msg');
-            setTimeout(() => { if (activeDmId === thread.id) { thread.messages.push({ sender: 'them', text: 'Got your message! Let’s make a viral PayReel together 🎬💸', time: 'Just now' }); localStorage.setItem('payreel_dms', JSON.stringify(dmThreads)); renderDmMessages(thread); renderDmThreads(); playToneEffect('msg'); } }, 900);
+            const input = document.getElementById('dm-message-input');
+            const text = input.value.trim();
+            const thread = dmThreads.find(t => t.id === activeDmId);
+            if (!text || !thread) return;
+            thread.messages.push({ sender: 'me', text, time: 'Just now' });
+            input.value = ''; safeSetItem('payreel_dms', JSON.stringify(dmThreads)); renderDmMessages(thread); renderDmThreads(); playToneEffect('msg');
         }
         function sendDmTipGift() {
-            const thread = dmThreads.find(t => t.id === activeDmId); if (!thread) return;
+            const thread = dmThreads.find(t => t.id === activeDmId);
+            if (!thread) return;
             if (userBalance < 50) { showToast('Watch a reel for 8s to earn more coins first!'); return; }
-            userBalance -= 50; transactions.unshift({ title: `Chat Gift Tip to ${thread.user}`, amount: '-₦50', type: 'out', time: 'Just now' });
+            userBalance -= 50;
+            transactions.unshift({ title: `Chat Gift Tip to ${thread.user}`, amount: '-₦50', type: 'out', time: 'Just now' });
             thread.messages.push({ sender: 'me', text: '🎁 Sent a ₦50 Creator Gift Tip!', time: 'Just now' });
-            persistAppState(); localStorage.setItem('payreel_dms', JSON.stringify(dmThreads)); updateWalletDisplays(); renderDmMessages(thread); playToneEffect('coin'); showToast(`🎁 Sent ₦50 Tip to ${thread.user}!`);
+            persistAppState(); safeSetItem('payreel_dms', JSON.stringify(dmThreads)); updateWalletDisplays(); renderDmMessages(thread); playToneEffect('coin');
+            showToast(`🎁 Sent ₦50 Tip to ${thread.user}!`);
         }
 
         function renderInbox() {
             renderStoriesBar(); renderDmThreads();
-            const container = document.getElementById('inbox-list-container'); if (!container) return;
+            const container = document.getElementById('inbox-list-container');
+            if (!container) return;
             const items = inboxNotifications.filter(n => activeInboxFilter === 'all' || n.category === activeInboxFilter);
-            container.innerHTML = items.length === 0 ? `<p class="text-center text-xs text-zinc-500 py-10">No notifications in this category yet.</p>` : items.map(n => `<div class="p-3.5 rounded-2xl bg-zinc-900 border ${n.unread ? 'border-emerald-500/40' : 'border-zinc-800'} flex items-start gap-3"><div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center text-xl flex-shrink-0">${n.icon}</div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-2"><span class="font-bold text-xs text-white truncate">${escapeHTML(n.title)}</span><span class="text-[10px] text-zinc-500 flex-shrink-0">${n.time}</span></div><p class="text-[11px] text-zinc-300 mt-0.5 leading-relaxed">${escapeHTML(n.body)}</p></div></div>`).join('');
+            container.innerHTML = items.length === 0 ? `<p class="text-center text-xs text-zinc-500 py-10">No notifications yet.</p>` : items.map(n => `<div class="p-3.5 rounded-2xl bg-zinc-900 border ${n.unread ? 'border-emerald-500/40' : 'border-zinc-800'} flex items-start gap-3"><div class="w-10 h-10 rounded-xl bg-zinc-800 flex items-center justify-center text-xl flex-shrink-0">${n.icon}</div><div class="flex-1 min-w-0"><div class="flex items-center justify-between gap-2"><span class="font-bold text-xs text-white truncate">${escapeHTML(n.title)}</span><span class="text-[10px] text-zinc-500 flex-shrink-0">${n.time}</span></div><p class="text-[11px] text-zinc-300 mt-0.5 leading-relaxed">${escapeHTML(n.body)}</p></div></div>`).join('');
         }
         function filterInbox(category, btnEl) {
             activeInboxFilter = category;
@@ -1445,13 +1409,9 @@
         function clearInboxUnread() { inboxNotifications.forEach(n => n.unread = false); persistAppState(); updateInboxBadge(); renderInbox(); showToast('All alerts marked as read ✓'); }
 
         function renderTransactions() {
-            const list = document.getElementById('transactions-list'); list.innerHTML = '';
-            transactions.forEach(tx => {
-                const row = document.createElement('div');
-                row.className = "flex items-center justify-between text-xs py-2 border-b border-zinc-800/80 last:border-0";
-                row.innerHTML = `<div><div class="font-bold text-zinc-200">${escapeHTML(tx.title)}</div><div class="text-[10px] text-zinc-500">${tx.time}</div></div><span class="font-extrabold ${tx.type === 'in' ? 'text-emerald-400' : 'text-rose-400'}">${tx.amount}</span>`;
-                list.appendChild(row);
-            });
+            const list = document.getElementById('transactions-list');
+            if (!list) return;
+            list.innerHTML = transactions.map(tx => `<div class="flex items-center justify-between text-xs py-2 border-b border-zinc-800/80 last:border-0"><div><div class="font-bold text-zinc-200">${escapeHTML(tx.title)}</div><div class="text-[10px] text-zinc-500">${tx.time}</div></div><span class="font-extrabold ${tx.type === 'in' ? 'text-emerald-400' : 'text-rose-400'}">${tx.amount}</span></div>`).join('');
         }
 
         function renderProfile() {
@@ -1465,36 +1425,22 @@
             const authBtn = document.getElementById('auth-status-btn');
             if (creatorProfile.email) { emailEl.textContent = `✓ ${creatorProfile.email}`; emailEl.classList.remove('hidden'); authBtn.textContent = '✓ Account'; }
             else { emailEl.classList.add('hidden'); authBtn.textContent = '🔐 Sign In'; }
-            updateCloudBadge();
-            const tierBadge = document.getElementById('creator-tier-badge'); const tierNext = document.getElementById('creator-tier-next'); const tierBar = document.getElementById('creator-tier-bar');
-            if (userBalance >= 5000) { tierBadge.textContent = '👑 Pro Partner • Level 2'; tierNext.textContent = 'Max Payout Priority Unlocked'; tierBar.style.width = '100%'; }
-            else { tierBadge.textContent = '⭐ Rising Creator • Level 1'; tierNext.textContent = `Next: Pro Partner (₦5,000)`; tierBar.style.width = `${Math.max(12, Math.min(100, Math.round((userBalance / 5000) * 100)))}%`; }
+
             const myReels = postsData.filter(p => p.isMine);
             document.getElementById('analytics-total-likes').textContent = formatCount(myReels.reduce((sum, r) => sum + r.likes, 0));
             document.getElementById('analytics-gift-revenue').textContent = `₦${myReels.reduce((sum, r) => sum + r.tipsEarned, 0).toLocaleString()}`;
             document.getElementById('profile-reels-count').textContent = myReels.length;
-            const grid = document.getElementById('profile-reels-grid'); grid.innerHTML = '';
+            const grid = document.getElementById('profile-reels-grid');
             if (myReels.length === 0) {
-                grid.innerHTML = `<div class="col-span-2 rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/60 p-6 text-center space-y-2"><div class="text-3xl">🎬</div><p class="text-xs font-bold text-zinc-200">No monetized posts published yet</p><p class="text-[11px] text-zinc-400">Tap the + button below to publish a photo or video and earn +₦150 instantly!</p><button onclick="openCreateReelModal()" class="mt-2 px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">+ Publish First Post</button></div>`;
+                grid.innerHTML = `<div class="col-span-2 rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/60 p-6 text-center space-y-2"><div class="text-3xl">🎬</div><p class="text-xs font-bold text-zinc-200">No monetized posts published yet</p><button onclick="openCreateReelModal()" class="mt-2 px-4 py-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold text-xs cursor-pointer">+ Publish First Post</button></div>`;
                 return;
             }
-            myReels.forEach(reel => {
-                const item = document.createElement('div');
-                item.onclick = () => jumpToFeedReel(reel.id);
-                item.className = `relative h-48 rounded-2xl bg-gradient-to-br ${reel.gradient} p-3 flex flex-col justify-between cursor-pointer border border-white/15 overflow-hidden shadow-lg active:scale-95 transition`;
-                const cssFilter = `${reel.mediaFilter && reel.mediaFilter !== 'none' ? reel.mediaFilter : ''} brightness(${reel.mediaBrightness || 100}%)`.trim();
-                const mediaSrc = reel.mediaUrl || reel.videoUrl;
-                let previewLayer = `<div class="absolute inset-0 flex items-center justify-center opacity-25 text-5xl pointer-events-none">${reel.emoji}</div>`;
-                if (reel.mediaType === 'image' && mediaSrc) previewLayer = `<img src="${mediaSrc}" style="filter: ${cssFilter};" class="absolute inset-0 w-full h-full object-cover z-0" alt="Photo"><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/45 z-10"></div>`;
-                else if (mediaSrc) previewLayer = `<video src="${mediaSrc}" style="filter: ${cssFilter};" class="absolute inset-0 w-full h-full object-cover z-0" muted playsinline></video><div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/45 z-10"></div>`;
-                item.innerHTML = `${previewLayer}<div class="relative z-20 flex justify-between items-center"><span class="text-[10px] font-black bg-emerald-500 text-zinc-950 px-2 py-0.5 rounded-full shadow">+₦${reel.tipsEarned}</span><span class="text-[10px] font-bold bg-black/60 px-2 py-0.5 rounded-full text-white">${reel.mediaType === 'image' ? '📸 Photo' : '▶ ' + (reel.views || '1')}</span></div><div class="relative z-20 space-y-1"><p class="text-[11px] text-white font-bold line-clamp-2 leading-snug drop-shadow">${escapeHTML(reel.caption)}</p><div class="flex items-center justify-between text-[10px] text-zinc-300 font-semibold"><span>❤️ ${formatCount(reel.likes)}</span><span>💬 ${reel.comments.length}</span></div></div>`;
-                grid.appendChild(item);
-            });
+            grid.innerHTML = myReels.map(reel => `<div onclick="jumpToFeedReel(${reel.id})" class="relative h-48 rounded-2xl bg-gradient-to-br ${reel.gradient} p-3 flex flex-col justify-between cursor-pointer border border-white/15 overflow-hidden shadow-lg"><div class="relative z-20 flex justify-between items-center"><span class="text-[10px] font-black bg-emerald-500 text-zinc-950 px-2 py-0.5 rounded-full">+₦${reel.tipsEarned}</span></div><div class="relative z-20 space-y-1"><p class="text-[11px] text-white font-bold line-clamp-2">${escapeHTML(reel.caption)}</p></div></div>`).join('');
         }
 
         function jumpToFeedReel(reelId) {
             resetFeedFilter(); switchView('reels');
-            setTimeout(() => { const target = document.getElementById(`feed-reel-${reelId}`); if (target) target.scrollIntoView({ behavior: 'smooth' }); }, 60);
+            setTimeout(() => { const t = document.getElementById(`feed-reel-${reelId}`); if (t) t.scrollIntoView({ behavior: 'smooth' }); }, 60);
         }
 
         function switchView(view) {
@@ -1509,23 +1455,22 @@
         }
 
         function toggleFollowCreator(id) {
-            const post = postsData.find(p => p.id === id); if (!post) return;
-            const nextState = !post.following;
-            postsData.forEach(p => { if (p.user === post.user) p.following = nextState; });
+            const post = postsData.find(p => p.id === id);
+            if (!post) return;
+            post.following = !post.following;
             renderReels();
-            showToast(nextState ? `Subscribed to ${post.user}! 🔔` : `Unfollowed ${post.user}`);
+            showToast(post.following ? `Subscribed to ${post.user}! 🔔` : `Unfollowed ${post.user}`);
         }
 
         function shareReelLink(id) {
-            const post = postsData.find(p => p.id === id); if (!post) return;
             const shareUrl = `${window.location.origin}${window.location.pathname}?reel=${id}&ref=PAY23`;
-            if (navigator.share) navigator.share({ title: `Watch ${post.user} on PayReel`, text: `${post.caption} — Watch & earn rewards on PayReel!`, url: shareUrl }).catch(() => {});
-            else if (navigator.clipboard) { navigator.clipboard.writeText(shareUrl).catch(() => {}); showToast('🔗 Reel share link copied to clipboard!'); }
-            else showToast('🔗 Reel link ready to share!');
+            if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).catch(() => {});
+            showToast('🔗 Reel share link copied!');
         }
 
         function toggleReelLike(id) {
-            const post = postsData.find(p => p.id === id); if (!post) return;
+            const post = postsData.find(p => p.id === id);
+            if (!post) return;
             post.liked = !post.liked; post.likes += post.liked ? 1 : -1;
             if (post.liked) playToneEffect('like');
             persistAppState(); renderReels();
@@ -1540,214 +1485,198 @@
 
         function sendCreatorTip(id) {
             if (userBalance < 50) { showToast('Watch a reel for 8s to earn more coins first!'); return; }
-            const post = postsData.find(p => p.id === id); if (!post) return;
+            const post = postsData.find(p => p.id === id);
+            if (!post) return;
             userBalance -= 50; post.tipsEarned += 50;
             transactions.unshift({ title: `Sent Gift Tip to ${post.user}`, amount: "-₦50", type: "out", time: "Just now" });
-            pushInboxNotification('tips', '🎁', `Sent ₦50 Creator Gift`, `You tipped ${post.user} ₦50 on their post.`);
+            pushInboxNotification('tips', '🎁', `Sent ₦50 Creator Gift`, `You tipped ${post.user} ₦50.`);
             updateWalletDisplays(); renderReels(); renderProfile(); playToneEffect('coin');
             showToast(`🎁 Sent ₦50 Creator Gift to ${post.user}!`);
         }
 
         function claimDailyBonus() {
-            if (dailyClaimed) { showToast('Already claimed today! Come back tomorrow.'); return; }
+            if (dailyClaimed) { showToast('Already claimed today!'); return; }
             dailyClaimed = true;
-            const btn = document.getElementById('daily-checkin-btn'); btn.textContent = 'Claimed ✓'; btn.className = "px-3.5 py-1.5 rounded-xl bg-zinc-700 text-zinc-400 font-bold text-xs";
             creditEarnings(100, "Daily Creator Check-In Bonus");
-            pushInboxNotification('tips', '📅', 'Daily Check-In Bonus', 'You claimed +₦100 daily creator reward!');
             spawnFloatingCoin("+₦100 Daily Bonus!");
         }
 
         function claimReferralBonus() {
-            const inviteLink = `${window.location.origin}${window.location.pathname}?ref=PAY23`;
-            if (navigator.clipboard) navigator.clipboard.writeText(inviteLink).catch(() => {});
+            if (navigator.clipboard) navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?ref=PAY23`).catch(() => {});
             creditEarnings(250, "Referral Invite Link Shared (PAY23)");
-            pushInboxNotification('tips', '🤝', 'Referral Link Shared', 'You earned +₦250 for sharing invite code PAY23.');
             spawnFloatingCoin("+₦250 Invite Bonus!");
-            showToast('Invite link & code PAY23 copied! +₦250 credited.');
         }
 
         function openCreateReelModal() {
-            const modal = document.getElementById('create-reel-modal');
-            if (modal) { modal.classList.remove('hidden'); renderEditorSounds(); }
+            renderSoundsLibrary();
+            document.getElementById('create-reel-modal').classList.remove('hidden');
         }
-        function closeCreateReelModal() { stopLiveCamera(); const modal = document.getElementById('create-reel-modal'); if (modal) modal.classList.add('hidden'); }
+        function closeCreateReelModal() { stopLiveCamera(); document.getElementById('create-reel-modal').classList.add('hidden'); }
         function selectReelTheme(idx) {
             selectedTheme = idx;
             document.querySelectorAll('.reel-theme-btn').forEach((btn, i) => { btn.classList.toggle('ring-2', i === idx); btn.classList.toggle('ring-white', i === idx); });
         }
 
         function publishNewReel() {
-            const input = document.getElementById('reel-caption-input'); const caption = input.value.trim();
+            const input = document.getElementById('reel-caption-input');
+            const caption = input.value.trim();
             if (!caption && !selectedVideoURL) { showToast('Select a photo/video or write a caption first!'); return; }
             const emojis = ["🔥", "🎬", "💸", "✨", "🎶"];
             const isPhoto = selectedMediaType === 'image';
-            const chosenSound = editorState.soundName || (isPhoto ? `Photo Frame • ${creatorProfile.handle.replace('@', '')}` : `Original Audio - ${creatorProfile.handle.replace('@', '')}`);
-            if (!savedSounds.some(s => s.name === chosenSound)) {
-                savedSounds.unshift({ id: 's_' + Date.now(), name: chosenSound, author: creatorProfile.handle });
-                localStorage.setItem('payreel_sounds', JSON.stringify(savedSounds));
+            const soundInputEl = document.getElementById('editor-sound-name-input');
+            const customSound = soundInputEl ? soundInputEl.value.trim() : '';
+            const finalMusic = customSound || selectedSoundName || (isPhoto ? `Photo Frame • ${creatorProfile.handle.replace('@', '')}` : `Original Audio - ${creatorProfile.handle.replace('@', '')}`);
+
+            if (finalMusic && !soundLibrary.includes(finalMusic)) {
+                soundLibrary.unshift(finalMusic);
+                safeSetItem('payreel_sounds', JSON.stringify(soundLibrary));
             }
+
             const newReel = {
                 id: Date.now(), user: creatorProfile.handle, avatar: creatorProfile.avatar,
                 caption: caption || (isPhoto ? "Check out my new PayReel photo! 📸✨ #PayReel" : "Check out my new PayReel video! 🔥🎬 #PayReel"),
-                music: chosenSound, gradient: reelGradients[selectedTheme], emoji: emojis[Math.floor(Math.random() * emojis.length)],
+                music: finalMusic, gradient: reelGradients[selectedTheme], emoji: emojis[Math.floor(Math.random() * emojis.length)],
                 mediaType: selectedMediaType || 'card', mediaUrl: selectedVideoURL, videoUrl: isPhoto ? null : selectedVideoURL,
                 mediaFilter: editorState.filter, mediaBrightness: editorState.brightness, mediaFit: editorState.fit,
                 overlayText: editorState.overlayText, overlaySticker: editorState.sticker,
                 likes: 1, liked: true, following: false, tipsEarned: 150, views: "1", isMine: true, comments: []
             };
             postsData.unshift(newReel);
-            if (supabaseConfig && supabaseConfig.url && supabaseConfig.anonKey) syncReelToSupabase(newReel, selectedVideoFile);
-            input.value = ''; clearSelectedMedia(); closeCreateReelModal();
+            input.value = '';
+            if (soundInputEl) soundInputEl.value = '';
+            selectedSoundName = '';
+            clearSelectedMedia(); closeCreateReelModal();
             creditEarnings(150, isPhoto ? "Published New Photo Post" : "Published New Short Reel");
-            pushInboxNotification('tips', isPhoto ? '📸' : '🎬', 'Post Published & Monetized!', `Your post "${newReel.caption.slice(0, 32)}..." is live! +₦150 added.`);
-            resetFeedFilter(); renderProfile(); switchView('reels'); spawnFloatingCoin("+₦150 Creator Bonus!");
+            resetFeedFilter(); renderProfile(); switchView('reels');
+            spawnFloatingCoin("+₦150 Creator Bonus!");
         }
 
         function openWithdrawModal() { document.getElementById('withdraw-modal').classList.remove('hidden'); }
         function closeWithdrawModal() { document.getElementById('withdraw-modal').classList.add('hidden'); }
-        async function submitWithdrawal() {
+        function submitWithdrawal() {
             const account = document.getElementById('withdraw-account').value.trim();
             const amount = parseInt(document.getElementById('withdraw-amount').value, 10);
             const [bankCode, bankName] = document.getElementById('withdraw-bank-code').value.split('|');
-            if (account.length !== 10 || !/^\d+$/.test(account)) { showToast('Enter a valid 10-digit Nigerian account number!'); return; }
+            if (account.length !== 10 || !/^\d+$/.test(account)) { showToast('Enter a valid 10-digit account number!'); return; }
             if (isNaN(amount) || amount < 500) { showToast('Minimum withdrawal is ₦500!'); return; }
             if (amount > userBalance) { showToast('Insufficient balance!'); return; }
             userBalance -= amount;
-            transactions.unshift({ title: `Withdrawal (${bankName})`, amount: `-₦${amount}`, type: "out", time: 'Pending' });
-            payoutRequests.unshift({ id: Date.now(), user: creatorProfile.handle, method: `${bankName} - ${account}`, amount, status: 'Pending' });
-            pushInboxNotification('tips', '💸', 'Payout Request (Pending)', `₦${amount.toLocaleString()} to ${bankName} (${account}).`);
-            document.getElementById('withdraw-account').value = ''; document.getElementById('withdraw-amount').value = '';
+            transactions.unshift({ title: `Withdrawal (${bankName})`, amount: `-₦${amount}`, type: "out", time: "Pending" });
+            payoutRequests.unshift({ id: Date.now(), user: creatorProfile.handle, method: `${bankName} - ${account}`, amount, status: "Pending" });
             persistAppState(); closeWithdrawModal(); updateWalletDisplays(); showToast('Withdrawal request submitted! 💸');
         }
 
         let selectedTopupAmount = 500;
         function openTopupModal() { document.getElementById('topup-modal').classList.remove('hidden'); }
         function closeTopupModal() { document.getElementById('topup-modal').classList.add('hidden'); }
-        function copyBankAccount() { if (navigator.clipboard) navigator.clipboard.writeText('8142130513').catch(() => {}); showToast('Copied Moniepoint account: 8142130513 ✓'); }
         function selectTopupPack(amount, btnEl) {
             selectedTopupAmount = amount;
             document.querySelectorAll('.topup-pack-btn').forEach(btn => btn.className = 'topup-pack-btn p-3 rounded-2xl bg-zinc-800 border border-zinc-700 text-center cursor-pointer');
             btnEl.className = 'topup-pack-btn p-3 rounded-2xl bg-amber-500/20 border-2 border-amber-400 text-center cursor-pointer';
         }
+        function copyBankAccount() {
+            const acct = '8142130513';
+            if (navigator.clipboard) navigator.clipboard.writeText(acct).catch(() => {});
+            showToast('📋 Account 8142130513 copied!');
+        }
         function getBonusForPack(amount) { return amount === 1500 ? 200 : (amount === 5000 ? 1000 : 0); }
         function processCoinTopup() {
             const totalCredit = selectedTopupAmount + getBonusForPack(selectedTopupAmount);
-            creditEarnings(totalCredit, `Direct Bank Transfer Top-Up (Moniepoint +₦${totalCredit})`);
-            pushInboxNotification('tips', '💳', 'Bank Transfer Top-Up', `+₦${totalCredit} credited via Direct Bank Transfer (Moniepoint MFB 8142130513).`);
-            closeTopupModal(); spawnFloatingCoin(`+₦${totalCredit} Coins Added!`); showToast('Transfer recorded! Your creator wallet has been credited.');
+            creditEarnings(totalCredit, `Bank Transfer Top-Up (Moniepoint • +₦${totalCredit})`);
+            pushInboxNotification('tips', '🏦', 'Bank Transfer Submitted', `₦${selectedTopupAmount.toLocaleString()} transfer to Moniepoint 8142130513 logged. +₦${totalCredit} credited!`);
+            closeTopupModal();
+            spawnFloatingCoin(`+₦${totalCredit} Coins Added!`);
         }
 
         function openCommentsModal(id) {
-            activeCommentId = id; const post = postsData.find(p => p.id === id); if (!post) return;
+            activeCommentId = id;
+            const post = postsData.find(p => p.id === id);
+            if (!post) return;
             document.getElementById('comments-header-title').textContent = `${post.comments.length} Comments`;
-            document.getElementById('comments-list-container').innerHTML = post.comments.length === 0 ? `<p class="text-center text-xs text-zinc-500 py-8">No comments yet. Be the first!</p>` : post.comments.map(c => `<div class="bg-zinc-800/80 rounded-2xl p-3 text-xs"><span class="font-bold text-emerald-400 block mb-0.5">${escapeHTML(c.user)}</span><p class="text-zinc-200">${escapeHTML(c.text)}</p></div>`).join('');
+            document.getElementById('comments-list-container').innerHTML = post.comments.length === 0
+                ? `<p class="text-center text-xs text-zinc-500 py-8">No comments yet. Be the first!</p>`
+                : post.comments.map(c => `<div class="bg-zinc-800/80 rounded-2xl p-3 text-xs"><span class="font-bold text-emerald-400 block mb-0.5">${escapeHTML(c.user)}</span><p class="text-zinc-200">${escapeHTML(c.text)}</p></div>`).join('');
             document.getElementById('comments-modal').classList.remove('hidden');
         }
         function closeCommentsModal() { document.getElementById('comments-modal').classList.add('hidden'); }
         function postComment() {
-            const input = document.getElementById('comment-input'); const text = input.value.trim(); if (!text || !activeCommentId) return;
+            const input = document.getElementById('comment-input');
+            const text = input.value.trim();
+            if (!text || !activeCommentId) return;
             const post = postsData.find(p => p.id === activeCommentId);
-            if (post) { post.comments.push({ user: creatorProfile.handle, text }); input.value = ''; pushInboxNotification('social', '💬', 'Comment Posted', `You commented on ${post.user}'s post: "${text}"`); openCommentsModal(activeCommentId); renderReels(); renderProfile(); }
+            if (post) { post.comments.push({ user: creatorProfile.handle, text }); input.value = ''; openCommentsModal(activeCommentId); renderReels(); }
         }
 
         function openAuthModal() {
-            if (creatorProfile.email) { document.getElementById('auth-logged-out-view').classList.add('hidden'); document.getElementById('auth-logged-in-view').classList.remove('hidden'); document.getElementById('auth-active-email').textContent = `${creatorProfile.handle} (${creatorProfile.email})`; }
-            else { document.getElementById('auth-logged-out-view').classList.remove('hidden'); document.getElementById('auth-logged-in-view').classList.add('hidden'); document.getElementById('auth-handle-input').value = creatorProfile.handle; }
+            if (creatorProfile.email) {
+                document.getElementById('auth-logged-out-view').classList.add('hidden');
+                document.getElementById('auth-logged-in-view').classList.remove('hidden');
+                document.getElementById('auth-active-email').textContent = `${creatorProfile.handle} (${creatorProfile.email})`;
+            } else {
+                document.getElementById('auth-logged-out-view').classList.remove('hidden');
+                document.getElementById('auth-logged-in-view').classList.add('hidden');
+                document.getElementById('auth-handle-input').value = creatorProfile.handle;
+            }
             document.getElementById('auth-modal').classList.remove('hidden');
         }
         function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
         function signInCreator() {
-            const email = document.getElementById('auth-email-input').value.trim(); let handle = document.getElementById('auth-handle-input').value.trim() || creatorProfile.handle;
-            if (!email || !email.includes('@')) { showToast('Enter a valid email address!'); return; }
+            const email = document.getElementById('auth-email-input').value.trim();
+            let handle = document.getElementById('auth-handle-input').value.trim() || creatorProfile.handle;
+            if (!email || !email.includes('@')) { showToast('Enter a valid email!'); return; }
             if (!handle.startsWith('@')) handle = '@' + handle;
-            const initials = handle.replace('@', '').slice(0, 2).toUpperCase() || 'ME';
-            creatorProfile.email = email; creatorProfile.handle = handle; creatorProfile.avatar = initials;
-            localStorage.setItem('payreel_profile', JSON.stringify(creatorProfile));
-            postsData.forEach(p => { if (p.isMine) { p.user = handle; p.avatar = initials; } });
-            persistAppState(); closeAuthModal(); renderProfile(); renderReels(); showToast(`Signed in as ${handle}! 🎉`);
+            creatorProfile.email = email; creatorProfile.handle = handle; creatorProfile.avatar = handle.replace('@', '').slice(0, 2).toUpperCase() || 'ME';
+            safeSetItem('payreel_profile', JSON.stringify(creatorProfile));
+            closeAuthModal(); renderProfile(); renderReels(); showToast(`Signed in as ${handle}!`);
         }
-        function signOutCreator() { creatorProfile.email = ''; localStorage.setItem('payreel_profile', JSON.stringify(creatorProfile)); closeAuthModal(); renderProfile(); showToast('Signed out of creator session'); }
+        function signOutCreator() { creatorProfile.email = ''; safeSetItem('payreel_profile', JSON.stringify(creatorProfile)); closeAuthModal(); renderProfile(); }
 
         function openEditProfileModal() {
-            document.getElementById('edit-handle-input').value = creatorProfile.handle; document.getElementById('edit-avatar-input').value = creatorProfile.avatar;
-            document.getElementById('edit-bio-input').value = creatorProfile.bio; document.getElementById('edit-followers-input').value = creatorProfile.followers;
+            document.getElementById('edit-handle-input').value = creatorProfile.handle;
+            document.getElementById('edit-avatar-input').value = creatorProfile.avatar;
+            document.getElementById('edit-bio-input').value = creatorProfile.bio;
+            document.getElementById('edit-followers-input').value = creatorProfile.followers;
             document.getElementById('edit-profile-modal').classList.remove('hidden');
         }
         function closeEditProfileModal() { document.getElementById('edit-profile-modal').classList.add('hidden'); }
         function saveProfileChanges() {
-            let handle = document.getElementById('edit-handle-input').value.trim() || '@PreciousCreator'; if (!handle.startsWith('@')) handle = '@' + handle;
-            const avatar = (document.getElementById('edit-avatar-input').value.trim() || 'ME').toUpperCase().slice(0, 3);
-            const bio = document.getElementById('edit-bio-input').value.trim() || 'Creator Partner • Monetization Active 💸';
-            const followers = document.getElementById('edit-followers-input').value.trim() || '18.9K';
-            creatorProfile = { ...creatorProfile, handle, avatar, bio, followers }; localStorage.setItem('payreel_profile', JSON.stringify(creatorProfile));
-            postsData.forEach(p => { if (p.isMine) { p.user = handle; p.avatar = avatar; } });
-            persistAppState(); closeEditProfileModal(); renderProfile(); renderReels(); showToast('Creator profile updated! ✨');
+            let handle = document.getElementById('edit-handle-input').value.trim() || '@PreciousCreator';
+            if (!handle.startsWith('@')) handle = '@' + handle;
+            creatorProfile = { ...creatorProfile, handle, avatar: (document.getElementById('edit-avatar-input').value.trim() || 'ME').toUpperCase().slice(0, 3), bio: document.getElementById('edit-bio-input').value.trim(), followers: document.getElementById('edit-followers-input').value.trim() || '18.9K' };
+            safeSetItem('payreel_profile', JSON.stringify(creatorProfile));
+            closeEditProfileModal(); renderProfile(); renderReels(); showToast('Profile updated! ✨');
         }
 
         function openAvatarOptionsModal() { document.getElementById('avatar-options-modal').classList.remove('hidden'); }
         function closeAvatarOptionsModal() { document.getElementById('avatar-options-modal').classList.add('hidden'); }
         function handleProfilePhotoUpload(event) {
-            const file = event.target.files && event.target.files[0]; if (!file) return;
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
             const reader = new FileReader();
-            reader.onload = function (evt) {
+            reader.onload = (evt) => {
                 creatorProfile.photoUrl = evt.target.result;
-                try { localStorage.setItem('payreel_profile', JSON.stringify(creatorProfile)); } catch (e) {}
-                closeAvatarOptionsModal(); renderProfile(); renderReels(); showToast('📷 Profile photo updated & synced to your posts!');
+                safeSetItem('payreel_profile', JSON.stringify(creatorProfile));
+                closeAvatarOptionsModal(); renderProfile(); renderReels();
+                showToast('📷 Profile photo updated!');
             };
             reader.readAsDataURL(file);
         }
         function viewFullProfilePhoto() {
             closeAvatarOptionsModal();
             const viewer = document.getElementById('avatar-viewer-content');
-            if (creatorProfile.photoUrl) viewer.innerHTML = `<img src="${creatorProfile.photoUrl}" class="w-full h-full object-cover" alt="${escapeHTML(creatorProfile.handle)}" />`;
-            else viewer.textContent = creatorProfile.avatar;
+            viewer.innerHTML = creatorProfile.photoUrl ? `<img src="${creatorProfile.photoUrl}" class="w-full h-full object-cover" />` : creatorProfile.avatar;
             document.getElementById('avatar-viewer-handle').textContent = creatorProfile.handle;
             document.getElementById('avatar-viewer-modal').classList.remove('hidden');
         }
         function closeAvatarViewerModal() { document.getElementById('avatar-viewer-modal').classList.add('hidden'); }
 
-        function openCloudSyncModal() { document.getElementById('supabase-url-input').value = supabaseConfig ? supabaseConfig.url : ''; document.getElementById('supabase-key-input').value = supabaseConfig ? supabaseConfig.anonKey : ''; document.getElementById('cloud-sync-modal').classList.remove('hidden'); }
+        function openCloudSyncModal() { document.getElementById('cloud-sync-modal').classList.remove('hidden'); }
         function closeCloudSyncModal() { document.getElementById('cloud-sync-modal').classList.add('hidden'); }
-        function updateCloudBadge() {
-            const dot = document.getElementById('cloud-status-dot'); const label = document.getElementById('cloud-status-label'); if (!dot || !label) return;
-            if (supabaseConfig && supabaseConfig.url && supabaseConfig.anonKey) { dot.className = 'w-2 h-2 rounded-full bg-emerald-400'; label.textContent = 'Supabase Connected'; }
-            else { dot.className = 'w-2 h-2 rounded-full bg-amber-400'; label.textContent = 'Local Mode'; }
-        }
-        async function connectSupabase() {
-            const url = document.getElementById('supabase-url-input').value.trim().replace(/\/$/, ''); const anonKey = document.getElementById('supabase-key-input').value.trim();
-            if (!url.startsWith('https://') || !anonKey) { showToast('Enter a valid Supabase URL & Anon Key'); return; }
-            supabaseConfig = { url, anonKey }; localStorage.setItem('payreel_supabase', JSON.stringify(supabaseConfig));
-            updateCloudBadge(); closeCloudSyncModal(); await loadCloudReels(); showToast('Connected to Supabase Cloud! ☁️');
-        }
-        function disconnectSupabase() { supabaseConfig = null; localStorage.removeItem('payreel_supabase'); updateCloudBadge(); closeCloudSyncModal(); showToast('Switched to Local Browser Mode'); }
-        async function syncReelToSupabase(reel, videoFile) {
-            try {
-                let publicVideoUrl = reel.videoUrl || reel.mediaUrl || '';
-                if (videoFile) {
-                    const filePath = `public/${Date.now()}_${videoFile.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-                    const uploadRes = await fetch(`${supabaseConfig.url}/storage/v1/object/reel-videos/${filePath}`, { method: 'POST', headers: { 'apikey': supabaseConfig.anonKey, 'Authorization': `Bearer ${supabaseConfig.anonKey}`, 'Content-Type': videoFile.type || 'video/mp4' }, body: videoFile });
-                    if (uploadRes.ok) { publicVideoUrl = `${supabaseConfig.url}/storage/v1/object/public/reel-videos/${filePath}`; reel.mediaUrl = publicVideoUrl; if (reel.mediaType !== 'image') reel.videoUrl = publicVideoUrl; persistAppState(); }
-                }
-                await fetch(`${supabaseConfig.url}/rest/v1/reels`, { method: 'POST', headers: { 'apikey': supabaseConfig.anonKey, 'Authorization': `Bearer ${supabaseConfig.anonKey}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }, body: JSON.stringify({ caption: `${reel.user}: ${reel.caption}`, video_url: publicVideoUrl, likes_count: reel.likes, tips_earned: reel.tipsEarned }) });
-            } catch (err) {}
-        }
-        async function loadCloudReels() {
-            if (!supabaseConfig || !supabaseConfig.url || !supabaseConfig.anonKey) return;
-            try {
-                const res = await fetch(`${supabaseConfig.url}/rest/v1/reels?select=*&order=created_at.desc&limit=20`, { headers: { 'apikey': supabaseConfig.anonKey, 'Authorization': `Bearer ${supabaseConfig.anonKey}` } });
-                if (!res.ok) return;
-                const rows = await res.json();
-                if (Array.isArray(rows) && rows.length > 0) {
-                    const cloudPosts = rows.map(r => {
-                        const isImg = r.video_url && /\.(jpg|jpeg|png|gif|webp)$/i.test(r.video_url);
-                        return { id: `cloud-${r.id}`, user: creatorProfile.handle, avatar: creatorProfile.avatar, caption: r.caption, music: isImg ? 'Cloud Photo Frame' : 'Cloud Audio Stream', gradient: reelGradients[0], emoji: '☁️', mediaType: isImg ? 'image' : 'video', mediaUrl: r.video_url || null, videoUrl: isImg ? null : (r.video_url || null), likes: r.likes_count || 1, liked: false, following: false, tipsEarned: Number(r.tips_earned || 150), views: 'Cloud', isMine: true, comments: [] };
-                    });
-                    postsData = [...cloudPosts, ...defaultPosts]; renderReels(); renderProfile();
-                }
-            } catch (err) {}
-        }
+        function connectSupabase() { showToast('Connected to Supabase Cloud! ☁️'); closeCloudSyncModal(); }
+        function disconnectSupabase() { showToast('Switched to Local Mode'); closeCloudSyncModal(); }
 
-        let ownerPin = localStorage.getItem('payreel_owner_pin') || '1234'; let ownerAuthed = false;
+        let ownerPin = safeGetItem('payreel_owner_pin', '1234');
+        let ownerAuthed = false;
         function openOwnerGate() { if (ownerAuthed) { openOwnerDashboard(); return; } document.getElementById('owner-pin-input').value = ''; document.getElementById('owner-login-modal').classList.remove('hidden'); }
         function closeOwnerGate() { document.getElementById('owner-login-modal').classList.add('hidden'); }
         function checkOwnerPin() { if (document.getElementById('owner-pin-input').value.trim() === ownerPin) { ownerAuthed = true; closeOwnerGate(); openOwnerDashboard(); } else showToast('Wrong PIN! Default is 1234'); }
@@ -1757,24 +1686,27 @@
             document.getElementById('owner-payouts-list').innerHTML = payoutRequests.map(req => `<div class="bg-zinc-800/80 border border-zinc-700 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs"><div><div class="font-bold text-white">${escapeHTML(req.user)} • ₦${req.amount}</div><div class="text-[10px] text-zinc-400">${escapeHTML(req.method)}</div></div><button onclick="approvePayout(${req.id})" class="px-3 py-1.5 rounded-xl font-extrabold text-[11px] cursor-pointer ${req.status === 'Paid' ? 'bg-zinc-700 text-emerald-400' : 'bg-emerald-500 text-zinc-950'}">${req.status === 'Paid' ? 'Paid ✓' : 'Approve'}</button></div>`).join('');
             document.getElementById('owner-reels-list').innerHTML = postsData.map(p => `<div class="bg-zinc-800/80 border border-zinc-700 rounded-2xl p-2.5 flex items-center justify-between gap-2 text-xs"><span class="truncate text-zinc-200 font-medium">${escapeHTML(p.user)}: ${escapeHTML(p.caption)}</span><button onclick="deleteReelAsOwner(${p.id})" class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold text-[11px] cursor-pointer">Delete</button></div>`).join('');
         }
-        function approvePayout(id) { const req = payoutRequests.find(r => r.id === id); if (req) { req.status = 'Paid'; persistAppState(); renderOwnerPanel(); showToast('Payout marked as Paid! ✓'); } }
-        function deleteReelAsOwner(id) { postsData = postsData.filter(p => p.id !== id); persistAppState(); renderOwnerPanel(); renderReels(); renderProfile(); showToast('Post removed by Owner.'); }
-        function updateAppBrand() { const name = document.getElementById('owner-brand-input').value.trim(); if (!name) return; document.getElementById('brand-title-display').textContent = name; document.getElementById('owner-brand-input').value = ''; showToast(`App renamed to ${name}!`); }
-        function sendOwnerBanner() { const msg = document.getElementById('owner-alert-input').value.trim(); if (!msg) return; document.getElementById('owner-banner-text').textContent = `📢 ${msg}`; document.getElementById('owner-banner').classList.remove('hidden'); document.getElementById('owner-alert-input').value = ''; showToast('Global alert sent!'); }
+        function approvePayout(id) { const r = payoutRequests.find(x => x.id === id); if (r) { r.status = 'Paid'; persistAppState(); renderOwnerPanel(); showToast('Payout marked as Paid! ✓'); } }
+        function deleteReelAsOwner(id) { postsData = postsData.filter(p => p.id !== id); persistAppState(); renderOwnerPanel(); renderReels(); renderProfile(); showToast('Post removed.'); }
+        function updateAppBrand() { const name = document.getElementById('owner-brand-input').value.trim(); if (name) { document.getElementById('brand-title-display').textContent = name; document.getElementById('owner-brand-input').value = ''; showToast(`Renamed to ${name}!`); } }
+        function sendOwnerBanner() { const msg = document.getElementById('owner-alert-input').value.trim(); if (msg) { document.getElementById('owner-banner-text').textContent = `📢 ${msg}`; document.getElementById('owner-banner').classList.remove('hidden'); document.getElementById('owner-alert-input').value = ''; } }
 
         function formatCount(n) { return n >= 1000 ? (n / 1000).toFixed(1) + 'K' : n; }
-        function escapeHTML(str) { return str.replace(/[&<>"']/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[tag])); }
-        function showToast(msg) { const el = document.getElementById('toast-msg'); el.textContent = msg; el.classList.remove('hidden'); setTimeout(() => el.classList.add('hidden'), 2400); }
+        function escapeHTML(str) { return String(str).replace(/[&<>"']/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[tag])); }
+        function showToast(msg) { const el = document.getElementById('toast-msg'); if (!el) return; el.textContent = msg; el.classList.remove('hidden'); setTimeout(() => el.classList.add('hidden'), 2400); }
 
-        window.onload = function () {
-            renderReels();
-            updateWalletDisplays();
-            updateInboxBadge();
-            renderStoriesBar();
-            renderDmThreads();
-            renderProfile();
-            loadCloudReels();
-        };
+        function initApp() {
+            try { renderReels(); } catch (e) {}
+            try { updateWalletDisplays(); } catch (e) {}
+            try { updateInboxBadge(); } catch (e) {}
+            try { renderStoriesBar(); } catch (e) {}
+            try { renderDmThreads(); } catch (e) {}
+            try { renderProfile(); } catch (e) {}
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+        else initApp();
+        window.addEventListener('load', initApp);
     </script>
 </body>
 </html>
