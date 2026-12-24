@@ -28,7 +28,7 @@
 </head>
 <body class="min-h-screen flex justify-center bg-black">
 
-    <!-- FIRST-VISIT SIGN UP GATE (Shows BEFORE the app until joined) -->
+    <!-- FIRST-VISIT SIGN UP / SIGN IN GATE (No Guest Preview) -->
     <div id="onboarding-signup-gate" class="fixed inset-0 z-50 bg-zinc-950 flex justify-center items-center p-4 overflow-y-auto">
         <div class="w-full max-w-md bg-zinc-900/95 border border-emerald-500/30 rounded-3xl p-6 space-y-5 shadow-2xl my-auto">
             <div class="text-center space-y-2">
@@ -36,7 +36,7 @@
                     <span class="font-black text-zinc-950 text-xl">▶₦</span>
                 </div>
                 <h1 class="text-2xl font-black text-white tracking-tight">Join PayReel First</h1>
-                <p class="text-xs text-zinc-400">Create your creator account to unlock the feed, post videos & claim your <span class="text-emerald-400 font-bold">₦1,250</span> welcome balance.</p>
+                <p class="text-xs text-zinc-400">Create your creator account or sign in to unlock the feed, post videos & claim your <span class="text-emerald-400 font-bold">₦1,250</span> welcome balance.</p>
             </div>
 
             <div class="grid grid-cols-2 gap-1.5 bg-zinc-950 p-1 rounded-xl border border-zinc-800 text-xs font-extrabold">
@@ -58,10 +58,6 @@
                 <input id="gate-signin-password" type="password" placeholder="Your Password" class="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-cyan-400">
                 <button type="button" onclick="completeGateSignIn()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-zinc-950 font-black text-xs shadow-lg cursor-pointer">Sign In & Enter PayReel</button>
             </div>
-
-            <button type="button" onclick="enterAsGuest()" class="w-full py-2 text-[11px] font-bold text-zinc-400 hover:text-white underline cursor-pointer">
-                Preview as Guest First
-            </button>
         </div>
     </div>
 
@@ -822,6 +818,7 @@
         let selectedVideoURL = null;
         let selectedVideoFile = null;
         let selectedMediaType = null;
+        let selectedPersistentDataUrl = null;
         let editorState = { filter: 'none', brightness: 100, fit: 'cover', overlayText: '', sticker: '' };
         let activeCommentId = null;
         let activeInboxFilter = 'all';
@@ -961,7 +958,7 @@
         }
 
         function playToneEffect(type) {
-            if (type === 'coin') return; // Clock/coin money chime removed
+            if (type === 'coin') return;
             unlockGlobalAudio();
             if (!audioCtx) return;
             try {
@@ -985,8 +982,8 @@
         function checkOnboardingGate() {
             const gate = document.getElementById('onboarding-signup-gate');
             const appShell = document.getElementById('app-shell');
-            const completed = safeGetItem('payreel_onboarded', 'false') === 'true' || Boolean(creatorProfile.email);
-            if (!completed) {
+            const isSignedIn = Boolean(creatorProfile.email);
+            if (!isSignedIn) {
                 gate.classList.remove('hidden');
                 appShell.classList.add('hidden');
             } else {
@@ -1054,12 +1051,6 @@
             showToast(`Welcome back, ${handle}!`);
         }
 
-        function enterAsGuest() {
-            safeSetItem('payreel_onboarded', 'true');
-            checkOnboardingGate();
-            showToast('Previewing PayReel as Guest — tap Join anytime to sign up!');
-        }
-
         function renderSoundsLibrary() {
             const list = document.getElementById('editor-sounds-library-list');
             if (!list) return;
@@ -1124,6 +1115,12 @@
                 selectedVideoFile = file;
                 selectedVideoURL = URL.createObjectURL(file);
                 selectedMediaType = file.type.startsWith('image/') ? 'image' : 'video';
+                selectedPersistentDataUrl = null;
+                if (file.size <= 3.5 * 1024 * 1024) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => { selectedPersistentDataUrl = e.target.result; };
+                    reader.readAsDataURL(file);
+                }
                 document.getElementById('selected-video-label').textContent = `✓ Selected ${selectedMediaType.toUpperCase()}: ${file.name}`;
                 openMediaEditorStudio();
             }
@@ -1158,7 +1155,7 @@
         function clearSelectedMedia() {
             const vidEl = document.getElementById('editor-video-preview');
             vidEl.pause(); vidEl.src = '';
-            selectedVideoURL = null; selectedVideoFile = null; selectedMediaType = null;
+            selectedVideoURL = null; selectedVideoFile = null; selectedMediaType = null; selectedPersistentDataUrl = null;
             document.getElementById('reel-video-file').value = '';
             document.getElementById('selected-video-label').textContent = 'No photo or video selected yet';
             document.getElementById('media-editor-studio').classList.add('hidden');
@@ -1232,6 +1229,12 @@
                 selectedVideoFile = new File([blob], `camera_reel_${Date.now()}.webm`, { type: 'video/webm' });
                 selectedVideoURL = URL.createObjectURL(blob);
                 selectedMediaType = 'video';
+                selectedPersistentDataUrl = null;
+                if (blob.size <= 3.5 * 1024 * 1024) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => { selectedPersistentDataUrl = e.target.result; };
+                    reader.readAsDataURL(blob);
+                }
                 document.getElementById('selected-video-label').textContent = '✓ Camera Video Clip Ready!';
                 stopLiveCamera(); document.getElementById('live-camera-box').classList.add('hidden');
                 openMediaEditorStudio();
@@ -1399,7 +1402,6 @@
                        </div>`;
                 }
 
-                // Bottom overlay anchored cleanly INSIDE the slide above the nav bar
                 slide.innerHTML = `
                     ${centerMediaHTML}
                     <div class="heart-anchor pointer-events-none absolute inset-0 flex items-center justify-center z-20"></div>
@@ -1771,7 +1773,7 @@
             const caption = input.value.trim();
             if (!caption && !selectedVideoURL) { showToast('Select a photo/video or write a caption first!'); return; }
 
-            const capturedUrl = selectedVideoURL;
+            const capturedUrl = selectedPersistentDataUrl || selectedVideoURL;
             const capturedType = selectedMediaType || 'card';
             const capturedFilter = editorState.filter;
             const capturedBrightness = editorState.brightness;
